@@ -16,3 +16,7 @@ Settings > Erase all data (System Administrator only). Deletes every record on t
 When "Account registration" is set to give each person their own workspace (the default), someone who creates an account gets a new, separate workspace and becomes its System Administrator. They can add users, create projects and run every workbook task without affecting anyone else. Each workspace has its own company profile, users, projects, audit log and training data; other workspaces' data is never listed. The main administrator (the first "Create your company" account) keeps Backup & restore, Account registration and "Erase all data" (which wipes every workspace on the device). A student administrator sees "Erase my workspace", which deletes only their own workspace.
 Project codes only need to be unique inside a workspace. The database was upgraded to version 10 for this; existing data is kept. Accounts created earlier as Project Managers stay in the main workspace.
 Limits: this separation is enforced in the interface, as in the rest of the app, not by a server. Data still lives only in the browser on each device.
+
+## v32 fixes
+- Project Communication: a Draft delay notice no longer counts as "days claimed" until it is issued.
+- Delay notices and EOT records now refuse an "Event / delay start date" in the future.
