@@ -1,4 +1,0 @@
-const C='dotws-v34',F=['./','index.html','css/app.css','js/core.js','js/shell.js','js/app.js','js/register.js','js/transmittals.js','js/tracking.js','js/drawings.js','js/workflows.js','js/dailyreports.js','js/engine.js','js/lab.js','js/lab2.js','js/phaseE.js','js/train_email.js','js/train_excel.js','js/training.js','js/comms.js','js/ops.js','js/emails.js','js/config.js','js/site2.js','vendor/xlsx.full.min.js','manifest.json','icon.svg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^dotws-/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
