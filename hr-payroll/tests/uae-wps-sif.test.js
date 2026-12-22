@@ -1,0 +1,22 @@
+/* Run: node tests/uae-wps-sif.test.js — the training SIF (EDR/SCR) export and its self-check. */
+const W = require('../uae/uae-wps.js');
+let pass = 0, fail = 0; const t = (n, ok, x) => { if (ok) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (x !== undefined ? ' :: ' + JSON.stringify(x) : '')); } };
+const rec = (no, net) => ({ empNo: no, name: 'N' + no, paymentId: 'AE000000000000000000' + no.slice(-3), bankName: 'B', periodStart: '2026-12-01', periodEnd: '2026-12-31', amountFils: net });
+const batch = { id: 'WPS-R1', period: '2026-12', records: [rec('UAE-E001', 1000000), rec('UAE-E002', 750050)] };
+const emps = [{ empNo: 'UAE-E001', labourCardNo: 'REG-WP-1001' }, { empNo: 'UAE-E002', labourCardNo: 'REG-WP-1002' }];
+const run = { results: { 'UAE-E001': { lines: [{ type: 'earning', category: 'basic', fils: 900000 }, { type: 'earning', category: 'overtime', fils: 100000 }] }, 'UAE-E002': { lines: [{ type: 'earning', category: 'basic', fils: 750050 }] } } };
+const prof = { employerEid: 'REG-EID-1001', employerRouting: 'REG-RTG-1001' }; const now = '2026-12-28T10:05:09';
+const sif = W.batchSif(batch, run, emps, prof, now); const lines = sif.split('\r\n').filter(Boolean);
+t('two EDR lines then one SCR line, CRLF line ends', lines.length === 3 && lines[0].startsWith('EDR,') && lines[1].startsWith('EDR,') && lines[2].startsWith('SCR,') && /\r\n$/.test(sif));
+const e1 = lines[0].split(','), s = lines[2].split(',');
+t('EDR 1: 14-digit person id from the labour card, 9-digit routing, dates, 31 days, fixed 9,000.00 and variable (overtime) 1,000.00, 0 leave days', e1.length === 10 && e1[1] === '00000000001001' && e1[2] === '000001001' && e1[4] === '2026-12-01' && e1[5] === '2026-12-31' && e1[6] === '31' && e1[7] === '9000.00' && e1[8] === '1000.00' && e1[9] === '0', e1);
+t('EDR 2: all fixed (7,500.50), variable 0.00', lines[1].split(',')[7] === '7500.50' && lines[1].split(',')[8] === '0.00');
+t('SCR: employer id 13 digits, date and time of the file, month 122026, 2 records, total 17,500.50, AED', s[1] === '0000000001001' && s[3] === '2026-12-28' && s[4] === '1005' && s[5] === '122026' && s[6] === '2' && s[7] === '17500.50' && s[8] === 'AED', s);
+t('the self-check passes a good file', W.sifCheck(sif).ok && W.sifCheck(sif).records === 2 && W.sifCheck(sif).totalFils === 1750050);
+t('the self-check catches a wrong total, a wrong count, a missing SCR and a bad date', !W.sifCheck(sif.replace('17500.50', '17500.51')).ok && !W.sifCheck(sif.replace(',2,17500.50', ',3,17500.50')).ok && !W.sifCheck(lines.slice(0, 2).join('\r\n')).ok && !W.sifCheck(sif.replace('2026-12-31', '31/12/2026')).ok);
+t('the SCR must be the last line', !W.sifCheck([lines[2], lines[0], lines[1]].join('\r\n')).ok);
+t('a bad routing code (letters) and a short field list are reported', W.sifCheck(sif.replace(',000001001,', ',ABC,')).errors.some((e) => /routing/.test(e)) && W.sifCheck(sif.replace(',0\r\n', '\r\n')).errors.some((e) => /10 fields/.test(e)));
+t('file name is TRAINING- + 13-digit employer id + yymmddhhmmss + .SIF', W.sifFileName(prof, now) === 'TRAINING-0000000001001261228100509.SIF', W.sifFileName(prof, now));
+t('variable income can never be more than the net pay (fixed never negative)', W.batchSif({ id: 'x', period: '2026-12', records: [rec('UAE-E001', 50000)] }, run, emps, prof, now).split('\r\n')[0].split(',')[7] === '0.00');
+t('no profile still gives a well-formed, checkable file', W.sifCheck(W.batchSif(batch, run, emps, null, now)).ok);
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

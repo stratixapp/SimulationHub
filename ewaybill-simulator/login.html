@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" style="--z:1.3"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Waybill System - Login (Training Simulator)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b4296'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EEW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ewb.css"><link rel="stylesheet" href="css/ewb-public.css">
+</head><body class="pub">
+<div class="lg2-bg">
+  <div class="lg2-card" id="card">
+    <a class="xx" href="index.html" title="Close">X</a>
+    <div class="seal" id="sealBox"></div>
+    <h2>E - Waybill System</h2>
+
+    <div id="step1">
+      <div class="lg2-err" id="err"></div><div class="lg2-ok ewb-hide" id="okmsg"></div>
+      <div class="lg2-row"><div class="ic" id="icU"></div><input id="u" placeholder="Username" autocomplete="username"></div>
+      <div class="lg2-row"><div class="ic" id="icP"></div><input id="p" type="password" placeholder="Password" autocomplete="current-password"></div>
+      <div class="lg2-cap"><div class="eye" id="eye" title="Show / hide password"></div><canvas id="cv" width="300" height="104"></canvas><span class="rf" id="rf" title="Refresh captcha">&#10227;</span></div>
+      <div class="lg2-ec"><span>Enter Captcha</span><input id="c" maxlength="6" autocomplete="off"></div>
+      <button class="lg2-btn" id="go">Login</button>
+      <div class="lg2-lk"><a id="reg">New Registration ?</a><a id="forgot">Forgot Credentials ?</a></div>
+      <div class="lg2-or">If you are unable to Login, you can follow the steps given in this <a id="doc">document.</a></div>
+    </div>
+
+    <div id="step2" class="ewb-hide" style="text-align:left">
+      <div class="msg info" style="margin:0 0 10px;font-size:12px">2-Factor Authentication is mandatory. Choose how you want to receive the OTP.</div>
+      <label class="radio"><input type="radio" name="via" value="SMS" checked> SMS</label>
+      <label class="radio"><input type="radio" name="via" value="Sandes"> Sandes</label>
+      <label class="radio"><input type="radio" name="via" value="NIC-GST Shield"> NIC-GST Shield</label>
+      <div style="margin:10px 0"><button class="btn btn-ind" id="sendOtp">Send OTP</button></div>
+      <div class="lg2-ec"><span>Enter OTP</span><input id="otp" maxlength="6" autocomplete="off"></div>
+      <div class="lg2-err" id="err2"></div>
+      <button class="lg2-btn" id="verify">Verify &amp; Login</button>
+    </div>
+  </div>
+  <a href="../gst-simulator/index.html" style="position:absolute;left:14px;top:10px;color:#d8d4ff;font-size:12px;z-index:3">&larr; GST Portal Simulator</a>
+</div>
+<script src="js/ewb-rules.js"></script><script src="js/ewb-core.js"></script>
+<script>
+(function(){
+  var $=EWB.$, cap="", pending=null, otpCode="";
+  var USER='<svg viewBox="0 0 16 16"><circle cx="8" cy="4.6" r="3.2"/><path d="M1.5 15c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6z"/></svg>';
+  var KEY='<svg viewBox="0 0 16 16"><circle cx="10.5" cy="5.5" r="4"/><path d="M8 8.3L1 15.2V13h1.8v-1.6H4.4V9.8H6z" /></svg>';
+  var EYE='<svg viewBox="0 0 16 16"><path d="M8 3C4.3 3 1.5 5.7.4 8c1.1 2.3 3.9 5 7.6 5s6.5-2.700 7.600-5C14.500 5.700 11.700 3 8 3zm0 8.200A3.200 3.200 0 1 1 8 4.800a3.200 3.200 0 0 1 0 6.400zM8 6.300a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z"/></svg>';
+  EWB.fitZoom(1.3,"#card");
+  var sb=$("#sealBox"); sb.innerHTML=EWB.SEAL; var sv=sb.querySelector("svg"); if(sv){sv.querySelectorAll("*").forEach(function(n){if(n.getAttribute("stroke"))n.setAttribute("stroke","#444");if(n.getAttribute("fill")&&n.getAttribute("fill")!=="none")n.setAttribute("fill","#444");});}
+  $("#icU").innerHTML=USER; $("#icP").innerHTML=KEY; $("#eye").innerHTML=EYE;
+  function newCap(){cap=EWB.captcha($("#cv"));$("#c").value="";}
+  newCap(); $("#rf").onclick=newCap;
+  $("#eye").onclick=function(){var p=$("#p");p.type=p.type==="password"?"text":"password";};
+  /* arrived from "E-Way Bill Registration": credentials auto-filled from the GST Portal Simulator */
+  try{var pf=JSON.parse(sessionStorage.getItem("ewbPrefill")||"null");if(pf){$("#u").value=pf.u;$("#p").value=pf.p||"";var o=$("#okmsg");o.textContent=pf.p?"Registered for GSTIN "+pf.gstin+". Your username and password are filled in: enter the captcha and Login.":"GSTIN "+pf.gstin+" is already registered. Your username is filled in: enter your password and the captcha.";o.classList.remove("ewb-hide");sessionStorage.removeItem("ewbPrefill");setTimeout(function(){$("#c").focus();},50);}}catch(e){}
+  function fail(m){$("#err").textContent=m;$("#okmsg").classList.add("ewb-hide");newCap();}
+  function login(){
+    var u=$("#u").value.trim(),p=$("#p").value,c=$("#c").value.trim();
+    if(!u){return fail("Please enter Username.");}
+    if(!p){return fail("Please enter Password.");}
+    if(!c){return fail("Please enter Captcha.");}
+    if(c.toUpperCase()!==cap){return fail("Invalid Captcha. Please try again.");}
+    var r=EWB.authenticate(u,p);
+    if(!r.ok){return fail(r.error);}
+    pending=r.account;
+    if(EWBRules.TWO_FA){$("#step1").classList.add("ewb-hide");$("#step2").classList.remove("ewb-hide");}
+    else finish();
+  }
+  function finish(){
+    EWB.setSession({gstin:pending.gstin,acc:pending,at:Date.now(),popup:true});
+    try{if(window.HubActivity)HubActivity.log("login",pending.gstin,pending.legalName,"e-Way Bill portal","ewb");}catch(e){}
+    location.href="app.html";
+  }
+  $("#go").onclick=login;
+  ["u","p","c"].forEach(function(id){$("#"+id).addEventListener("keydown",function(e){if(e.key==="Enter")login();});});
+  $("#sendOtp").onclick=function(){
+    var via=document.querySelector('input[name=via]:checked').value;
+    otpCode=String(Math.floor(100000+Math.random()*900000));
+    EWB.toast((via==="SMS"?"&#9993; Simulated SMS":via==="Sandes"?"&#128172; Simulated Sandes message":"&#128737; Simulated NIC-GST Shield code")+"<br>Your OTP for e-Way Bill login is <b>"+otpCode+"</b>. Valid for 10 minutes. (Training simulator: no real message is sent.)");
+    $("#err2").textContent="";
+  };
+  $("#verify").onclick=function(){
+    if(!otpCode){$("#err2").textContent="Please click Send OTP first.";return;}
+    if($("#otp").value.trim()!==otpCode){$("#err2").textContent="Invalid OTP. Please try again.";return;}
+    finish();
+  };
+  $("#reg").onclick=function(){location.href="register.html";};
+  $("#forgot").onclick=function(){location.href="register.html";};
+  $("#doc").onclick=function(){EWB.dialog("Steps if you cannot login: (1) Register for e-Way Bill using 'New Registration ?' with your GSTIN (a GST Portal Simulator registration is not needed). (2) Log in with the username and password you created, or the GST Portal ones if you registered there. (3) Enter the captcha exactly as shown (refresh if unclear). (4) Enter the OTP shown on screen.");};
+})();
+</script>
+<script src="../shared/hub-activity.js"></script>
+<script src="../shared/back-to-hub.js" data-pos="br" defer></script>
+</body></html>

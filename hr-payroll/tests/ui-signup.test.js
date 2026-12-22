@@ -1,0 +1,41 @@
+/* Run: node tests/ui-signup.test.js <dir with node_modules/jsdom> — self sign-up, the practice team (manager + finance) and workspace isolation */
+const { boot } = require('../tools/wk-harness.js');
+let pass = 0, fail = 0; const t = (n, ok, extra) => { if (ok) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (extra ? ' :: ' + extra : '')); } };
+(async () => {
+  const A = await boot(process.argv[2] || '/home/claude/jsd'); const w = A.w, d = A.d;
+  const up = async (name, user, pw, pw2) => { await A.click('#authTabSignUp'); A.set('signup_displayName', name); A.set('signup_username', user); A.set('signup_password', pw); A.set('signup_confirmPassword', pw2 === undefined ? pw : pw2); d.getElementById('signupForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await A.sleep(450); };
+  const out = async () => { await A.click('#logoutBtn'); await A.sleep(250); };
+  const users = () => w.eval('JSON.stringify(Auth.getUsers().map(u => [u.username, u.role, u.workspace, u.teammateOf || null]))') && JSON.parse(w.eval('JSON.stringify(Auth.getUsers().map(u => [u.username, u.role, u.workspace, u.teammateOf || null]))'));
+  const err = () => A.norm(d.getElementById('signupError').textContent);
+  await up('Meera Nair', 'meera', 'my pass 1');
+  t('a student can sign up with their own name and a password they like (spaces allowed)', !!w.eval('Auth.getSession()') && w.eval('Auth.getSession().displayName') === 'Meera Nair');
+  t('the greeting and the profile chip use the student’s name, not “Training Admin”', /Welcome back, Meera Nair/.test(A.text('#dashboardGreeting')) && A.norm(d.getElementById('profileName').textContent) === 'Meera Nair');
+  t('two practice colleagues were created in the same private workspace, role hr, linked to the student', JSON.stringify(users().filter(u => u[2] === 'meera').map(u => u[0]).sort()) === JSON.stringify(['meera', 'meera.finance', 'meera.manager']) && users().filter(u => u[3] === 'meera').length === 2);
+  t('a message tells the student about the team and the password rule', A.toasts.some(x => /meera\.manager and meera\.finance/.test(x.message) && /same password/.test(x.message)));
+  await A.go('organization'); await A.ctx('AE-01'); await A.go('organization'); await A.click('[data-org-action="tab"][data-tab="departments"]'); await A.click('[data-org-action="add"]'); A.set('org_name', 'Isolation Test'); await A.click('[data-org-action="save"]');
+  t('the student can work (a department was saved in their workspace)', (A.store('org_state').departments || []).some(x => x.name === 'Isolation Test'));
+  await out(); await A.login('meera.manager', 'my pass 1');
+  t('the manager colleague signs in with the student’s own password and lands in the SAME workspace (sees the department)', w.eval('Auth.getSession().workspace') === 'meera' && (A.store('org_state').departments || []).some(x => x.name === 'Isolation Test'));
+  await out(); await A.login('meera.finance', 'my pass 1'); t('the finance colleague works the same way', w.eval('Auth.getSession().username') === 'meera.finance' && w.eval('Auth.getSession().workspace') === 'meera');
+  await out(); await A.login('meera.finance', 'wrong'); t('a wrong password is refused', !w.eval('Auth.getSession()'));
+  await up('Ravi Menon', 'ravi', 'other-pw');
+  t('a second student gets a separate private workspace and cannot see the first student’s department', w.eval('Auth.getSession().workspace') === 'ravi' && !(A.store('org_state').departments || []).some(x => x.name === 'Isolation Test'));
+  t('the second student’s team uses the second student’s password', users().filter(u => u[2] === 'ravi').length === 3);
+  await out(); await A.login('ravi.manager', 'my pass 1'); t('the first student’s password does not open the second student’s team', !w.eval('Auth.getSession()'));
+  await A.login('ravi.manager', 'other-pw'); t('…but their own does', w.eval('Auth.getSession().workspace') === 'ravi');
+  await out(); await A.click('#authTabSignUp');
+  await up('Dup', 'MEERA', 'abcd'); t('a username that is already taken (any capitals) is refused with a message', /already taken/.test(err()) && !w.eval('Auth.getSession()'));
+  await up('Shorty', 'ab', 'abcd'); t('a username shorter than 3 characters is refused', /at least 3 characters/.test(err()));
+  await up('Shorty', 'abcdef', 'abc'); t('a password shorter than 4 characters is refused', /at least 4 characters/.test(err()));
+  await up('Shorty', 'abcdef', 'abcd', 'abce'); t('different confirmation password is refused', /match/.test(err()));
+  await up('', 'abcdef', 'abcd'); t('an empty name is refused', /full name/i.test(err()));
+  t('refused sign-ups created no accounts', users().every(u => !/^(ab|abcdef|dup)/i.test(u[0])));
+  // legacy: a student account created before teammates existed gets them at the next sign-in
+  w.eval("(function(){ const u = Auth.getUsers(); u.push({ id: 'USR-OLD', username: 'oldstudent', password: 'pw12', role: 'hr', employeeId: null, displayName: 'Old Student', active: true, createdAt: 1, workspace: 'oldstudent' }); Storage.set(STORAGE_KEYS.users, u); })()");
+  await A.login('oldstudent', 'pw12'); t('an older student account receives its practice team at the next sign-in', users().filter(u => u[3] === 'oldstudent').length === 2);
+  await out(); await A.login('oldstudent.finance', 'pw12'); t('and the new colleague can sign in with the student’s password', w.eval('Auth.getSession().workspace') === 'oldstudent');
+  await out(); await A.login('admin', 'admin123'); t('the instructor practice logins still work and get no teammates', !!w.eval('Auth.getSession()') && users().filter(u => u[3] === 'admin').length === 0 && w.eval('Auth.getSession().workspace') === 'default');
+  t('a teammate never gets teammates of its own', users().every(u => !/\.manager\.manager|\.finance\.manager/.test(u[0])));
+  t('no unexpected script errors', A.errors.length === 0, A.errors.slice(0, 2).join(' | '));
+  await A.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();

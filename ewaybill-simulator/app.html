@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" style="--z:1.15"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Way Bill System (Training Simulator)</title>
+<meta name="theme-color" content="#4b4296">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b4296'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EEW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ewb.css">
+</head><body>
+<div class="disc noprint">TRAINING SIMULATOR &mdash; not connected to the Government e-Way Bill system. Data is stored only in this browser.</div>
+<div class="ewb-top"><span class="ham">&#9776;</span><span id="sealHere"></span><h1>Goods and Services Tax<small>e - Way Bill System</small></h1><div class="logos"><span class="logo">DOT <i>ECOSYSTEM</i></span></div></div>
+<div class="ewb-strip" id="strip"></div>
+<div class="ewb-wrap"><nav class="ewb-side" id="side"></nav><main class="ewb-main" id="main"></main></div>
+<script src="js/ewb-rules.js"></script>
+<script src="js/ewb-core.js"></script>
+<script src="js/ewb-qr.js"></script>
+<script src="../shared/vendor/jspdf.umd.min.js"></script>
+<script src="js/ewb-app.js"></script>
+<script src="js/ewb-ops.js"></script>
+<script src="js/ewb-pdf.js"></script>
+<script src="../shared/hub-activity.js"></script>
+<script src="../shared/back-to-hub.js" data-pos="br" defer></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body></html>

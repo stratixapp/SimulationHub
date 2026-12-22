@@ -1,0 +1,57 @@
+/* Run: node tests/in-ecr.test.js
+ * Expected lines are written out by hand from the EPFO ECR 2.0 document (11 fields: UAN, name, gross, EPF wages, EPS wages, EDLI wages,
+ * EPF contribution, EPS contribution, employer EPF share, NCP days, refund of advances; arrear file 8 fields). */
+const C = require('../india/in-ecr.js'), R = require('../india/in-rules.js'), r = R.R;
+let pass = 0, fail = 0;
+function t(name, fn) { try { fn(); pass++; console.log('  ok   ' + name); } catch (e) { fail++; console.log('  FAIL ' + name + ' :: ' + e.message); } }
+const eq = (a, b, m) => { if (a !== b) throw new Error((m || '') + ' expected ' + JSON.stringify(b) + ' got ' + JSON.stringify(a)); };
+const row = (o) => Object.assign({ id: 'E', uan: '100000000001', name: 'Anil Kumar', grossPaise: r(18000), epfWagesPaise: r(9900), epsWagesPaise: r(9900), edliWagesPaise: r(9900), eePaise: r(1188), epsPaise: r(825), erPaise: r(363), ncpDays: 0, refundPaise: 0 }, o);
+const errs = (o, opts) => C.monthly([row(o)], opts).errors.map(e => e.field + ': ' + e.message);
+const one = (o) => { const x = C.monthly([row(o)]); if (x.errors.length) throw new Error('unexpected: ' + JSON.stringify(x.errors)); return x; };
+
+console.log('# layout');
+t('11 fields in the EPFO order, separator #~#', () => { eq(C.MONTHLY_FIELDS.length, 11); eq(C.MONTHLY_FIELDS.join(','), 'UAN,MEMBER_NAME,GROSS_WAGES,EPF_WAGES,EPS_WAGES,EDLI_WAGES,EPF_CONTRI_REMITTED,EPS_CONTRI_REMITTED,EPF_EPS_DIFF_REMITTED,NCP_DAYS,REFUND_OF_ADVANCES'); eq(C.SEP, '#~#'); });
+t('arrear file has 8 fields in the EPFO order', () => { eq(C.ARREAR_FIELDS.length, 8); eq(C.ARREAR_FIELDS.join(','), 'UAN,MEMBER_NAME,ARREAR_EPF_WAGES,ARREAR_EPS_WAGES,ARREAR_EDLI_WAGES,ARREAR_EPF_EE_SHARE,ARREAR_EPF_ER_SHARE,ARREAR_EPS_SHARE'); });
+t('two members: exact lines, one per member, no header, LF between lines', () => {
+  const x = C.monthly([row({}), row({ id: 'B', uan: '100000000002', name: 'Bina', grossPaise: r(150000), epfWagesPaise: r(15000), epsWagesPaise: r(15000), edliWagesPaise: r(15000), eePaise: r(1800), epsPaise: r(1250), erPaise: r(550), ncpDays: 2 })]);
+  eq(x.ok, true); eq(x.lines.length, 2);
+  eq(x.lines[0], '100000000001#~#Anil Kumar#~#18000#~#9900#~#9900#~#9900#~#1188#~#825#~#363#~#0#~#0');
+  eq(x.lines[1], '100000000002#~#Bina#~#150000#~#15000#~#15000#~#15000#~#1800#~#1250#~#550#~#2#~#0');
+  eq(x.text, x.lines.join('\n')); eq(x.totals.gross, 168000); eq(x.totals.ee, 2988); eq(x.totals.epsC, 2075); eq(x.totals.er, 913); eq(x.totals.ncp, 2);
+});
+t('every line has exactly 11 fields', () => eq(one({}).lines[0].split('#~#').length, 11));
+t('zero-wage member: gross 0 with NCP = days in the month is accepted', () => eq(C.monthly([row({ grossPaise: 0, epfWagesPaise: 0, epsWagesPaise: 0, edliWagesPaise: 0, eePaise: 0, epsPaise: 0, erPaise: 0, ncpDays: 30 })]).lines[0], '100000000001#~#Anil Kumar#~#0#~#0#~#0#~#0#~#0#~#0#~#0#~#30#~#0'));
+t('amounts with paise are rounded to whole rupees and reported', () => { const x = one({ grossPaise: 1800050 }); eq(x.lines[0].split('#~#')[2], '18001'); eq(x.included[0].warnings.length, 1); });
+
+console.log('# validations from the EPFO document');
+t('UAN missing, 11 digits and non-numeric are errors', () => { eq(errs({ uan: '' })[0], 'UAN: No UAN on the employee record'); eq(/12 digits/.test(errs({ uan: '10000000001' })[0]), true); eq(/12 digits/.test(errs({ uan: '10000000000A' })[0]), true); });
+t('EPF wages cannot be more than gross wages', () => eq(/EPF_WAGES: EPF wages cannot be more than gross/.test(errs({ grossPaise: r(9000) }).join('|')), true));
+t('EPF wages 0 only when no wages were earned', () => eq(/0 EPF wages is allowed only/.test(errs({ epfWagesPaise: 0, epsWagesPaise: 0, edliWagesPaise: 0, eePaise: 0, epsPaise: 0, erPaise: 0 }).join('|')), true));
+t('EPS wages cannot exceed EPF wages or the ceiling of the month (15,000 to Aug 2026, 25,000 from Oct 2026)', () => { eq(/EPS wages cannot be more than EPF wages/.test(errs({ epsWagesPaise: r(10000) }).join('|')), true); const hi = (w) => ({ epfWagesPaise: r(w), epsWagesPaise: r(w), edliWagesPaise: r(Math.min(w, 25000)), grossPaise: r(w + 3000), eePaise: r(Math.round(w * 0.12)), epsPaise: r(1250), erPaise: r(670) }); eq(/15000 wage ceiling/.test(errs(hi(16000), { month: '2026-08' }).join('|')), true); eq(/25000 wage ceiling/.test(errs(hi(26000), { month: '2026-10' }).join('|')), true); eq(/wage ceiling/.test(errs(hi(16000), { month: '2026-10' }).join('|')), false); });
+t('EDLI wages: at most the ceiling of the month, not more than EPF wages, not less than EPF wages (up to the ceiling) unless 0', () => { eq(/more than 15000/.test(errs({ epfWagesPaise: r(16000), epsWagesPaise: r(15000), edliWagesPaise: r(16000), grossPaise: r(20000), eePaise: r(1920), epsPaise: r(1250), erPaise: r(670) }, { month: '2026-08' }).join('|')), true); eq(/more than 25000/.test(errs({ epfWagesPaise: r(26000), epsWagesPaise: r(25000), edliWagesPaise: r(26000), grossPaise: r(30000), eePaise: r(3120), epsPaise: r(2083), erPaise: r(1037) }, { month: '2026-10' }).join('|')), true); eq(/more than EPF wages/.test(errs({ edliWagesPaise: r(12000) }).join('|')), true); eq(/less than EPF wages/.test(errs({ epfWagesPaise: r(12000), epsWagesPaise: r(12000), edliWagesPaise: r(10000), eePaise: r(1440), epsPaise: r(999), erPaise: r(441) }).join('|')), true); eq(errs({ edliWagesPaise: 0 }).length, 0); });
+t('employee share cannot exceed gross wages', () => eq(/Employee share cannot be more than gross/.test(errs({ grossPaise: r(9900), eePaise: r(10000) }).join('|')), true));
+t('EPS contribution: 833 is the limit for 10,000 EPS wages, 834 is rejected', () => { const base = { grossPaise: r(10000), epfWagesPaise: r(10000), epsWagesPaise: r(10000), edliWagesPaise: r(10000), eePaise: r(1200) }; eq(errs(Object.assign({ epsPaise: r(833), erPaise: r(367) }, base)).length, 0); eq(/more than 8.33%/.test(errs(Object.assign({ epsPaise: r(834), erPaise: r(366) }, base)).join('|')), true); });
+t('NCP days: whole number 0..days in month; zero wages need NCP = days', () => { eq(/from 0 to 30/.test(errs({ ncpDays: 31 }).join('|')), true); eq(/from 0 to 30/.test(errs({ ncpDays: 1.5 }).join('|')), true); eq(/from 0 to 28/.test(errs({ ncpDays: 29 }, { daysInMonth: 28 }).join('|')), true); eq(/must equal the days in the month/.test(errs({ grossPaise: 0, epfWagesPaise: 0, epsWagesPaise: 0, edliWagesPaise: 0, eePaise: 0, epsPaise: 0, erPaise: 0, ncpDays: 5 }).join('|')), true); });
+t('negative or non-integer paise are rejected', () => { eq(/non-negative/.test(errs({ grossPaise: -1 }).join('|')), true); eq(/non-negative/.test(errs({ eePaise: 12.5 }).join('|')), true); });
+t('duplicate UAN: the second line is left out with an error', () => { const x = C.monthly([row({ id: 'A' }), row({ id: 'B', name: 'Other' })]); eq(x.lines.length, 1); eq(x.errors.length, 1); eq(/more than once/.test(x.errors[0].message), true); });
+t('invalid members are excluded from the text, valid ones kept, ok is false', () => { const x = C.monthly([row({ id: 'A' }), row({ id: 'B', uan: '' }), row({ id: 'C', uan: '100000000003', name: 'Chitra' })]); eq(x.lines.length, 2); eq(x.errors.length, 1); eq(x.errors[0].id, 'B'); eq(x.ok, false); });
+t('names: only letters, spaces and . survive; long names are cut at 85 characters; changes are reported', () => { const x = one({ name: 'Ravi K. (Jr) 2nd' }); eq(x.lines[0].split('#~#')[1], 'Ravi K. Jr nd'); eq(x.included[0].warnings.length >= 1, true); eq(one({ name: 'A'.repeat(100) }).lines[0].split('#~#')[1].length, 85); });
+t('empty input gives an empty file', () => { const x = C.monthly([]); eq(x.text, ''); eq(x.ok, true); eq(C.monthly(null).lines.length, 0); });
+
+t('a member on 25,000 wages is accepted from October 2026 and the same row is refused for August 2026', () => { const o = { grossPaise: r(30000), epfWagesPaise: r(25000), epsWagesPaise: r(25000), edliWagesPaise: r(25000), eePaise: r(3000), epsPaise: r(2083), erPaise: r(917) }; eq(errs(o, { month: '2026-10' }).length, 0); eq(errs(o, { month: '2026-08' }).length >= 1, true); });
+t('a non-EPS member above the ceiling is valid: EPS wages 0, EPS contribution 0, employer share 3,000', () => eq(errs({ grossPaise: r(60000), epfWagesPaise: r(25000), epsWagesPaise: 0, edliWagesPaise: r(25000), eePaise: r(3000), epsPaise: 0, erPaise: r(3000) }, { month: '2026-10' }).length, 0));
+console.log('# arrear file');
+const arow = (o) => Object.assign({ id: 'E', uan: '100000000001', name: 'Anil Kumar', epfWagesPaise: r(6600), epsWagesPaise: r(6600), edliWagesPaise: r(6600), eePaise: r(792), erPaise: r(240), epsPaise: r(552) }, o);
+t('arrear line: 8 fields, exact text', () => { const x = C.arrear([arow({})]); eq(x.ok, true); eq(x.lines[0], '100000000001#~#Anil Kumar#~#6600#~#6600#~#6600#~#792#~#240#~#552'); eq(x.lines[0].split('#~#').length, 8); eq(x.totals.ee, 792); });
+t('arrear: missing UAN and negative amounts are errors, other rows kept', () => { const x = C.arrear([arow({ id: 'A', uan: '' }), arow({ id: 'B', uan: '100000000002', eePaise: -5 }), arow({ id: 'C', uan: '100000000003' })]); eq(x.lines.length, 1); eq(x.errors.length, 2); });
+t('arrear: a member with a date of exit is not a problem here (no exit-date check in the simulator)', () => eq(C.arrear([arow({})]).errors.length, 0));
+
+console.log('# register entry');
+t('IN-ECR is Verified against a PRIMARY EPFO source, with the date and open issues', () => { const e = R.rule('IN-ECR'); eq(e.status, 'Verified'); eq(e.verifiedOn, '2026-11-21'); eq(/^PRIMARY/.test(e.sources[0]), true); eq(e.openIssues.length >= 3, true); });
+/* Gap 4 (2026-11-28): NCP days and the wage fields. EPFO ECR 2.0 FAQ Q2 (gross = total emoluments payable in the wage month) and Q4 (on the rolls but no wages for the whole month: gross, EPF, EPS and EDLI all zero). */
+t('ncpFromLopDays: whole days only - 0 -> 0, 3 -> 3, 2.5 -> 2 (a half day carries wages, so it is not an NCP day), 0.5 -> 0; never above the days of the month', () => { eq(C.ncpFromLopDays(0, 30), 0); eq(C.ncpFromLopDays(3, 30), 3); eq(C.ncpFromLopDays(2.5, 31), 2); eq(C.ncpFromLopDays(0.5, 31), 0); eq(C.ncpFromLopDays(35, 30), 30); eq(C.ncpFromLopDays(31, 31), 31); eq(C.ncpFromLopDays(undefined, 30), 0); });
+t('ncpFromLopDays rejects negative or impossible input', () => { let n = 0; [[-1, 30], [NaN, 30], [Infinity, 30], [2, 27], [2, 32], [2, 30.5]].forEach(a => { try { C.ncpFromLopDays(a[0], a[1]); } catch (x) { n++; } }); eq(n, 6); });
+t('NCP equal to the days of the month with any wage above zero is refused; with all four wage fields zero it is accepted', () => { const z = { grossPaise: 0, epfWagesPaise: 0, epsWagesPaise: 0, edliWagesPaise: 0, eePaise: 0, epsPaise: 0, erPaise: 0, ncpDays: 30 }; eq(C.monthly([row(z)], { daysInMonth: 30, month: '2026-12' }).errors.length, 0); [{ grossPaise: r(100) }, { epfWagesPaise: r(100) }, { epsWagesPaise: r(100), epfWagesPaise: r(100), grossPaise: r(100) }].forEach(extra => { const x = C.monthly([row(Object.assign({}, z, extra))], { daysInMonth: 30, month: '2026-12' }); eq(x.errors.some(q => q.field === 'NCP_DAYS'), true); }); });
+t('NCP 29 with zero gross is still refused (zero wages need NCP = days)', () => { const x = C.monthly([row({ grossPaise: 0, epfWagesPaise: 0, epsWagesPaise: 0, edliWagesPaise: 0, eePaise: 0, epsPaise: 0, erPaise: 0, ncpDays: 29 })], { daysInMonth: 30, month: '2026-12' }); eq(x.errors.some(q => q.field === 'NCP_DAYS'), true); });
+
+console.log('\n' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

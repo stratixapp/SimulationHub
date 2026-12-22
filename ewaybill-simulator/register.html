@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" style="--z:1.25"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Way Bill Registration (Training Simulator)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b4296'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EEW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ewb.css"><link rel="stylesheet" href="css/ewb-public.css">
+</head><body class="pub">
+<div class="lg2-bg">
+  <div class="lg2-card" id="card">
+    <a class="xx" href="index.html" title="Close">X</a>
+    <div class="seal" id="sealBox"></div>
+    <h2 style="margin-bottom:6px" id="ttl">E-Way Bill Registration</h2>
+    <div class="lg2-err" id="err"></div>
+
+    <!-- step 1: GSTIN + captcha -->
+    <div id="s1">
+      <div style="font-size:11px;color:#666;margin-bottom:9px">Enter your GSTIN and the captcha. If your GST Portal username and password exist in this browser they are filled in on the login page; otherwise you create new e-Way Bill credentials.</div>
+      <div class="lg2-row"><div class="ic" id="icG"></div><input id="g" placeholder="GSTIN (15 characters) *" maxlength="15" style="text-transform:uppercase"></div>
+      <div class="lg2-cap"><div class="eye" id="eye" title="Captcha"></div><canvas id="cv" width="300" height="104"></canvas><span class="rf" id="rf" title="Refresh captcha">&#10227;</span></div>
+      <div class="lg2-ec"><span>Enter Captcha</span><input id="c" maxlength="6" autocomplete="off"></div>
+      <button class="lg2-btn" id="go">Verify GSTIN &amp; Continue</button>
+      <div class="lg2-hint" id="hint"></div>
+    </div>
+
+    <!-- step 2: taxpayer details -->
+    <div id="s2" class="ewb-hide" style="text-align:left">
+      <div class="lg2-ok" id="gInfo" style="color:#333"></div>
+      <div class="lg2-row"><input id="nm" placeholder="Legal name of the taxpayer *" maxlength="100"></div>
+      <div class="lg2-row"><input id="tn" placeholder="Trade name (optional)" maxlength="100"></div>
+      <div class="lg2-row"><input id="ad" placeholder="Address of principal place of business *" maxlength="80"></div>
+      <div class="lg2-row"><input id="pl" placeholder="Place / city *" maxlength="50"></div>
+      <div class="lg2-row"><input id="pin" placeholder="PIN code *" maxlength="6" inputmode="numeric"></div>
+      <div class="lg2-row"><input id="mob" placeholder="Mobile number registered with GST *" maxlength="10" inputmode="numeric"></div>
+      <div class="lg2-row"><input id="em" placeholder="E-mail address *" maxlength="60"></div>
+      <button class="lg2-btn" id="sendOtp">Send OTP</button>
+    </div>
+
+    <!-- step 3: OTP -->
+    <div id="s3" class="ewb-hide" style="text-align:left">
+      <div class="msg info" style="margin:0 0 10px;font-size:12px" id="otpNote">An OTP has been sent to the registered mobile number and e-mail.</div>
+      <div class="lg2-ec"><span>Enter OTP</span><input id="otp" maxlength="6" autocomplete="off"></div>
+      <button class="lg2-btn" id="verify">Verify OTP</button>
+      <div class="lg2-lk"><a id="resend">Resend OTP</a><span></span></div>
+    </div>
+
+    <!-- step 4: credentials -->
+    <div id="s4" class="ewb-hide" style="text-align:left">
+      <div style="font-size:11px;color:#666;margin-bottom:9px" id="credNote">Create your e-Way Bill username and password.</div>
+      <div class="lg2-row"><input id="un" placeholder="Username (8-15 characters) *" maxlength="15" autocomplete="off"></div>
+      <div class="lg2-row"><input id="pw" type="password" placeholder="Password (8-15 characters) *" maxlength="15" autocomplete="new-password"></div>
+      <div class="lg2-row"><input id="pw2" type="password" placeholder="Confirm password *" maxlength="15" autocomplete="new-password"></div>
+      <div style="font-size:10.5px;color:#777;margin:-4px 0 9px;line-height:1.45">Password: 8-15 characters with a capital letter, a small letter, a digit and a special character; no spaces.</div>
+      <button class="lg2-btn" id="save">Register</button>
+    </div>
+
+    <!-- step 5: GSTIN already registered here -->
+    <div id="s5" class="ewb-hide" style="text-align:left">
+      <div class="msg info" style="margin:0 0 10px;font-size:12px" id="exNote"></div>
+      <button class="lg2-btn" id="toLogin" style="margin-bottom:9px">Go to Login</button>
+      <button class="lg2-btn" id="reset" style="background:#8b8b99">Reset password (OTP)</button>
+    </div>
+
+    <div class="lg2-lk"><a href="login.html">Back to Login</a><a href="index.html">Home</a></div>
+  </div>
+</div>
+<script src="js/ewb-rules.js"></script><script src="js/ewb-core.js"></script>
+<script>
+(function(){
+  var $=EWB.$, cap="", S={gstin:"",mode:"new",otp:"",d:{}};
+  EWB.fitZoom(1.25,"#card");
+  var sb=$("#sealBox"); sb.innerHTML=EWB.SEAL; var sv=sb.querySelector("svg"); if(sv){sv.querySelectorAll("*").forEach(function(n){if(n.getAttribute("stroke"))n.setAttribute("stroke","#444");if(n.getAttribute("fill")&&n.getAttribute("fill")!=="none")n.setAttribute("fill","#444");});}
+  $("#icG").innerHTML='<svg viewBox="0 0 16 16"><path d="M2 2h12v12H2zM4.200 4.200v7.600h7.600V4.200zM5.800 5.800h4.400v1.200H5.800zm0 2.200h4.400v1.200H5.800z"/></svg>';
+  $("#eye").innerHTML='<svg viewBox="0 0 16 16"><path d="M8 3C4.300 3 1.500 5.700.4 8c1.100 2.300 3.900 5 7.600 5s6.500-2.700 7.600-5C14.500 5.700 11.700 3 8 3zm0 8.200A3.200 3.200 0 1 1 8 4.800a3.200 3.200 0 0 1 0 6.400z"/></svg>';
+  function newCap(){cap=EWB.captcha($("#cv"));$("#c").value="";}
+  newCap(); $("#rf").onclick=newCap;
+  var reg=EWB.gstRegistration(), d=EWB.DEMO;
+  if(reg){$("#g").value=reg.gstin;}
+  $("#hint").innerHTML=(reg?"GST Portal registration found: <b>"+EWB.esc(reg.legalName||"")+"</b> ("+reg.gstin+").<br>":"No GST Portal registration found in this browser.<br>")+"Any real GSTIN can be registered here. For practice use the demo taxpayer: <a id='useDemo'>"+d.gstin+"</a>";
+  $("#useDemo").onclick=function(){$("#g").value=d.gstin;$("#c").focus();};
+  var STEPS=["s1","s2","s3","s4","s5"];
+  function show(id){STEPS.forEach(function(s){$("#"+s).classList[s===id?"remove":"add"]("ewb-hide");});$("#err").textContent="";if(EWB.refit)EWB.refit();}
+  function fail(m,keepCap){$("#err").textContent=m;if(!keepCap)newCap();if(EWB.refit)EWB.refit();}
+  function mask(u){return u.length<=4?u:u.slice(0,3)+new Array(u.length-4).join("*")+u.slice(-1);}
+  function goLogin(u,p,g,name){
+    try{sessionStorage.setItem("ewbPrefill",JSON.stringify({u:u,p:p,gstin:g}));}catch(e){}
+    try{if(window.HubActivity)HubActivity.log("ewb_register",g,name||"","e-Way Bill registration","ewb");}catch(e){}
+    EWB.dialog("E-Way Bill registration successful.\nGSTIN: "+g+(name?"\nName: "+name:"")+"\n\nYou will now be taken to the login page"+(p?" with your username and password filled in.":".")).then(function(){location.href="login.html";});
+  }
+  /* ---- step 1 ---- */
+  function go(){
+    var g=$("#g").value.trim().toUpperCase(), c=$("#c").value.trim(), mine=!!(reg&&reg.gstin===g);
+    var pr=EWB.gstinProblem(g,{trustPan:mine}); if(pr)return fail(pr);
+    if(!c)return fail("Please enter Captcha.");
+    if(c.toUpperCase()!==cap)return fail("Invalid Captcha. Please try again.");
+    S.gstin=g;
+    if(g===d.gstin)return goLogin(d.username,d.password,g,d.legalName);
+    if(mine)return goLogin(reg.firstLogin?reg.gstin:reg.username,reg.firstLogin?reg.tempPassword:reg.password,g,reg.legalName||"");
+    var ex=EWB.accountByGstin(g);
+    if(ex){S.mode="reset";S.d=ex;$("#exNote").innerHTML="This GSTIN is already registered on this portal.<br>Username: <b>"+EWB.esc(mask(ex.username))+"</b> ("+EWB.esc(ex.legalName)+")";return show("s5");}
+    S.mode="new"; S.d={};
+    $("#gInfo").innerHTML="GSTIN <b>"+g+"</b><br>PAN "+g.slice(2,12)+" ("+EWB.panTypeName(g[5]===undefined?"":g.slice(2,12)[3])+")<br>State: "+EWB.stateName(g.slice(0,2));
+    show("s2");
+  }
+  $("#go").onclick=go; ["g","c"].forEach(function(id){$("#"+id).addEventListener("keydown",function(e){if(e.key==="Enter")go();});});
+  /* ---- step 2: details ---- */
+  function details(){
+    var v={nm:$("#nm").value.trim(),tn:$("#tn").value.trim(),ad:$("#ad").value.trim(),pl:$("#pl").value.trim(),pin:$("#pin").value.trim(),mob:$("#mob").value.trim(),em:$("#em").value.trim()};
+    var NM=/^[A-Za-z0-9][A-Za-z0-9 .,&'()\/-]{2,99}$/, st=S.gstin.slice(0,2);
+    if(!NM.test(v.nm))return "Enter the legal name (3 to 100 characters: letters, digits and . , & ' ( ) / -).";
+    if(v.tn&&!NM.test(v.tn))return "Trade name has invalid characters.";
+    if(v.ad.length<3)return "Enter the address of the principal place of business.";
+    if(!/^[A-Za-z][A-Za-z .'-]{1,49}$/.test(v.pl))return "Enter a valid place / city (letters only).";
+    if(!/^[0-9]{6}$/.test(v.pin))return "PIN code must be 6 digits.";
+    if(!EWB.pinValid(v.pin))return "PIN code "+v.pin+" is not a valid Indian PIN code.";
+    if(EWB.pinStates(v.pin).indexOf(st)<0)return "PIN code "+v.pin+" does not belong to "+EWB.stateName(st)+", the State in your GSTIN.";
+    if(!/^[6-9][0-9]{9}$/.test(v.mob))return "Mobile number must be 10 digits and start with 6, 7, 8 or 9.";
+    if(!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v.em))return "Enter a valid e-mail address.";
+    S.d={gstin:S.gstin,legalName:v.nm,tradeName:v.tn,state:EWB.stateName(st),addr1:v.ad,place:v.pl,pin:v.pin,mobile:v.mob,email:v.em};return "";
+  }
+  function sendOtp(){
+    if(S.mode==="new"){var m=details();if(m)return fail(m,true);}
+    S.otp=String(Math.floor(100000+Math.random()*900000));
+    var mob=S.d.mobile||"";
+    $("#otpNote").textContent="An OTP has been sent to the registered mobile number "+(mob?"XXXXXX"+mob.slice(-4):"")+" and e-mail.";
+    EWB.toast("&#9993; Simulated SMS + e-mail<br>Your OTP for e-Way Bill "+(S.mode==="reset"?"password reset":"registration")+" is <b>"+S.otp+"</b>. Valid for 10 minutes. (Training simulator: nothing is really sent.)");
+    show("s3");
+  }
+  $("#sendOtp").onclick=sendOtp; $("#reset").onclick=function(){sendOtp();}; $("#resend").onclick=sendOtp;
+  $("#toLogin").onclick=function(){try{sessionStorage.setItem("ewbPrefill",JSON.stringify({u:S.d.username,p:"",gstin:S.gstin}));}catch(e){}location.href="login.html";};
+  /* ---- step 3 ---- */
+  $("#verify").onclick=function(){
+    if(!S.otp)return fail("Please click Send OTP first.",true);
+    if($("#otp").value.trim()!==S.otp)return fail("Invalid OTP. Please try again.",true);
+    $("#un").value=S.mode==="reset"?S.d.username:""; $("#un").readOnly=S.mode==="reset";
+    $("#credNote").textContent=S.mode==="reset"?"Set a new password for your e-Way Bill account.":"Create your e-Way Bill username and password."; $("#save").textContent=S.mode==="reset"?"Save new password":"Register"; $("#ttl").textContent=S.mode==="reset"?"Reset Password":"E-Way Bill Registration";
+    show("s4");
+  };
+  /* ---- step 4 ---- */
+  $("#save").onclick=function(){
+    var u=$("#un").value.trim(), p=$("#pw").value, p2=$("#pw2").value, list=EWB.accounts();
+    if(S.mode==="new"){var um=EWB.userNameProblem(u);if(um)return fail(um,true);}
+    var pm=EWB.passwordProblem(p,u);if(pm)return fail(pm,true);
+    if(p!==p2)return fail("Password and confirm password do not match.",true);
+    if(S.mode==="reset"){list.forEach(function(a){if(a.gstin===S.gstin)a.password=p;});EWB.saveAccounts(list);return goLogin(S.d.username,p,S.gstin,S.d.legalName);}
+    var acc=S.d;acc.username=u;acc.password=p;acc.registeredOn=Date.now();list.push(acc);EWB.saveAccounts(list);goLogin(u,p,S.gstin,acc.legalName);
+  };
+})();
+</script>
+<script src="../shared/hub-activity.js"></script>
+<script src="../shared/back-to-hub.js" data-pos="br" defer></script>
+</body></html>

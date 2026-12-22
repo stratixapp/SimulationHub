@@ -1,0 +1,76 @@
+/* Real-browser (Chromium) test for Steps 1–2 of the UAE lab. Usage: node tests/browser/uae-step12.browser.test.js <dir containing node_modules with playwright-core and @sparticuz/chromium>
+ * Complements the jsdom suites: real layout, real events, real date inputs, real console errors. */
+const path = require('path'), http = require('http'), fs = require('fs');
+const nm = path.resolve(process.argv[2] || '.', 'node_modules');
+const sp = require(path.join(nm, '@sparticuz/chromium')); const chromium = sp.default || sp; const { chromium: pw } = require(path.join(nm, 'playwright-core'));
+const ROOT = path.resolve(__dirname, '..', '..');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') u = '/index.html'; const f = path.join(ROOT, u); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('nf'); } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+let pass = 0, fail = 0; const t = (n, ok, extra) => { if (ok) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (extra ? ' :: ' + extra : '')); } };
+(async () => {
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port + '/';
+  const exe = await chromium.executablePath(); const browser = await pw.launch({ executablePath: exe, args: chromium.args, headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const external = []; page.on('request', rq => { if (!rq.url().startsWith(base) && !rq.url().startsWith('data:') && !rq.url().startsWith('blob:')) external.push(rq.url()); });
+  const txt = async () => await page.textContent('#uaeRoot');
+  try {
+    await page.goto(base); await page.fill('#login_username', 'admin'); await page.fill('#login_password', 'admin123'); await page.click('#loginForm button[type=submit], #loginForm .btn-primary'); await page.waitForSelector('[data-nav-route="uae-payroll"]');
+    await page.click('[data-nav-route="uae-payroll"]'); await page.waitForSelector('#uaeRoot [data-tab="employees"]');
+    console.log('# Step 1 documents in a real browser');
+    await page.click('[data-tab="employees"]'); await page.waitForSelector('#uaeEmpBody tr');
+    t('six employees listed with masked Emirates IDs', (await page.locator('#uaeEmpBody tr').count()) === 6 && /EID 784-\*{4}-\*{4}\d{3}-\d/.test(await txt()));
+    t('no full Emirates ID is visible anywhere in the rendered page text', !/784-0000-\d{7}-\d/.test(await page.textContent('body')));
+    t('compliance panel renders a table with an EXPIRED row', /EXPIRED/.test(await page.locator('#uaeDocCompliance').textContent()));
+    await page.click('[data-uae-action="add"]'); await page.waitForSelector('#uae_emiratesId');
+    t('add form starts with blank document fields', (await page.inputValue('#uae_emiratesId')) === '' && (await page.inputValue('#uae_passportNo')) === '');
+    await page.fill('#uae_name', 'Browser Person'); await page.click('[data-uae-action="gen-eid"]');
+    const gen = await page.inputValue('#uae_emiratesId'); t('Generate button fills a training Emirates ID and keeps typed text', /^784-0000-\d{7}-\d$/.test(gen) && (await page.inputValue('#uae_name')) === 'Browser Person', gen);
+    await page.fill('#uae_emiratesId', '784-1990-1234567-0'); await page.fill('#uae_empNo', 'UAE-E041'); await page.click('[data-uae-action="save-emp"]');
+    t('a real-looking ID is rejected visibly (error text in the DOM, form still open)', /Check digit is wrong|Training only/.test(await txt()) && (await page.locator('#uae_emiratesId').count()) === 1);
+    await page.click('[data-uae-action="cancel-emp"]');
+    console.log('# Step 3 GPSSA + Emiratisation in a real browser');
+    const ep = await page.locator('#uaeEmiratisation').textContent();
+    t('Emiratisation & GPSSA panel renders with E005 on Law 7/1999 and the 5% / 12.5% / 2.5% split', /Needs Review/.test(ep) && /Federal Law 7\/1999/.test(ep) && /1,075\.00 \/ 2,687\.50 \/ 537\.50/.test(ep));
+    t('the panel table fits its container (scrolls inside, not the page)', await page.evaluate(() => { const t = document.querySelector('#uaeEmiratisation .table-scroll'); return !!t && t.scrollWidth >= t.clientWidth; }));
+    await page.click('[data-tab="config"]'); await page.waitForSelector('#uae_emiratisationHeadcountOverride'); await page.fill('#uae_emiratisationHeadcountOverride', '60'); await page.fill('#uae_emiratisationSkilledOverride', '50'); await page.click('[data-uae-action="save-config"]');
+    await page.click('[data-tab="employees"]'); await page.waitForSelector('#uaeEmiratisation');
+    t('simulated 60-employee company switches the panel to the 50+ track', /Track 50\+/.test(await page.locator('#uaeEmiratisation').textContent()));
+    await page.click('[data-tab="config"]'); await page.fill('#uae_emiratisationHeadcountOverride', ''); await page.fill('#uae_emiratisationSkilledOverride', ''); await page.click('[data-uae-action="save-config"]');
+    console.log('# Step 2 working hours in a real browser');
+    await page.click('[data-tab="config"]'); await page.waitForSelector('#uae_ramadanPeriods');
+    await page.fill('#uae_ramadanPeriods', '2026-01-05 to 2026-01-20'); await page.click('[data-uae-action="save-config"]');
+    t('short Ramadan period shows the 29-or-30-day error', /29 or 30 days/.test(await txt()));
+    await page.fill('#uae_ramadanPeriods', '2026-01-05 to 2026-02-03'); await page.click('[data-uae-action="save-config"]');
+    const cfg = await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.endsWith('__uae_config')))));
+    t('valid Ramadan period persisted', cfg.ramadanPeriods && cfg.ramadanPeriods.length === 1 && cfg.ramadanPeriods[0].to === '2026-02-03');
+    await page.click('[data-tab="runs"]'); await page.fill('#uae_newRunMonth', '2026-01'); await page.click('[data-uae-action="run-create"]'); await page.waitForSelector('[data-uae-action="run-ot-derive"]');
+    await page.selectOption('#uae_ot_emp', 'UAE-E002'); await page.fill('#uae_ot_date', '2026-01-12'); await page.fill('#uae_ot_shiftstart', '08:00'); await page.fill('#uae_ot_hours', '8'); await page.click('[data-uae-action="run-ot-derive"]');
+    t('derive helper fills 14:00–16:00 in real time inputs', (await page.inputValue('#uae_ot_start')) === '14:00' && (await page.inputValue('#uae_ot_end')) === '16:00');
+    await page.click('[data-uae-action="run-ot-add"]');
+    for (let i = 0; i < 14; i++) { const cur = await page.textContent('[aria-current="step"]'); if (/Review Exceptions/.test(cur)) break; await page.click('[data-uae-action="run-advance"]'); }
+    t('Review Exceptions lists the Ramadan overtime warning', /is in Ramadan: normal hours that day are 6h/.test(await txt()));
+    await page.click('[data-uae-action="run-back"]');
+    console.log('# Tally Check in a real browser');
+    await page.click('[data-tab="tally"]'); await page.waitForSelector('#tc_task'); await page.selectOption('#tc_task', 'wps-payment');
+    const net = await page.evaluate(() => { const run = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.endsWith('__uae_runs'))))[0]; return (AccTally.payrollFacts(run).netFils / 100).toFixed(2); });
+    await page.selectOption('#tc_v0_type', 'journal'); await page.fill('#tc_v0_l0_ledger', 'Salary Payable'); await page.selectOption('#tc_v0_l0_group', 'Current Liabilities'); await page.selectOption('#tc_v0_l0_side', 'Dr'); await page.fill('#tc_v0_l0_aed', net);
+    await page.fill('#tc_v0_l1_ledger', 'My Bank'); await page.selectOption('#tc_v0_l1_group', 'Bank Accounts'); await page.selectOption('#tc_v0_l1_side', 'Cr'); await page.fill('#tc_v0_l1_aed', net); await page.click('[data-uae-action="tc-check"]');
+    t('a Journal that touches the bank is refused in the real browser with a hint', /Cash and Bank ledgers cannot be used in a Journal/.test(await txt()) && /Hint:/.test(await txt()));
+    await page.selectOption('#tc_v0_type', 'payment'); await page.click('[data-uae-action="tc-check"]');
+    t('the same entry as a Payment voucher matches the model and unlocks the model solution', /Result: Matches the model/.test(await txt()) && (await page.locator('#tcKey').count()) === 1);
+    t('Tally Check controls are labelled and the tab has no horizontal page scroll', await page.evaluate(() => Array.from(document.querySelectorAll('#uaeRoot [data-tc]')).every(el => el.getAttribute('aria-label') || document.querySelector('label[for="' + el.id + '"]')) && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+    await page.click('[data-tab="runs"]'); await page.click('[data-uae-action="run-open"]').catch(() => {});
+    await page.click('[data-tab="leave"]'); await page.waitForSelector('#uae_lv_type');
+    t('Hajj leave is offered in the real select', (await page.locator('#uae_lv_type option[value="hajj"]').count()) === 1);
+    console.log('# layout, accessibility, hygiene');
+    await page.click('[data-tab="employees"]');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1); t('no horizontal page scroll at 1280px on the employees tab', !overflow);
+    await page.setViewportSize({ width: 390, height: 800 }); await page.waitForTimeout(150);
+    t('no horizontal page scroll at 390px (mobile) on the employees tab', !(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)));
+    const unlabeled = await page.evaluate(() => Array.from(document.querySelectorAll('#uaeRoot input:not([type=hidden]),#uaeRoot select,#uaeRoot textarea')).filter(el => !el.id || (!document.querySelector('label[for="' + el.id + '"]') && !el.getAttribute('aria-label'))).map(el => el.id || el.name || el.type)); t('every visible form control on this tab has a label', unlabeled.length === 0, unlabeled.join(','));
+    t('no uncaught script errors or console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+    t('no request left localhost', external.length === 0, external.slice(0, 3).join(' | '));
+  } catch (e) { fail++; console.log('  FAIL exception :: ' + e.message.split('\n')[0]); }
+  await browser.close(); srv.close(); console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();

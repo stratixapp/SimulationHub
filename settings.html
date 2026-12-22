@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin console · Dot Simulator Hub</title>
+<meta name="robots" content="noindex">
+<script>(function(){try{if(localStorage.getItem('hub_admin_theme_v1')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="stylesheet" href="admin/hub-admin.css">
+<script src="shared/file-origin-guard.js"></script>
+<script src="shared/access-id.js"></script>
+<script src="shared/hub-activity.js"></script>
+</head>
+<body>
+<!-- ============ LOCK SCREEN (the owner's DOT access code opens the console) ============ -->
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="lock-ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>Admin console</h1>
+    <p>Enter your DOT access code to see who used the simulators, their accounts, logins and how much space each app uses.</p>
+    <input type="password" id="code" inputmode="numeric" maxlength="24" placeholder="••••••••" aria-label="DOT access code" autofocus>
+    <div class="err" id="lockErr" role="alert"></div>
+    <button class="btn wide" type="submit">Unlock</button>
+    <p style="margin:16px 0 0"><a href="index.html" style="color:var(--text-2);font-size:13px">← Back to the hub</a></p>
+  </form>
+</div>
+<!-- ============ CONSOLE ============ -->
+<div id="app" hidden>
+  <header class="top">
+    <div><h1>Admin console</h1><small>Dot Simulator Hub · this computer only</small></div>
+    <span class="sp"></span>
+    <span class="chip" id="lockTimer" title="The console locks itself after a period without use">Auto-lock 15:00</span>
+    <button class="btn" id="themeBtn" type="button" aria-label="Switch light and dark" title="Light / dark">☾</button>
+    <button class="btn" id="lockBtn" type="button">🔒 Lock</button>
+    <a class="btn" href="index.html">← Hub</a>
+  </header>
+  <div class="wrap">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Admin sections"></nav>
+    <main id="content" aria-live="polite"></main>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="admin/hub-admin.js"></script>
+</body>
+</html>

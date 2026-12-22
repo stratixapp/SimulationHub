@@ -1,0 +1,1741 @@
+{
+ "generated": "deterministic (no clock)",
+ "scenarios": [
+  {
+   "id": "S2",
+   "block": "A",
+   "title": "Payroll for January 2026: put the month into the books",
+   "story": "It is the last working day of January. The payroll clerk has calculated the payroll but the bank has not been paid yet. The accountant must record the month's payroll in Tally.",
+   "steps": [
+    "Open the UAE Payroll Lab, tab Payroll Runs. Create the run for month 2026-01.",
+    "Add one overtime entry: employee UAE-E002, date 2026-01-12, 18:00 to 20:00, day type Regular day, approved. Keep every other input at its default.",
+    "Advance the run until it reaches Review Exceptions (resolve or waive warnings with a short note when asked). The figures below must match your register."
+   ],
+   "why": "Learn: costs are recorded when they are earned, not when they are paid; and not every figure in the register is a cost to the employer.",
+   "appTask": "accrual",
+   "source": [
+    {
+     "label": "Basic salary and allowances (earnings, excluding overtime)",
+     "aed": "67,187.10"
+    },
+    {
+     "label": "Overtime",
+     "aed": "46.88"
+    },
+    {
+     "label": "Employee pension (GPSSA) deducted from salaries",
+     "aed": "1,075.00"
+    },
+    {
+     "label": "Net pay to employees (WPS total)",
+     "aed": "66,158.98"
+    },
+    {
+     "label": "Employer GPSSA contribution (cash share)",
+     "aed": "2,687.50"
+    },
+    {
+     "label": "Government GPSSA support (paid by the government)",
+     "aed": "537.50"
+    }
+   ],
+   "task": "The payroll for 2026-01 has been calculated but nothing has been paid yet. Pass the entry (or entries) that put the month's payroll into the books on 2026-01-31. Use the figures in your payroll register.",
+   "vouchers": [
+    {
+     "type": "journal",
+     "date": "2026-01-31",
+     "narration": "Payroll for 2026-01: record the cost of the month",
+     "lines": [
+      {
+       "ledger": "Salaries & Wages",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "67,187.10"
+      },
+      {
+       "ledger": "Overtime",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "46.88"
+      },
+      {
+       "ledger": "Employer GPSSA Contribution",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "2,687.50"
+      },
+      {
+       "ledger": "Salary Payable",
+       "group": "Current Liabilities",
+       "side": "Cr",
+       "aed": "66,158.98"
+      },
+      {
+       "ledger": "GPSSA Payable",
+       "group": "Current Liabilities",
+       "side": "Cr",
+       "aed": "3,762.50"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 1,
+   "check": [
+    {
+     "label": "Closing balance of Bank Account",
+     "value": "AED 500,000.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 569,921.48"
+    },
+    {
+     "label": "Closing balance of Salary Payable",
+     "value": "AED 66,158.98 Cr"
+    }
+   ],
+   "cumulative": "Create a new Tally company for the financial year 2026 with the opening balances below. Keep using it for S3, S4 and S5.",
+   "opening": [
+    {
+     "ledger": "Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "500,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "500,000.00"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "block": "A",
+   "title": "Salaries paid through WPS",
+   "story": "The WPS file was accepted by the bank and salaries have reached the employees' accounts.",
+   "steps": [],
+   "why": "Learn: paying a liability is not an expense. Money leaves the bank only now.",
+   "appTask": "wps-payment",
+   "source": [
+    {
+     "label": "WPS file total (net pay)",
+     "aed": "66,158.98"
+    }
+   ],
+   "task": "The WPS file for 2026-01 was accepted by the bank and the salaries have reached the employees' accounts. Pass the entry for the payment.",
+   "vouchers": [
+    {
+     "type": "payment",
+     "date": "2026-01-31",
+     "narration": "Salaries paid through WPS",
+     "lines": [
+      {
+       "ledger": "Salary Payable",
+       "group": "Current Liabilities",
+       "side": "Dr",
+       "aed": "66,158.98"
+      },
+      {
+       "ledger": "Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "66,158.98"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 1,
+   "check": [
+    {
+     "label": "Closing balance of Bank Account",
+     "value": "AED 433,841.02 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 503,762.50"
+    }
+   ],
+   "cumulative": "Continue in the same Tally company you used for S2 (cumulative figures).",
+   "opening": null
+  },
+  {
+   "id": "S4",
+   "block": "A",
+   "title": "Pension contribution paid to GPSSA",
+   "story": "The company pays the month's GPSSA contribution through the bank, before the 15th of the following month (GPSSA due-date rule, official FAQ).",
+   "steps": [],
+   "why": "Learn: statutory amounts are collected from employees and paid on; part of the payment is the employee's own money.",
+   "appTask": "gpssa-remittance",
+   "source": [
+    {
+     "label": "Employee share collected from salaries",
+     "aed": "1,075.00"
+    },
+    {
+     "label": "Employer share",
+     "aed": "2,687.50"
+    },
+    {
+     "label": "Government support (not paid by the employer)",
+     "aed": "537.50"
+    }
+   ],
+   "task": "The employer paid the month's GPSSA contribution through the bank. Pass the entry for the payment.",
+   "vouchers": [
+    {
+     "type": "payment",
+     "date": "2026-01-31",
+     "narration": "Pension contribution paid to GPSSA",
+     "lines": [
+      {
+       "ledger": "GPSSA Payable",
+       "group": "Current Liabilities",
+       "side": "Dr",
+       "aed": "3,762.50"
+      },
+      {
+       "ledger": "Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "3,762.50"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 1,
+   "check": [
+    {
+     "label": "Closing balance of Bank Account",
+     "value": "AED 430,078.52 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 500,000.00"
+    }
+   ],
+   "cumulative": "Continue in the same Tally company you used for S2 (cumulative figures).",
+   "opening": null
+  },
+  {
+   "id": "S5",
+   "block": "A",
+   "title": "Gratuity provision for January",
+   "story": "Under the lab's accounting policy the company provides for gratuity as if each eligible employee left on the last day of the month.",
+   "steps": [],
+   "why": "Learn: a future payment that is already earned is a cost of this month (accrual principle).",
+   "appTask": "gratuity-provision",
+   "source": [
+    {
+     "label": "Gratuity liability at the end of the previous month",
+     "aed": "49,552.33"
+    },
+    {
+     "label": "Gratuity liability at the end of 2026-01",
+     "aed": "50,919.72"
+    }
+   ],
+   "task": "Management provides for gratuity as if each eligible employee left on the last day of the month (accounting policy of this lab). Pass the entry for the month's movement in the provision.",
+   "vouchers": [
+    {
+     "type": "journal",
+     "date": "2026-01-31",
+     "narration": "End-of-service (gratuity) provision for 2026-01",
+     "lines": [
+      {
+       "ledger": "Gratuity Expense",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "1,367.39"
+      },
+      {
+       "ledger": "Provision for Gratuity",
+       "group": "Provisions",
+       "side": "Cr",
+       "aed": "1,367.39"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 1,
+   "check": [
+    {
+     "label": "Closing balance of Bank Account",
+     "value": "AED 430,078.52 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 501,367.39"
+    }
+   ],
+   "cumulative": "Continue in the same Tally company you used for S2 (cumulative figures).",
+   "opening": null
+  },
+  {
+   "id": "S6",
+   "block": "B",
+   "title": "Salary advance to an employee and recovery through payroll",
+   "story": "Sara (Accounts Assistant) asked for an advance because of a family emergency. HR approved AED 3,000. It is recovered AED 1,000 a month through payroll, starting with the February salary.",
+   "why": "Learn: an advance is money the employee owes the company (an asset), not an expense; recovering it reduces the asset.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Advance approved and paid on 2 Feb 2026",
+     "aed": "3,000.00"
+    },
+    {
+     "label": "Sara: basic salary for February",
+     "aed": "8,000.00"
+    },
+    {
+     "label": "Sara: housing allowance for February",
+     "aed": "2,000.00"
+    },
+    {
+     "label": "Advance recovered through the February payroll",
+     "aed": "1,000.00"
+    }
+   ],
+   "task": "Pass the entries for (a) the advance on 2 February, (b) the February salary on 28 February and (c) the payment of the net salary the same day.",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "50,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "50,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "payment",
+     "date": "2026-02-02",
+     "narration": "Salary advance to Sara",
+     "lines": [
+      {
+       "ledger": "Staff Loans & Advances",
+       "group": "Loans & Advances (Asset)",
+       "side": "Dr",
+       "aed": "3,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "3,000.00"
+      }
+     ]
+    },
+    {
+     "type": "journal",
+     "date": "2026-02-28",
+     "narration": "February salary of Sara",
+     "lines": [
+      {
+       "ledger": "Salaries & Wages",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "10,000.00"
+      },
+      {
+       "ledger": "Salary Payable",
+       "group": "Current Liabilities",
+       "side": "Cr",
+       "aed": "9,000.00"
+      },
+      {
+       "ledger": "Staff Loans & Advances",
+       "group": "Loans & Advances (Asset)",
+       "side": "Cr",
+       "aed": "1,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-02-28",
+     "narration": "February salary paid to Sara",
+     "lines": [
+      {
+       "ledger": "Salary Payable",
+       "group": "Current Liabilities",
+       "side": "Dr",
+       "aed": "9,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "9,000.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 3,
+   "check": [
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 38,000.00 Dr"
+    },
+    {
+     "label": "Closing balance of Staff Loans & Advances",
+     "value": "AED 2,000.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 50,000.00"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Debiting the advance to a salary expense account.",
+    "Forgetting that the recovery reduces what the employee owes, not what the company owes the bank.",
+    "Paying the full AED 10,000 in the last voucher."
+   ],
+   "discuss": [
+    "Which deduction limits does the Payroll Lab apply to recoveries of loans and advances? Find them in Salary Structure.",
+    "Why does HR need written approval before the advance is paid?"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S7",
+   "block": "B",
+   "title": "Resignation: paying the gratuity",
+   "story": "Hassan (Sales Executive, joined 1 April 2021, basic salary AED 9,000) resigned and his last working day is 31 March 2026. His gratuity is calculated with the Payroll Lab (Exit & Settlement) and paid by bank transfer. A provision for his gratuity has been built up in the books every month.",
+   "why": "Learn: when the payment is made the provision is used up; only the part not yet provided is a new cost.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Gratuity provision held for Hassan at 28 Feb 2026",
+     "aed": "30,982.19"
+    },
+    {
+     "label": "Gratuity payable at 31 Mar 2026 (Payroll Lab worksheet)",
+     "aed": "31,524.66"
+    }
+   ],
+   "task": "Pass the entries for the settlement on 31 March 2026. Opening balances also include the provision of AED 30,982.19 (Cr). Because Profit & Loss A/c cannot be created as a normal ledger in Tally, enter last years' accumulated charge as the opening balance of the Profit & Loss A/c ledger (Dr).",
+   "steps": [
+    "In the HR app, Employee Master: add Hassan as a foreign full-time employee, mainland, joined 2021-04-01, basic salary AED 9,000 (use fictional identity numbers).",
+    "Open the gratuity calculation for him with last working day 2026-03-31 (Exit & Settlement). It must show a gross gratuity of AED 31,524.66. If it differs, check the join date, basic salary and last working day."
+   ],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "400,000.00"
+    },
+    {
+     "ledger": "Profit & Loss A/c",
+     "group": "Profit & Loss A/c (ready-made ledger)",
+     "side": "Dr",
+     "aed": "30,982.19"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "400,000.00"
+    },
+    {
+     "ledger": "Provision for Gratuity",
+     "group": "Provisions",
+     "side": "Cr",
+     "aed": "30,982.19"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "journal",
+     "date": "2026-03-31",
+     "narration": "Top-up of Hassan gratuity provision to the amount payable",
+     "lines": [
+      {
+       "ledger": "Gratuity Expense",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "542.47"
+      },
+      {
+       "ledger": "Provision for Gratuity",
+       "group": "Provisions",
+       "side": "Cr",
+       "aed": "542.47"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-31",
+     "narration": "Gratuity paid to Hassan",
+     "lines": [
+      {
+       "ledger": "Provision for Gratuity",
+       "group": "Provisions",
+       "side": "Dr",
+       "aed": "31,524.66"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "31,524.66"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 2,
+   "check": [
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 368,475.34 Dr"
+    },
+    {
+     "label": "Closing balance of Provision for Gratuity",
+     "value": "AED 0.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 400,000.00"
+    },
+    {
+     "label": "Gratuity Expense for the period",
+     "value": "AED 542.47"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Debiting the whole payment to Gratuity Expense (the provision already covered most of it).",
+    "Leaving a balance in the provision after Hassan has been paid."
+   ],
+   "discuss": [
+    "The Exit & Settlement tab shows the calculation: which service days count and why?",
+    "What would change if the employee had been terminated instead of resigning?"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S8",
+   "block": "B",
+   "title": "Petty cash and office admin expenses",
+   "story": "The office admin keeps a petty cash float. On 1 March she draws AED 2,000 from the bank. During March she pays for stationery (with 5% VAT), a courier (with 5% VAT) and a staff Emirates ID renewal fee (a government fee: treat it as outside VAT in this exercise). At month end the float is topped up by what was spent.",
+   "why": "Learn: Contra, Payment and VAT lines; why a Journal can never touch cash or bank.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Cash drawn from the bank, 1 Mar",
+     "aed": "2,000.00"
+    },
+    {
+     "label": "Stationery bill: price 420.00 + VAT 21.00 = 441.00, paid from petty cash on 4 Mar",
+     "aed": "441.00"
+    },
+    {
+     "label": "Courier bill: price 100.00 + VAT 5.00 = 105.00, paid on 11 Mar",
+     "aed": "105.00"
+    },
+    {
+     "label": "Emirates ID renewal fee paid on 18 Mar (training amount, no VAT)",
+     "aed": "370.00"
+    },
+    {
+     "label": "Top-up on 31 Mar equals the amount spent",
+     "aed": "916.00"
+    }
+   ],
+   "task": "Pass the five vouchers. Use the right voucher type for each (the F-keys help you decide).",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "100,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "100,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "contra",
+     "date": "2026-03-01",
+     "narration": "Cash drawn for petty cash",
+     "lines": [
+      {
+       "ledger": "Petty Cash",
+       "group": "Cash-in-hand",
+       "side": "Dr",
+       "aed": "2,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "2,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-04",
+     "narration": "Stationery incl. VAT",
+     "lines": [
+      {
+       "ledger": "Stationery",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "420.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "21.00"
+      },
+      {
+       "ledger": "Petty Cash",
+       "group": "Cash-in-hand",
+       "side": "Cr",
+       "aed": "441.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-11",
+     "narration": "Courier charges incl. VAT",
+     "lines": [
+      {
+       "ledger": "Courier Charges",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "100.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "5.00"
+      },
+      {
+       "ledger": "Petty Cash",
+       "group": "Cash-in-hand",
+       "side": "Cr",
+       "aed": "105.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-18",
+     "narration": "Emirates ID renewal fee (training amount)",
+     "lines": [
+      {
+       "ledger": "Visa & Emirates ID Fees",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "370.00"
+      },
+      {
+       "ledger": "Petty Cash",
+       "group": "Cash-in-hand",
+       "side": "Cr",
+       "aed": "370.00"
+      }
+     ]
+    },
+    {
+     "type": "contra",
+     "date": "2026-03-31",
+     "narration": "Petty cash topped up",
+     "lines": [
+      {
+       "ledger": "Petty Cash",
+       "group": "Cash-in-hand",
+       "side": "Dr",
+       "aed": "916.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "916.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 5,
+   "check": [
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 97,084.00 Dr"
+    },
+    {
+     "label": "Closing balance of Petty Cash",
+     "value": "AED 2,000.00 Dr"
+    },
+    {
+     "label": "Closing balance of Input VAT",
+     "value": "AED 26.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 100,000.00"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Using a Journal for the cash withdrawal.",
+    "Putting VAT into the expense instead of a separate Input VAT ledger.",
+    "Forgetting that the top-up is a transfer between your own accounts."
+   ],
+   "discuss": [
+    "Why is input VAT not a business expense?",
+    "Which document should every petty-cash payment have attached?"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S9",
+   "block": "B",
+   "title": "Goods bought on credit with VAT, a return and a payment",
+   "story": "On 5 March the company bought goods for resale from Gulf Traders LLC on credit. On 12 March AED 2,000 worth of goods (plus VAT) were returned. On 25 March AED 30,000 was paid by bank transfer.",
+   "why": "Learn: Purchase, Debit Note and Payment vouchers; the supplier account and input VAT.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Invoice 5 Mar: goods 50,000.00 + VAT 5% 2,500.00",
+     "aed": "52,500.00"
+    },
+    {
+     "label": "Debit note 12 Mar: goods 2,000.00 + VAT 100.00",
+     "aed": "2,100.00"
+    },
+    {
+     "label": "Bank transfer 25 Mar",
+     "aed": "30,000.00"
+    }
+   ],
+   "task": "Pass the three vouchers. Create Gulf Traders LLC under the correct party group.",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "200,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "200,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "purchase",
+     "date": "2026-03-05",
+     "narration": "Goods from Gulf Traders LLC",
+     "lines": [
+      {
+       "ledger": "Purchases",
+       "group": "Purchase Accounts",
+       "side": "Dr",
+       "aed": "50,000.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "2,500.00"
+      },
+      {
+       "ledger": "Gulf Traders LLC",
+       "group": "Sundry Creditors",
+       "side": "Cr",
+       "aed": "52,500.00"
+      }
+     ]
+    },
+    {
+     "type": "debitNote",
+     "date": "2026-03-12",
+     "narration": "Goods returned to Gulf Traders LLC",
+     "lines": [
+      {
+       "ledger": "Gulf Traders LLC",
+       "group": "Sundry Creditors",
+       "side": "Dr",
+       "aed": "2,100.00"
+      },
+      {
+       "ledger": "Purchases",
+       "group": "Purchase Accounts",
+       "side": "Cr",
+       "aed": "2,000.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Cr",
+       "aed": "100.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-25",
+     "narration": "Part payment to Gulf Traders LLC",
+     "lines": [
+      {
+       "ledger": "Gulf Traders LLC",
+       "group": "Sundry Creditors",
+       "side": "Dr",
+       "aed": "30,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "30,000.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 3,
+   "check": [
+    {
+     "label": "Closing balance of Gulf Traders LLC",
+     "value": "AED 20,400.00 Cr"
+    },
+    {
+     "label": "Closing balance of Input VAT",
+     "value": "AED 2,400.00 Dr"
+    },
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 170,000.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 218,000.00"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Reversing the VAT on the return incorrectly (input VAT goes down).",
+    "Debiting Purchases for the return."
+   ],
+   "discuss": [
+    "Why does a return reduce both the supplier balance and the input VAT?",
+    "What does the supplier balance of the check figure tell the accountant to do next?"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S10",
+   "block": "B",
+   "title": "Sales with VAT, an export sale, a receipt and a credit note",
+   "story": "On 10 March the company invoiced Al Noor Stores for AED 80,000 plus VAT. On 15 March it sold AED 20,000 of goods to Kochi Exports (a zero-rated export sale). Al Noor Stores paid AED 50,000 on 20 March and returned goods worth AED 5,000 plus VAT on 22 March.",
+   "why": "Learn: Sales, Receipt and Credit Note vouchers; output VAT; zero-rated sales.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Invoice 10 Mar: goods 80,000.00 + VAT 5% 4,000.00",
+     "aed": "84,000.00"
+    },
+    {
+     "label": "Export invoice 15 Mar (VAT 0%)",
+     "aed": "20,000.00"
+    },
+    {
+     "label": "Receipt 20 Mar",
+     "aed": "50,000.00"
+    },
+    {
+     "label": "Credit note 22 Mar: goods 5,000.00 + VAT 250.00",
+     "aed": "5,250.00"
+    }
+   ],
+   "task": "Pass the four vouchers. In Tally keep the export sales in a separate sales ledger so that the VAT report can tell them apart.",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "150,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "150,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "sales",
+     "date": "2026-03-10",
+     "narration": "Invoice to Al Noor Stores",
+     "lines": [
+      {
+       "ledger": "Al Noor Stores",
+       "group": "Sundry Debtors",
+       "side": "Dr",
+       "aed": "84,000.00"
+      },
+      {
+       "ledger": "Sales",
+       "group": "Sales Accounts",
+       "side": "Cr",
+       "aed": "80,000.00"
+      },
+      {
+       "ledger": "Output VAT",
+       "group": "Duties & Taxes",
+       "side": "Cr",
+       "aed": "4,000.00"
+      }
+     ]
+    },
+    {
+     "type": "sales",
+     "date": "2026-03-15",
+     "narration": "Export sale to Kochi Exports (zero-rated)",
+     "lines": [
+      {
+       "ledger": "Kochi Exports",
+       "group": "Sundry Debtors",
+       "side": "Dr",
+       "aed": "20,000.00"
+      },
+      {
+       "ledger": "Export Sales",
+       "group": "Sales Accounts",
+       "side": "Cr",
+       "aed": "20,000.00"
+      }
+     ]
+    },
+    {
+     "type": "receipt",
+     "date": "2026-03-20",
+     "narration": "Receipt from Al Noor Stores",
+     "lines": [
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Dr",
+       "aed": "50,000.00"
+      },
+      {
+       "ledger": "Al Noor Stores",
+       "group": "Sundry Debtors",
+       "side": "Cr",
+       "aed": "50,000.00"
+      }
+     ]
+    },
+    {
+     "type": "creditNote",
+     "date": "2026-03-22",
+     "narration": "Goods returned by Al Noor Stores",
+     "lines": [
+      {
+       "ledger": "Sales",
+       "group": "Sales Accounts",
+       "side": "Dr",
+       "aed": "5,000.00"
+      },
+      {
+       "ledger": "Output VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "250.00"
+      },
+      {
+       "ledger": "Al Noor Stores",
+       "group": "Sundry Debtors",
+       "side": "Cr",
+       "aed": "5,250.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 4,
+   "check": [
+    {
+     "label": "Closing balance of Al Noor Stores",
+     "value": "AED 28,750.00 Dr"
+    },
+    {
+     "label": "Closing balance of Kochi Exports",
+     "value": "AED 20,000.00 Dr"
+    },
+    {
+     "label": "Closing balance of Output VAT",
+     "value": "AED 3,750.00 Cr"
+    },
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 200,000.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 248,750.00"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Charging 5% VAT on the export sale.",
+    "Crediting the customer with the goods value only (the credit note includes the VAT)."
+   ],
+   "discuss": [
+    "Why is the zero-rated sale still reported to the tax authority?",
+    "What is the difference between zero-rated and exempt?"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S11",
+   "block": "B",
+   "title": "Quarter-end VAT: settling output and input VAT",
+   "story": "At the end of the quarter the VAT ledgers show output VAT of AED 3,750.00 (Cr) and input VAT of AED 2,400.00 (Dr). The accountant prepares the return figure, records the VAT payable and pays it by bank on the due date given by the instructor.",
+   "why": "Learn: VAT is collected for the government; the company pays only the difference between what it collected and what it paid.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Output VAT collected from customers (ledger balance)",
+     "aed": "3,750.00"
+    },
+    {
+     "label": "Input VAT paid to suppliers (ledger balance)",
+     "aed": "2,400.00"
+    }
+   ],
+   "task": "Pass the journal that closes the two VAT ledgers into VAT Payable, then the payment. (The exercise keeps both dates in the same financial year; ask your instructor for the real due date rules.)",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "60,000.00"
+    },
+    {
+     "ledger": "Input VAT",
+     "group": "Duties & Taxes",
+     "side": "Dr",
+     "aed": "2,400.00"
+    },
+    {
+     "ledger": "Output VAT",
+     "group": "Duties & Taxes",
+     "side": "Cr",
+     "aed": "3,750.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "58,650.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "journal",
+     "date": "2026-03-31",
+     "narration": "VAT for the quarter transferred to VAT payable",
+     "lines": [
+      {
+       "ledger": "Output VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "3,750.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Cr",
+       "aed": "2,400.00"
+      },
+      {
+       "ledger": "VAT Payable",
+       "group": "Duties & Taxes",
+       "side": "Cr",
+       "aed": "1,350.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-31",
+     "narration": "VAT paid to the tax authority",
+     "lines": [
+      {
+       "ledger": "VAT Payable",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "1,350.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "1,350.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 2,
+   "check": [
+    {
+     "label": "Closing balance of VAT Payable",
+     "value": "AED 0.00 Dr"
+    },
+    {
+     "label": "Closing balance of Company Bank Account",
+     "value": "AED 58,650.00 Dr"
+    },
+    {
+     "label": "Closing balance of Output VAT",
+     "value": "AED 0.00 Dr"
+    },
+    {
+     "label": "Trial Balance total, group view (Dr and Cr ledgers inside one group are netted; if your Tally shows ledgers instead, rely on the balances above)",
+     "value": "AED 58,650.00"
+    }
+   ],
+   "facts": [],
+   "mistakes": [
+    "Paying the output VAT in full.",
+    "Leaving balances in the input and output VAT ledgers."
+   ],
+   "discuss": [
+    "If input VAT were larger than output VAT, what would the entry look like?",
+    "Where would you find the VAT return deadline? (Check the tax authority's website, do not trust memory.)"
+   ],
+   "cumulative": "Create a new Tally company (FY 2026) with the opening balances below.",
+   "integrity": true
+  },
+  {
+   "id": "S12",
+   "block": "B",
+   "title": "Bank reconciliation at 31 March",
+   "story": "The bank statement arrived. The accountant compares it with the Bank Account ledger in Tally, finds what is missing from the books, and explains the rest.",
+   "why": "Learn: the bank and the books are both right but at different moments; only real differences need an entry.",
+   "appTask": null,
+   "source": [
+    {
+     "label": "Bank statement: opening balance 1 Mar",
+     "aed": "100,000.00"
+    },
+    {
+     "label": "Credit 28 Mar: cheque from Al Noor Stores",
+     "aed": "12,000.00"
+    },
+    {
+     "label": "Debit 29 Mar: office rent",
+     "aed": "5,000.00"
+    },
+    {
+     "label": "Debit 31 Mar: bank charges",
+     "aed": "50.00"
+    },
+    {
+     "label": "Closing balance on the statement, 31 Mar",
+     "aed": "106,950.00"
+    }
+   ],
+   "task": "Pass the three vouchers listed in the Tally books (all dates in March), then prepare the reconciliation statement: balance as per books, items not yet on the statement, balance as per bank. Find the one item that is on the statement but not in the books and pass the entry for it.",
+   "steps": [
+    "Books to be entered: (1) 26 Mar: cheque of 12,000.00 from Al Noor Stores deposited. (2) 27 Mar: cheque of 8,000.00 issued to Gulf Traders LLC. (3) 27 Mar: rent of 5,000.00 paid by transfer."
+   ],
+   "opening": [
+    {
+     "ledger": "Company Bank Account",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "100,000.00"
+    },
+    {
+     "ledger": "Share Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "100,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "receipt",
+     "date": "2026-03-26",
+     "narration": "Cheque from Al Noor Stores",
+     "lines": [
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Dr",
+       "aed": "12,000.00"
+      },
+      {
+       "ledger": "Al Noor Stores",
+       "group": "Sundry Debtors",
+       "side": "Cr",
+       "aed": "12,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-27",
+     "narration": "Cheque to Gulf Traders LLC",
+     "lines": [
+      {
+       "ledger": "Gulf Traders LLC",
+       "group": "Sundry Creditors",
+       "side": "Dr",
+       "aed": "8,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "8,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-27",
+     "narration": "Office rent",
+     "lines": [
+      {
+       "ledger": "Rent",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "5,000.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "5,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-03-31",
+     "narration": "Bank charges per statement",
+     "lines": [
+      {
+       "ledger": "Bank Charges",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "50.00"
+      },
+      {
+       "ledger": "Company Bank Account",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "50.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 4,
+   "check": [
+    {
+     "label": "Balance as per books before the bank charges entry",
+     "value": "AED 99,000.00 Dr"
+    },
+    {
+     "label": "Balance as per books after the bank charges entry",
+     "value": "AED 98,950.00 Dr"
+    },
+    {
+     "label": "Balance as per bank statement after reconciling (books + cheque not yet presented)",
+     "value": "AED 106,950.00"
+    }
+   ],
+   "reconciliation": {
+    "uncleared": "8,000.00",
+    "steps": [
+     "Balance as per books 98,950.00 AED (Dr positive)",
+     "Less deposits not yet credited by the bank 0.00 AED",
+     "Add payments not yet debited by the bank 8,000.00 AED",
+     "Balance as per bank = 106,950.00 AED"
+    ]
+   },
+   "mistakes": [
+    "Passing an entry for the cheque that has simply not been presented yet.",
+    "Forgetting the bank charges."
+   ],
+   "discuss": [
+    "How long would you wait before following up an uncleared cheque?",
+    "Why should the person who reconciles not be the person who signs the cheques?"
+   ],
+   "integrity": true
+  },
+  {
+   "id": "S13",
+   "block": "C",
+   "title": "Capstone: three months of a small trading company, then the reports",
+   "story": "Worked Example LLC trades in office supplies. Enter the opening balances and the eight transactions of the first quarter in Tally, then read the four main reports.",
+   "why": "Learn: the reports are only a summary of the vouchers; if the vouchers are right, the reports balance by themselves.",
+   "appTask": null,
+   "transactions": [
+    [
+     "5 Jan",
+     "Bought goods from Supplier X on credit: goods 60,000.00 + VAT 5% 3,000.00 = 63,000.00"
+    ],
+    [
+     "20 Jan",
+     "Sold goods to Customer A on credit: goods 90,000.00 + VAT 5% 4,500.00 = 94,500.00"
+    ],
+    [
+     "1 Feb",
+     "Received 50,000.00 from Customer A into the bank"
+    ],
+    [
+     "10 Feb",
+     "Paid Supplier X 40,000.00 from the bank"
+    ],
+    [
+     "15 Feb",
+     "Paid office rent 12,000.00 from the bank"
+    ],
+    [
+     "5 Mar",
+     "Withdrew 3,000.00 cash from the bank"
+    ],
+    [
+     "10 Mar",
+     "Customer A returned goods: goods 2,000.00 + VAT 100.00 = 2,100.00 taken off what they owe"
+    ],
+    [
+     "31 Mar",
+     "March staff salaries of 20,000.00 are due but not yet paid"
+    ]
+   ],
+   "source": [
+    {
+     "label": "Closing stock at 31 March 2026 (valued by the owner)",
+     "aed": "30,000.00"
+    }
+   ],
+   "task": "Create the ledgers under the correct groups, enter the opening balances and pass the eight vouchers. Then fill in the report templates from Tally.",
+   "steps": [],
+   "opening": [
+    {
+     "ledger": "Capital",
+     "group": "Capital Account",
+     "side": "Cr",
+     "aed": "100,000.00"
+    },
+    {
+     "ledger": "Mashreq Bank",
+     "group": "Bank Accounts",
+     "side": "Dr",
+     "aed": "40,000.00"
+    },
+    {
+     "ledger": "Furniture",
+     "group": "Fixed Assets",
+     "side": "Dr",
+     "aed": "30,000.00"
+    },
+    {
+     "ledger": "Opening Stock",
+     "group": "Stock-in-hand",
+     "side": "Dr",
+     "aed": "25,000.00"
+    },
+    {
+     "ledger": "Cash",
+     "group": "Cash-in-hand",
+     "side": "Dr",
+     "aed": "5,000.00"
+    }
+   ],
+   "vouchers": [
+    {
+     "type": "purchase",
+     "date": "2026-01-05",
+     "narration": "Goods from Supplier X",
+     "lines": [
+      {
+       "ledger": "Purchases",
+       "group": "Purchase Accounts",
+       "side": "Dr",
+       "aed": "60,000.00"
+      },
+      {
+       "ledger": "Input VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "3,000.00"
+      },
+      {
+       "ledger": "Supplier X",
+       "group": "Sundry Creditors",
+       "side": "Cr",
+       "aed": "63,000.00"
+      }
+     ]
+    },
+    {
+     "type": "sales",
+     "date": "2026-01-20",
+     "narration": "Goods sold to Customer A",
+     "lines": [
+      {
+       "ledger": "Customer A",
+       "group": "Sundry Debtors",
+       "side": "Dr",
+       "aed": "94,500.00"
+      },
+      {
+       "ledger": "Sales",
+       "group": "Sales Accounts",
+       "side": "Cr",
+       "aed": "90,000.00"
+      },
+      {
+       "ledger": "Output VAT",
+       "group": "Duties & Taxes",
+       "side": "Cr",
+       "aed": "4,500.00"
+      }
+     ]
+    },
+    {
+     "type": "receipt",
+     "date": "2026-02-01",
+     "narration": "Received from Customer A",
+     "lines": [
+      {
+       "ledger": "Mashreq Bank",
+       "group": "Bank Accounts",
+       "side": "Dr",
+       "aed": "50,000.00"
+      },
+      {
+       "ledger": "Customer A",
+       "group": "Sundry Debtors",
+       "side": "Cr",
+       "aed": "50,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-02-10",
+     "narration": "Paid to Supplier X",
+     "lines": [
+      {
+       "ledger": "Supplier X",
+       "group": "Sundry Creditors",
+       "side": "Dr",
+       "aed": "40,000.00"
+      },
+      {
+       "ledger": "Mashreq Bank",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "40,000.00"
+      }
+     ]
+    },
+    {
+     "type": "payment",
+     "date": "2026-02-15",
+     "narration": "Rent paid",
+     "lines": [
+      {
+       "ledger": "Rent",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "12,000.00"
+      },
+      {
+       "ledger": "Mashreq Bank",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "12,000.00"
+      }
+     ]
+    },
+    {
+     "type": "contra",
+     "date": "2026-03-05",
+     "narration": "Cash withdrawn from bank",
+     "lines": [
+      {
+       "ledger": "Cash",
+       "group": "Cash-in-hand",
+       "side": "Dr",
+       "aed": "3,000.00"
+      },
+      {
+       "ledger": "Mashreq Bank",
+       "group": "Bank Accounts",
+       "side": "Cr",
+       "aed": "3,000.00"
+      }
+     ]
+    },
+    {
+     "type": "creditNote",
+     "date": "2026-03-10",
+     "narration": "Goods returned by Customer A",
+     "lines": [
+      {
+       "ledger": "Sales",
+       "group": "Sales Accounts",
+       "side": "Dr",
+       "aed": "2,000.00"
+      },
+      {
+       "ledger": "Output VAT",
+       "group": "Duties & Taxes",
+       "side": "Dr",
+       "aed": "100.00"
+      },
+      {
+       "ledger": "Customer A",
+       "group": "Sundry Debtors",
+       "side": "Cr",
+       "aed": "2,100.00"
+      }
+     ]
+    },
+    {
+     "type": "journal",
+     "date": "2026-03-31",
+     "narration": "March salaries accrued",
+     "lines": [
+      {
+       "ledger": "Salaries",
+       "group": "Indirect Expenses",
+       "side": "Dr",
+       "aed": "20,000.00"
+      },
+      {
+       "ledger": "Salary Payable",
+       "group": "Current Liabilities",
+       "side": "Cr",
+       "aed": "20,000.00"
+      }
+     ]
+    }
+   ],
+   "vouchersCount": 8,
+   "check": [
+    {
+     "label": "Trial Balance: total (Debit = Credit)",
+     "value": "AED 232,400.00"
+    },
+    {
+     "label": "Gross profit",
+     "value": "AED 33,000.00"
+    },
+    {
+     "label": "Net profit",
+     "value": "AED 1,000.00"
+    },
+    {
+     "label": "Balance Sheet: total of each side",
+     "value": "AED 145,400.00"
+    },
+    {
+     "label": "VAT payable (output minus input)",
+     "value": "AED 1,400.00"
+    }
+   ],
+   "report": {
+    "sales": "88,000.00",
+    "purchases": "60,000.00",
+    "openingStock": "25,000.00",
+    "closingStock": "30,000.00",
+    "gross": "33,000.00",
+    "indirect": "32,000.00",
+    "net": "1,000.00",
+    "assets": [
+     {
+      "name": "Fixed Assets",
+      "aed": "30,000.00"
+     },
+     {
+      "name": "Current Assets",
+      "aed": "115,400.00"
+     }
+    ],
+    "liabilities": [
+     {
+      "name": "Capital Account",
+      "aed": "100,000.00"
+     },
+     {
+      "name": "Current Liabilities",
+      "aed": "44,400.00"
+     },
+     {
+      "name": "Profit & Loss A/c",
+      "aed": "1,000.00"
+     }
+    ]
+   },
+   "mistakes": [
+    "Entering the opening stock as a purchase.",
+    "Treating the closing stock as an expense.",
+    "Entering the credit note as a receipt."
+   ],
+   "discuss": [
+    "Which report tells you what the business owes? Which tells you whether it made a profit?",
+    "The profit is small. Which two figures explain that?"
+   ],
+   "integrity": true
+  }
+ ],
+ "planning": [
+  {
+   "item": "Salaries & Wages",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Overtime",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Employer GPSSA Contribution",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Gratuity Expense",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Rent",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Visa & Emirates ID Fees",
+   "group": "Indirect Expenses"
+  },
+  {
+   "item": "Salary Payable",
+   "group": "Current Liabilities"
+  },
+  {
+   "item": "GPSSA Payable",
+   "group": "Current Liabilities"
+  },
+  {
+   "item": "Provision for Gratuity",
+   "group": "Provisions"
+  },
+  {
+   "item": "Input VAT",
+   "group": "Duties & Taxes"
+  },
+  {
+   "item": "Output VAT",
+   "group": "Duties & Taxes"
+  },
+  {
+   "item": "VAT Payable",
+   "group": "Duties & Taxes"
+  },
+  {
+   "item": "Staff Loans & Advances",
+   "group": "Loans & Advances (Asset)"
+  },
+  {
+   "item": "Bank Account (current account)",
+   "group": "Bank Accounts"
+  },
+  {
+   "item": "Petty Cash",
+   "group": "Cash-in-hand"
+  },
+  {
+   "item": "Customers (each one)",
+   "group": "Sundry Debtors"
+  },
+  {
+   "item": "Suppliers (each one)",
+   "group": "Sundry Creditors"
+  },
+  {
+   "item": "Sales (domestic, 5% VAT)",
+   "group": "Sales Accounts"
+  },
+  {
+   "item": "Purchases",
+   "group": "Purchase Accounts"
+  },
+  {
+   "item": "Office Furniture",
+   "group": "Fixed Assets"
+  },
+  {
+   "item": "Share Capital",
+   "group": "Capital Account"
+  },
+  {
+   "item": "Loan from a director",
+   "group": "Unsecured Loans"
+  },
+  {
+   "item": "Bank overdraft",
+   "group": "Bank OD A/c"
+  },
+  {
+   "item": "Prepaid insurance",
+   "group": "Current Assets"
+  }
+ ],
+ "meta": {
+  "payrollFacts": {
+   "period": "2026-01",
+   "employees": 6,
+   "salariesFils": 6718710,
+   "overtimeFils": 4688,
+   "reimbFils": 0,
+   "employeeGpssaFils": 107500,
+   "staffRecoveryFils": 0,
+   "otherDeductionsFils": 0,
+   "netFils": 6615898,
+   "employerGpssaFils": 268750,
+   "governmentGpssaFils": 53750
+  },
+  "runPeriod": "2026-01",
+  "blockAFinal": {
+   "tbDebit": 50136739,
+   "bank": 43007852,
+   "integrity": true
+  },
+  "integrityAll": true
+ }
+}

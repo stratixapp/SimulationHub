@@ -1,0 +1,24 @@
+/* Run: node tests/company-setup.test.js — the company wizard engine (pure) on top of OrgEngine. */
+const O = require('../org/org-engine.js'); const C = require('../org/company-setup.js');
+let pass = 0, fail = 0; const t = (n, ok, x) => { if (ok) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (x !== undefined ? ' :: ' + JSON.stringify(x) : '')); } };
+const s0 = O.seed(); const base = (c) => Object.assign(C.blank(c), { name: 'Dot Test Trading LLC', legalName: 'Dot Test Trading LLC', city: 'Dubai' });
+let w = base('AE'); const ok = C.build(s0, w, 'tester');
+t('a UAE company is created in one go (company, calendar, entity, branch, departments)', ok.ok && ok.state.companies.length === s0.companies.length + 1 && ok.state.calendars.length === s0.calendars.length + 1 && ok.state.entities.length === s0.entities.length + 1 && ok.state.branches.length === s0.branches.length + 1 && ok.state.departments.length === s0.departments.length + 5, ok.errors);
+t('the first new UAE company gets the next id (AE-03) and ids link up', ok.ids.company === 'AE-03' && ok.state.entities.find((e) => e.id === ok.ids.entity).companyId === 'AE-03' && ok.state.entities.find((e) => e.id === ok.ids.entity).calendarId === ok.ids.calendar);
+t('currency and registration reference are set by the wizard (AED, REG-AE-0003)', ok.state.entities.find((e) => e.id === ok.ids.entity).currency === 'AED' && ok.state.entities.find((e) => e.id === ok.ids.entity).registrationRef === 'REG-AE-0003');
+t('the engine audit records are returned, one per record created', ok.audits.length === 1 + 1 + 1 + 1 + 5 && ok.audits.every((a) => a.action === 'Created'));
+t('the input state is not changed', s0.companies.length === 4 && s0.counters.company === 0);
+t('the statutory profile carries WPS details for the UAE and none for India', ok.statutory.wps && ok.statutory.wps.bank && !C.build(s0, base('IN'), 'x').statutory.wps);
+const dup = C.build(ok.state, base('AE'), 'tester'); t('the same name in the same country is refused', !dup.ok && /already exists/.test(dup.errors.name) && dup.at === 1, dup.errors);
+const bad = base('AE'); bad.ids = { licence: 'LIC-123456', eid: 'REG-EID-1001' }; const rb = C.build(s0, bad, 'x'); t('a real-looking licence number is refused, a REG- reference is accepted', !rb.ok && !!rb.errors.id_licence && !rb.errors.id_eid, rb.errors);
+const nd = base('IN'); nd.departments = []; nd.customDepts = ''; t('no department is refused', !C.build(s0, nd, 'x').ok && /at least one/.test(C.validateStep(s0, nd, 4).departments));
+const dd = base('IN'); dd.departments = ['Finance & Accounts']; dd.customDepts = 'finance & accounts'; t('a department listed twice (any case) is refused', /twice/.test(C.validateStep(s0, dd, 4).departments));
+const cd = base('IN'); cd.departments = ['Finance & Accounts']; cd.customDepts = 'Fleet, Quality'; t('custom departments are added to the chosen ones', C.deptList(cd).join('|') === 'Finance & Accounts|Fleet|Quality');
+const wo = base('AE'); wo.weeklyOffs = ['Monday', 'Tuesday', 'Wednesday', 'Thursday']; t('more than three weekly offs are refused', !!C.validateStep(s0, wo, 3).weeklyOffs);
+const pc = base('AE'); pc.cutoffDay = 31; pc.payDay = 0; const e5 = C.validateStep(s0, pc, 5); t('cut-off day 31 and pay day 0 are refused', !!e5.cutoffDay && !!e5.payDay);
+const inn = C.build(s0, base('IN'), 'x'); t('an India company is created with INR, an April financial year and a Sunday weekly off', inn.ok && inn.ids.company === 'IN-03' && inn.state.entities.find((e) => e.id === inn.ids.entity).currency === 'INR' && inn.state.entities.find((e) => e.id === inn.ids.entity).financialYearStartMonth === 4 && inn.state.calendars.find((c) => c.id === inn.ids.calendar).weeklyOffs.join() === 'Sunday', inn.errors);
+const two = C.build(ok.state, Object.assign(base('AE'), { name: 'Dot Test Logistics LLC', legalName: 'Dot Test Logistics LLC' }), 'x'); t('a second company continues the numbering (AE-04, REG-AE-0004)', two.ok && two.ids.company === 'AE-04' && two.state.entities.find((e) => e.id === two.ids.entity).registrationRef === 'REG-AE-0004', two.errors);
+t('the new state passes the engine\u2019s own validation for every record', ok.state.entities.every((e) => Object.keys(O.validate ? O.validate(ok.state, 'entity', e, false) : {}).length === 0));
+t('a country other than India or the UAE is refused', !C.build(s0, Object.assign(base('AE'), { country: 'SA' }), 'x').ok);
+t('the checklist differs for the UAE (WPS) and India (PF/ESI)', C.checklist(base('AE')).some((x) => /WPS/.test(x[0])) && C.checklist(base('IN')).some((x) => /PF/.test(x[0])));
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

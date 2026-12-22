@@ -1,0 +1,28 @@
+/* Run: node tests/labour-lab.test.js — the Labour Law Lab: every calculation worked by hand, every case well-formed, answers check correctly. */
+const L = require('../labour/labour-lab.js'); const fs = require('fs'); const c = L.calc; const CA = L.CASES;
+let pass = 0, fail = 0; const t = (n, ok, x) => { if (ok) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (x !== undefined ? ' :: ' + JSON.stringify(x) : '')); } };
+t('UAE gratuity: 7 years, basic 5,000 = (5x21 + 2x30) = 165 days x 166.67 = 27,500.00', c.uaeGratuity(7, 5000) === 27500);
+t('UAE gratuity: under one year is nil; exactly one year = 21 days', c.uaeGratuity(0.99, 4000) === 0 && c.uaeGratuity(1, 3000) === 2100);
+t('UAE gratuity: part years count in proportion (6.5 years = 105 + 45 days)', c.uaeGratuity(6.5, 3000) === 15000);
+t('UAE gratuity: the two-year cap bites (30 years, basic 10,000 -> 240,000 not 285,000)', c.uaeGratuity(30, 10000) === 240000);
+t('UAE overtime: basic 3,000, 3 hours by day = 46.88; 2 hours at night = 37.50; 2 hours on a rest day = 37.50', c.uaeOvertime(3000, 3, 'day') === 46.88 && c.uaeOvertime(3000, 2, 'night') === 37.5 && c.uaeOvertime(3000, 2, 'rest') === 37.5);
+t('UAE sick pay: 50 days at AED 100 deducts 2,000 (30 half days = 1,500 + 5 unpaid = 500)', c.uaeSickPay(100, 50).deducted === 2000 && c.uaeSickPay(100, 50).paid === 3000);
+t('UAE sick pay: 10 days deduct nothing; 90 days pay 15 + 15 = 30 days', c.uaeSickPay(100, 10).deducted === 0 && c.uaeSickPay(100, 90).paid === 3000);
+t('UAE leave accrued: 5 months 0, 8 months 16, 12 months 30', c.uaeLeaveAccrued(5) === 0 && c.uaeLeaveAccrued(8) === 16 && c.uaeLeaveAccrued(12) === 30);
+t('UAE Ramadan hours 8 -> 6; unpaid leave 9,000/30 x 3 = 900', c.uaeRamadanHours(8) === 6 && c.uaeUnpaidDeduction(9000, 3) === 900);
+t('India gratuity: 40,000 x 15/26 x 9 = 207,692.31 (8 years 7 months counts as 9); 8 years 6 months stays 8', c.inGratuity(40000, 8, 7) === 207692.31 && c.inGratuity(40000, 8, 6) === 184615.38);
+t('India gratuity ceiling Rs 20 lakh', c.inGratuity(500000, 30, 0) === 2000000);
+t('India wages (50% rule): 60,000 total with 40,000 excluded -> 30,000; 60,000 with 25,000 excluded -> 35,000', c.inWages(60000, 40000) === 30000 && c.inWages(60000, 25000) === 35000);
+t('India PF at the 25,000 ceiling: employee 3,000; at the old 15,000 ceiling 1,800 (EPS 1,250 + EPF 550)', c.inPf(30000).employee === 3000 && c.inPf(30000, 15000).employee === 1800 && c.inPf(30000, 15000).employerEps === 1250 && c.inPf(30000, 15000).employerEpf === 550);
+t('India PF wage ceiling agrees with the app\u2019s rules register (25,000 from 2026-09-17)', /INR 25,000 from 2026-09-17/.test(fs.readFileSync(__dirname + '/../india/in-rules.js', 'utf8')) && /from: '2026-09-17', paise: R\(25000\)/.test(fs.readFileSync(__dirname + '/../india/in-rules.js', 'utf8')));
+t('India ESI: 18,500 -> employee 139, employer 602; 24,000 not covered', c.inEsi(18500).employee === 139 && c.inEsi(18500).employer === 602 && c.inEsi(24000).covered === false);
+t('India ESI limit agrees with the rules register (21,000)', /INR 21,000 a month/.test(fs.readFileSync(__dirname + '/../india/in-rules.js', 'utf8')));
+t('India overtime: 26,000 / 26 / 8 x 2 x 5 = 1,250; retrenchment 39,000 / 26 x 15 x 6 = 135,000', c.inOvertime(26000, 5) === 1250 && c.inRetrenchment(39000, 6) === 135000);
+t('there are 23 UAE cases and 16 India cases with unique ids', CA.filter((x) => x.country === 'AE').length === 23 && CA.filter((x) => x.country === 'IN').length === 16 && new Set(CA.map((x) => x.id)).size === CA.length);
+t('every case has facts, a question, a hint, an explanation and a reference', CA.every((x) => x.facts && x.q && x.hint && x.why && x.ref && x.title && x.topic && ['Basic', 'Intermediate', 'Advanced'].includes(x.level)));
+t('every choice case has 2+ options and a valid answer index; every number case has a unit', CA.filter((x) => x.kind === 'choice').every((x) => x.options.length >= 2 && Number.isInteger(x.answer) && x.answer >= 0 && x.answer < x.options.length) && CA.filter((x) => x.kind === 'number').every((x) => x.unit && typeof x.compute() === 'number'));
+t('the right answer is not always the first option (no pattern to guess)', new Set(CA.filter((x) => x.kind === 'choice').map((x) => x.answer)).size >= 2);
+t('checking: the correct answer of every case is accepted and a wrong one is not', CA.every((x) => L.check(x, x.kind === 'choice' ? x.answer : L.answerOf(x)) === 'right' && L.check(x, x.kind === 'choice' ? (x.answer + 1) % x.options.length : L.answerOf(x) + 1000) === 'wrong'));
+t('checking: blanks are empty; thousands separators and unit prefixes are accepted', L.check(CA[3], '') === 'empty' && L.check(CA.find((x) => x.id === 'UAE-13'), 'AED 27,500.00') === 'right' && L.check(CA.find((x) => x.id === 'IND-02'), 'Rs 207,692.31') === 'right' && L.check(CA.find((x) => x.id === 'UAE-04'), '16.5') === 'wrong');
+t('no case quotes a real article number as a fact that could be wrong (references name the law, not an article)', CA.every((x) => !/\bArt(icle)?\.? ?\d/.test(x.ref)));
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -1,0 +1,64 @@
+/* Run: node tests/uae-payslip.test.js — payslip access control, model, HTML and vector PDF (jsPDF is the vendored library). */
+const S = require('../uae/uae-payslip.js'), W = require('../uae/uae-wps.js'), R = require('../uae/uae-run.js'), M = require('../uae/uae-model.js'), Lv = require('../uae/uae-leave.js');
+const { jsPDF } = require('../assets/js/vendor/jspdf.umd.min.js');
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log('  ok   ' + n); } catch (e) { fail++; console.log('  FAIL ' + n + ' :: ' + e.message); } };
+const eq = (a, b, m) => { if (a !== b) throw new Error((m || '') + ' expected ' + b + ' got ' + a); };
+const ok = (r) => { if (!r.ok) throw new Error('expected ok, got ' + r.code + ': ' + r.error); return r; };
+const NOW = '2026-02-01T00:00:00.000Z'; const employees = M.seedEmployees();
+function runWithPayslips(opts) {
+  opts = opts || {}; const leaveRecords = [];
+  if (opts.unpaid) leaveRecords.push(Lv.decide(ok(Lv.requestLeave({ regime: 'mainland-private', workerCategory: 'foreign-full-time', joinDate: '2022-03-01', probationMonths: 6, restDay: 'Sunday', holidays: [], records: [], baseline: null, by: 'emp', id: 'U1', empNo: 'UAE-E001', type: 'unpaid', from: '2026-01-12', to: '2026-01-14', asOf: '2026-01-01' })).record, 'mgr', true, 'agreed').record);
+  const ctx = { employees, compsByEmp: opts.comps || {}, leaveRecords, user: 'hr', now: NOW, previousRun: null };
+  let r = ok(R.createRun({ period: '2026-01', config: M.defaultConfig(), employees, user: 'hr', existingRuns: [], now: NOW })).run;
+  if (opts.overtime) r = ok(R.addOvertime(r, 'hr', { empNo: 'UAE-E002', date: '2026-01-12', start: '18:00', end: '20:00', dayType: 'regular', approved: true })).run;
+  const upTo = (s) => { while (r.status !== s) r = ok(R.advance(r, ctx)).run; }; upTo('Review Exceptions');
+  r.exceptions.filter(x => x.severity === 'blocking' && x.status === 'Open').forEach(x => { r = ok(R.resolveException(r, 'hr', x.id, 'Waived', 'training waiver')).run; });
+  upTo('Manager Approval'); r = ok(R.approveStage(r, 'manager', 'admin')).run; r = ok(R.advance(r, ctx)).run; r = ok(R.approveStage(r, 'payroll', 'finance')).run; upTo('Generate Payslips'); return r;
+}
+const run = runWithPayslips(); const runs = [run];
+const sess = (username, role) => ({ username, role, userId: 'U' });
+const model = (run0, no, batch) => { const ps = run0.payslips.find(p => p.empNo === no); return S.buildModel(ps, { employee: employees.find(e => e.empNo === no), run: run0, batch }); };
+
+console.log('# access control (deny by default)');
+t('admin and HR can view every payslip', () => ['admin', 'hr'].forEach(role => eq(S.visiblePayslips(sess('x', role), runs, employees).length, 6)));
+t('an employee sees ONLY their own payslip (login linked in Employee Master)', () => { const v = S.visiblePayslips(sess('priya', 'employee'), runs, employees); eq(v.length, 1); eq(v[0].empNo, 'UAE-E003'); });
+t('the username match ignores case and surrounding spaces, nothing else', () => { eq(S.visiblePayslips(sess('  PRIYA ', 'employee'), runs, employees).length, 1); eq(S.visiblePayslips(sess('priya2', 'employee'), runs, employees).length, 0); eq(S.visiblePayslips(sess('pri', 'employee'), runs, employees).length, 0); });
+t('an employee login that is not linked to any UAE employee sees nothing', () => eq(S.visiblePayslips(sess('stranger', 'employee'), runs, employees).length, 0));
+t('managers never see payslips, not even of their reports', () => { eq(S.visiblePayslips(sess('layla', 'manager'), runs, employees).length, 0); eq(S.canView(sess('layla', 'manager'), 'UAE-E002', employees), false); });
+t('missing session / role / username / empNo, odd role spellings → denied', () => { eq(S.canView(null, 'UAE-E001', employees), false); eq(S.canView({ role: 'admin' }, 'UAE-E001', employees), false); eq(S.canView({ username: 'a' }, 'UAE-E001', employees), false); eq(S.canView(sess('a', 'admin'), '', employees), false); eq(S.canView(sess('a', 'ADMIN'), 'UAE-E001', employees), false); eq(S.canView(sess('a', 'student'), 'UAE-E001', employees), false); });
+t('fetching ANOTHER employee\'s payslip is refused and returns no data (spoofed empNo)', () => { const r = S.getPayslip(sess('priya', 'employee'), runs, employees, run.id, 'UAE-E001'); eq(r.ok, false); eq(r.code, 'FORBIDDEN'); eq('payslip' in r, false); eq('run' in r, false); eq(JSON.stringify(r).includes('Layla'), false); });
+t('fetching their own works; unknown run/employee → NOT_FOUND (admin)', () => { eq(S.getPayslip(sess('priya', 'employee'), runs, employees, run.id, 'UAE-E003').ok, true); eq(S.getPayslip(sess('a', 'admin'), runs, employees, 'RUN-X', 'UAE-E001').code, 'NOT_FOUND'); eq(S.getPayslip(sess('a', 'admin'), runs, employees, run.id, 'UAE-E999').code, 'NOT_FOUND'); });
+t('runs that have not generated payslips expose nothing', () => { const early = JSON.parse(JSON.stringify(run)); early.payslips = null; eq(S.visiblePayslips(sess('a', 'admin'), [early], employees).length, 0); eq(S.getPayslip(sess('a', 'admin'), [early], employees, early.id, 'UAE-E001').code, 'NOT_FOUND'); });
+t('an employee whose login is changed in the master loses access to the old payslips', () => { const e2 = employees.map(e => e.empNo === 'UAE-E003' ? Object.assign({}, e, { loginUser: 'newlogin' }) : e); eq(S.visiblePayslips(sess('priya', 'employee'), runs, e2).length, 0); eq(S.visiblePayslips(sess('newlogin', 'employee'), runs, e2).length, 1); });
+
+console.log('# payslip model');
+const m2 = model(run, 'UAE-E002');
+t('E002: Basic 4,500 + allowances 2,000 = gross 6,500.00, no deductions, net 6,500.00', () => { eq(m2.totals.grossFils, 650000); eq(m2.totals.deductionsFils, 0); eq(m2.totals.netFils, 650000); eq(m2.earnings[0].title, 'Basic salary'); eq(m2.earnings[0].lines[0].fils, 450000); eq(m2.earnings[1].title, 'Allowances'); eq(m2.earnings[1].lines.reduce((a, l) => a + l.fils, 0), 200000); });
+t('for every employee: gross + reimbursements − deductions = net, and sections add up', () => run.payslips.forEach(p => { const m = model(run, p.empNo); eq(m.totals.grossFils + m.totals.reimbursementsFils - m.totals.deductionsFils, m.totals.netFils, p.empNo); const eg = m.earnings.filter(g => !/Reimbursements/.test(g.title)).reduce((a, g) => a + g.lines.reduce((s, l) => s + l.fils, 0), 0); eq(eg, m.totals.grossFils, p.empNo); eq(m.deductions.reduce((a, l) => a + l.fils, 0), m.totals.deductionsFils, p.empNo); }));
+t('employer, employee, bank (synthetic), period and the payment status are present', () => { eq(m2.employee.name, 'Omar Siddiq'); eq(/^TRAINING-IBAN-/.test(m2.employee.paymentId), true); eq(m2.period, '2026-01'); eq(/Dot Gulf Trading LLC/.test(m2.employer.legal), true); eq(/Prepared \(training/.test(m2.paymentStatus), true); });
+t('payment status follows the WPS batch: simulated acceptance → "Paid (SIMULATED — no money moved)"', () => { let b = ok(W.prepare(ok(W.createBatch({ run, by: 'hr', now: NOW })).batch, run, employees, 'hr', NOW)).batch; b = ok(W.simulateAccept(ok(W.simulateSubmit(b, 'hr', NOW)).batch, 'hr', NOW)).batch; eq(model(run, 'UAE-E002', b).paymentStatus, 'Paid (SIMULATED — no money moved)'); });
+const runU = runWithPayslips({ unpaid: true, overtime: true });
+t('unpaid leave appears as an explained deduction (3 days = 1,693.55) with a note', () => { const m = model(runU, 'UAE-E001'); const d = m.deductions.find(x => x.code === 'UNPAID_LEAVE'); eq(d.fils, 169355); eq(/policy assumption|Art\. 33/.test(d.note), true); eq(m.notes.some(n => /Unpaid leave days deducted: 3/.test(n)), true); eq(m.totals.netFils, 1750000 - 169355); });
+t('approved overtime is shown in its own Overtime group (46.88)', () => { const m = model(runU, 'UAE-E002'); const g = m.earnings.find(x => x.title === 'Overtime'); eq(g.lines[0].fils, 4688); eq(m.totals.grossFils, 650000 + 4688); });
+t('notes carry the Needs-Review caution and the gross/basic/WPS distinction', () => { eq(m2.notes.some(n => /Needs Review/.test(n)), true); eq(m2.notes.some(n => /different measures/.test(n)), true); });
+t('reimbursements are listed but kept out of the gross wage', () => { const comps = { 'UAE-E002': [{ id: 'c1', code: 'TAXI', description: 'Taxi claim', type: 'earning', category: 'reimbursement', calc: 'fixed', amount: 200, frequency: 'per-period', effectiveFrom: '2026-01-05', effectiveTo: null, affectsGross: true, status: 'Approved', createdBy: 'x' }] }; const m = model(runWithPayslips({ comps }), 'UAE-E002'); eq(m.totals.grossFils, 650000); eq(m.totals.reimbursementsFils, 20000); eq(m.totals.netFils, 670000); eq(m.earnings[m.earnings.length - 1].title, 'Reimbursements (not part of wage)'); });
+
+t('bank details are frozen in the payslip snapshot: a later change in Employee Master does not alter an issued payslip', () => { const changed = employees.map(e => e.empNo === 'UAE-E002' ? Object.assign({}, e, { iban: 'TRAINING-IBAN-0999', bankName: 'Other Bank' }) : e); const m = S.buildModel(run.payslips.find(p => p.empNo === 'UAE-E002'), { employee: changed.find(e => e.empNo === 'UAE-E002'), run }); eq(m.employee.paymentId, 'TRAINING-IBAN-0002'); eq(m.employee.bank, 'Dot Training Bank (fictional)'); });
+console.log('# HTML');
+const html = S.payslipHtml(m2);
+t('HTML contains every required section', () => ['PAYSLIP', 'Dot Gulf Trading LLC', 'Omar Siddiq', '2026-01', 'Basic salary', 'Allowances', 'Deductions', 'Gross wage', 'Total deductions', 'Net payable', '6,500.00', 'Calculation notes', 'TRAINING / SIMULATED', 'fictional', 'Prepared (training'].forEach(s => { if (!html.includes(s)) throw new Error('missing ' + s); }));
+t('HTML contains nothing about other employees', () => ['Layla', 'Priya', 'Tariq', 'UAE-E001', 'TRAINING-IBAN-0001'].forEach(s => { if (html.includes(s)) throw new Error('leaked ' + s); }));
+t('HTML output is encoded (name and description payloads)', () => { const ps = JSON.parse(JSON.stringify(run.payslips.find(p => p.empNo === 'UAE-E002'))); ps.name = '<img src=x onerror=alert(1)>'; ps.lines[0].description = '"><script>x</script>'; const h = S.payslipHtml(S.buildModel(ps, { employee: employees[1], run })); eq(h.includes('<img'), false); eq(h.includes('<script'), false); eq(h.includes('&lt;img'), true); });
+t('HTML has an accessible label and a print target id', () => { eq(/id="uaePayslipPaper"/.test(html), true); eq(/aria-label="Payslip UAE-E002 2026-01"/.test(html), true); });
+
+t('a payslip without deductions shows 0.00, never -0.00 (HTML and PDF)', () => { eq(/-0\.00/.test(html), false); eq(/-0\.00/.test(Buffer.from(S.payslipPdf(jsPDF, m2).output('arraybuffer')).toString('latin1')), false); eq(/Total deductions<\/span><strong>0\.00<\/strong>/.test(html), true); });
+console.log('# PDF (vector, selectable text)');
+const pdfText = (doc) => Buffer.from(doc.output('arraybuffer')).toString('latin1');
+t('PDF is a real PDF with selectable text, one page, TRAINING watermark and the key figures', () => { const doc = S.payslipPdf(jsPDF, m2); const raw = pdfText(doc); eq(raw.slice(0, 5), '%PDF-'); eq(doc.getNumberOfPages(), 1); ['TRAINING / SIMULATED', 'Omar Siddiq', '6,500.00', 'Net payable', 'Calculation notes', 'TRAINING-IBAN-0002'].forEach(s => { if (!raw.includes(s)) throw new Error('missing ' + s); }); });
+t('PDF of the deduction payslip shows the deduction and its explanation', () => { const raw = pdfText(S.payslipPdf(jsPDF, model(runU, 'UAE-E001'))); eq(raw.includes('1,693.55'), true); eq(/UNPAID_LEAVE|Unpaid leave/.test(raw), true); });
+t('PDF paginates a very long payslip and keeps the last line and the disclaimer', () => { const m = JSON.parse(JSON.stringify(m2)); for (let i = 0; i < 90; i++) m.earnings[1].lines.push({ code: 'X' + i, description: 'Extra allowance line ' + i, fils: 100 + i, note: i % 5 === 0 ? 'A longer explanatory note that must wrap across the page width without being clipped' : '' }); const doc = S.payslipPdf(jsPDF, m); eq(doc.getNumberOfPages() > 1, true); const raw = pdfText(doc); eq(raw.includes('Extra allowance line 89'), true); eq(raw.includes('No payment is made by this simulator'), true); });
+t('non-ASCII text is converted safely instead of corrupting the PDF', () => { const m = JSON.parse(JSON.stringify(m2)); m.employee.name = 'José — Åsa → Test'; const raw = pdfText(S.payslipPdf(jsPDF, m)); eq(raw.includes('Jos? - ?sa -> Test'), true); });
+t('file name is explicit about TRAINING and identifies employee and period', () => eq(S.fileName(m2), 'UAE-payslip-UAE-E002-2026-01-TRAINING.pdf'));
+t('PDF content is deterministic apart from the creation date', () => { const strip = (s) => s.replace(/\/CreationDate \(D:[^)]*\)/, '').replace(/\/ID \[[^\]]*\]/, ''); eq(strip(pdfText(S.payslipPdf(jsPDF, m2))), strip(pdfText(S.payslipPdf(jsPDF, m2)))); });
+t('metadata marks the document as a TRAINING payslip', () => eq(/TRAINING \/ SIMULATED payslip/.test(pdfText(S.payslipPdf(jsPDF, m2))), true));
+console.log(`\n${pass} passed, ${fail} failed`); if (fail) process.exit(1);

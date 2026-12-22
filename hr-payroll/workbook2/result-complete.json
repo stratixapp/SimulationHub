@@ -1,0 +1,4824 @@
+{
+ "results": [
+  {
+   "id": "1.1",
+   "title": "Create your account and sign in",
+   "part": "1 First day",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "Every action in this software is done by a signed-in person. You create your own account on the sign-in page: your name, a username you like and a password you like. Your account is your private practice office: nobody else sees what you do in it.",
+    "Maker and checker: in a real UAE office a payroll or a hiring decision is never prepared and approved by the same person. So the software also creates two practice colleagues for you, <b>your username.manager</b> and <b>your username.finance</b>, inside your own office. They use <b>the same password you choose</b>. Later tasks tell you when to sign out and sign in as one of them."
+   ],
+   "result": "You are on your Dashboard, and a message told you that your practice team (your username.manager and your username.finance) is ready.",
+   "mistakes": [
+    "Choosing a username shorter than 3 letters or a password shorter than 4 characters.",
+    "Forgetting the password: write it down, because your two practice colleagues use the same one.",
+    "Using a real password from another website: this is a practice system."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the sign-in page click the <b>Create Account</b> tab. Fill in <b>Full Name</b> (your own name), <b>Choose a Username</b> (a short name you like, at least 3 letters), <b>Choose a Password</b> (a password you will remember, at least 4 characters) and <b>Confirm Password</b> (the same password again). Click <b>Create Account & Sign In</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Welcome back, followed by your name</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>your Dashboard</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "1.2",
+   "title": "Find your way around: menu, company and country",
+   "part": "1 First day",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "The menu bar along the top is grouped by what an office does: <b>HR</b> (organisation, people, attendance and leave, recruitment, performance, HR desk), <b>Payroll</b> (the UAE Payroll Lab and the India payroll), <b>Accounting</b>, <b>Excel Lab</b>, <b>Tally</b>, <b>Reports</b>, <b>Workflow</b> (the fifteen hiring-to-exit phases) and <b>Settings</b>. Click a name to open its list. On a phone the same list opens from the menu button at the top left. The top bar has a <b>Company</b> and a <b>Country</b> selector: every screen shows the data of the company you picked.",
+    "This workbook runs a UAE office, <b>Dot Gulf Trading LLC</b>. Pick it now and keep it selected unless a task says otherwise."
+   ],
+   "result": "The page title shows Dot Gulf Trading LLC.",
+   "mistakes": [
+    "Forgetting to choose the company: you will then be working in the India company and the figures will be in rupees."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the company name Dot Gulf Trading LLC at the top of the page</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Look at the menu groups on the left. Click each group heading once to open and close it; nothing is changed by looking around.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "1.3",
+   "title": "Read the Dashboard",
+   "part": "1 First day",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "The Dashboard answers \"what needs my attention today?\" in one screen: size of the workforce, open vacancies, payroll status, approvals waiting, and exceptions that are blocking payroll.",
+    "A payroll officer opens it first thing every morning. Learn where each figure comes from because later tasks will change them."
+   ],
+   "result": "You have recorded the starting figures.",
+   "mistakes": [
+    "Ignoring the \"Needs attention\" list: every item there is a task someone is waiting for."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Dashboard</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>Executive overview</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>a \"Needs attention\" list with approvals and exceptions</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>UAE lab milestones</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Write down the five figures: Workforce size, Active vacancies, Payroll status, Pending approvals, Payroll exceptions. You will compare them again at the end of the month.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "1.4",
+   "title": "Settings: what is safe and what is not",
+   "part": "1 First day",
+   "minutes": 5,
+   "role": "you",
+   "explain": [
+    "Settings holds the company details printed on India payslips and one dangerous button, <b>Reset all data</b>, which erases everything in your practice office. Never press it in the middle of the workbook."
+   ],
+   "result": "You know where Reset all data is and why you must not use it now.",
+   "mistakes": [
+    "Pressing Reset all data to \"fix\" a mistake: it removes everything you built so far."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Settings › System Settings</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>Reset all data (do not click it)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>Save company details</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Read the company fields but do not change anything.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "2.1",
+   "title": "Understand the organisation of the company",
+   "part": "2 Organisation",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "Before anyone is hired the company must exist on paper: legal entity, branches, departments, positions with an approved headcount, a working calendar. The Organization module holds this. Recruitment, payroll and reports all read from it.",
+    "In the UAE a position normally has an approved headcount (a budget for how many people may be hired). The software will refuse to hire above it."
+   ],
+   "result": "You have seen entity, branches and departments.",
+   "mistakes": [
+    "Assuming the India and UAE companies share departments: each company has its own."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>Headcount: approved vs filled</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Open the <b>Companies & entities</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "You should see: <b>the legal entity Dot Gulf Trading LLC</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Open the <b>Branches</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Open the <b>Departments</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "You should see: <b>the existing departments</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "2.2",
+   "title": "Add a department",
+   "part": "2 Organisation",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "A department groups people for reporting and for the payroll cost split. You are opening a customer service desk, so you need a new department."
+   ],
+   "result": "The department list now includes Customer Support.",
+   "mistakes": [
+    "Choosing a parent department by mistake: leave Parent department empty for a top-level department.",
+    "Typing the name of an existing department: duplicates are refused."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Departments</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Add department</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Department name</b> = Customer Support.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save department</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Customer Support in the department list</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "2.3",
+   "title": "Create a position with an approved headcount",
+   "part": "2 Organisation",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "A position is a seat in the organisation chart (title, department, grade, who it reports to) with a number of approved seats. Vacancies are always raised against a position."
+   ],
+   "result": "The position exists with 2 approved seats and 0 filled.",
+   "mistakes": [
+    "Leaving Grade empty (it is required).",
+    "Setting the headcount to the number of people you want today instead of the approved budget."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Positions & reporting</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Add position</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Position title</b> = Customer Support Agent; <b>Department</b> = Customer Support; <b>Grade</b> = G3; <b>Approved headcount</b> = 2.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save position</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Customer Support Agent with approved headcount 2</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "2.4",
+   "title": "Check the working calendar",
+   "part": "2 Organisation",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "The company calendar says which days are working days and which are holidays. Leave, overtime and payroll all depend on it. Eid dates are announced shortly before they happen, so calendars are updated during the year.",
+    "The working-day checker counts working days between two dates using the company calendar."
+   ],
+   "result": "The checker shows the working days of March 2026 for the UAE calendar.",
+   "mistakes": [
+    "Assuming Saturday and Sunday are the weekend in every company: read the calendar rather than guessing."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Calendars</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "You should see: <b>the company calendar</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Fill in: <b>From</b> = 2026-03-01; <b>To</b> = 2026-03-31.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Count working days</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the number of working days in March 2026</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "2.5",
+   "title": "Read the approval policy of the company",
+   "part": "2 Organisation",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "Every legal entity decides how many people must approve a vacancy, an offer, a leave, a salary revision or a payroll. This is the company's <b>approval policy</b>. A large company asks for two or three approvers; a small office may ask for one.",
+    "Whatever the number, the person who prepares an item can never be one of its approvers (<b>maker and checker</b>). That is why your practice office has <b>three</b> people: you, your manager (<b>your username.manager</b>) and your finance controller (<b>your username.finance</b>). Dot Gulf Trading LLC asks for two approvals on a vacancy and on an offer."
+   ],
+   "result": "You know that vacancies and offers need two approvals, and why you will sign in as three different people.",
+   "mistakes": [
+    "Reducing the levels to make a task easier: in a real company only the owner may change the policy, and an auditor will ask why."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Companies & entities</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Edit</b> on the legal entity Dot Gulf Trading LLC.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the table <b>Approval rules (maker-checker levels)</b>: vacancy 2, offer 2, payroll 3</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Read the table. Do not change anything.",
+     "kind": "note"
+    },
+    {
+     "text": "Click <b>Cancel</b>.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.1",
+   "title": "Raise a vacancy against an approved position",
+   "part": "3 Hiring",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "Hiring starts with a vacancy: \"we need this many people for this position, at this salary, by this date, because of this reason\". The vacancy is linked to a position, and the software checks that you do not ask for more people than the approved headcount leaves free.",
+    "In a UAE company the salary band is stated per month in AED. A vacancy is saved as a <b>Draft</b> first: nobody can apply to a draft."
+   ],
+   "result": "The vacancy list shows the new vacancy as Draft with the number of approvals it needs.",
+   "mistakes": [
+    "Asking for more openings than the position has free: the form shows the free number and refuses a larger one.",
+    "Typing the salary as \"AED 4,500\": type digits only."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>Vacancies — Dot Gulf Trading LLC</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>New vacancy</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Position</b> = Customer Support Agent (Customer Support).",
+     "kind": "fill"
+    },
+    {
+     "text": "You should see: <b>Approved headcount 2, filled 0 … available 2</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Fill in: <b>Vacancy title</b> = Customer Support Agent; <b>Openings</b> = 1; <b>Monthly salary — minimum (AED)</b> = 4500; <b>Monthly salary — maximum</b> = 6500; <b>Closing date</b> = a date about 45 days from today; <b>Justification</b> = New customer service desk.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save draft</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a new vacancy number (VAC-…) with status Draft</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.2",
+   "title": "Get the vacancy approved (maker and checker)",
+   "part": "3 Hiring",
+   "minutes": 15,
+   "role": "you, manager, finance",
+   "explain": [
+    "No one may approve their own request. This is called <b>maker and checker</b> and UAE auditors expect it on anything that commits money. The person who submits the vacancy cannot approve it; the company asks for two approvals, so two <b>other</b> people must approve: first your manager, then your finance controller."
+   ],
+   "result": "The vacancy is approved, or shows how many approvals are still missing.",
+   "mistakes": [
+    "Trying to approve with the same login that submitted."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Submit for approval</b> on the Customer Support Agent vacancy.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Pending and the words \"needs another approver\" (you cannot approve your own request)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one). A different person must approve.",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Approve</b> on the Customer Support Agent vacancy (first approval: it now shows 1/2).",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>1/2 approvals</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.finance</b>, your practice finance (for example <b>meera.finance</b>), with <b>your own password</b> (your practice team uses the same one). The second approver must be a third person.",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Approve</b> on the same vacancy (second approval).",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.3",
+   "title": "Open the vacancy for applications",
+   "part": "3 Hiring",
+   "minutes": 5,
+   "role": "you",
+   "explain": [
+    "An approved vacancy is still invisible to candidates. <b>Open</b> it when the job advert goes live. From now on candidates can be added against it."
+   ],
+   "result": "The vacancy status is Open.",
+   "mistakes": [
+    "Looking for candidates while the vacancy is still Draft or Pending."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Open for applications</b> on the Customer Support Agent vacancy.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Open</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.4",
+   "title": "Record the applicants and their CVs",
+   "part": "3 Hiring",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "Each applicant is one record: name, e-mail, phone, years of experience and the CV. The software checks the file: only PDF or Word files up to a size limit are accepted, and the same e-mail cannot apply twice for the same vacancy.",
+    "In the UAE, always check that the name on the CV matches the passport spelling: it will be copied into the visa, the bank file and the payslip later."
+   ],
+   "result": "Two candidates are listed at the first stage.",
+   "mistakes": [
+    "Adding the same e-mail twice (refused).",
+    "Uploading a file that is not a PDF or Word document (refused)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Candidates</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Add candidate</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Vacancy (open only)</b> = VAC-0001 — Customer Support Agent; <b>Full name</b> = Aisha Khan; <b>Email</b> = aisha.khan@example.invalid; <b>Phone</b> = +971 50 000 1111; <b>Source</b> = Job portal; <b>Experience (years)</b> = 4.",
+     "kind": "fill"
+    },
+    {
+     "text": "Choose a file for <b>Résumé (PDF, DOC, DOCX, TXT; max 2 MB)</b> (Aisha-Khan-CV.pdf).",
+     "kind": "file"
+    },
+    {
+     "text": "Click <b>Add candidate</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Close</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Add candidate</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Vacancy (open only)</b> = VAC-0001 — Customer Support Agent; <b>Full name</b> = Ravi Menon; <b>Email</b> = ravi.menon@example.invalid; <b>Phone</b> = +971 50 000 2222; <b>Source</b> = Referral; <b>Experience (years)</b> = 2.",
+     "kind": "fill"
+    },
+    {
+     "text": "Choose a file for <b>Résumé (PDF, DOC, DOCX, TXT; max 2 MB)</b> (Ravi-Menon-CV.pdf).",
+     "kind": "file"
+    },
+    {
+     "text": "Click <b>Add candidate</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Close</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Aisha Khan and Ravi Menon in the candidate list, stage New</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.5",
+   "title": "Move a candidate through screening to interview",
+   "part": "3 Hiring",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "Candidates move one stage at a time: New, Screening, Shortlisted, Interview. There is deliberately no button to skip a stage, so the history always shows what happened."
+   ],
+   "result": "Aisha Khan is at the Interview stage.",
+   "mistakes": [
+    "Looking for a button to jump straight to Offer: it does not exist."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Candidates</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Open</b> on Aisha Khan.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Move to Screening</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Move to Shortlisted</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Move to Interview</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>stage Interview and a history of three moves</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.6",
+   "title": "Score the interview and select the candidate",
+   "part": "3 Hiring",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "Interviewers do not just say \"good\". Each one fills a scorecard: five criteria rated 1 to 5, plus a recommendation. The software averages the scorecards and will not let you select a candidate without at least two scorecards averaging 3.00 or more, unless a manager writes an override reason.",
+    "This protects the company in a labour dispute: the decision to hire is documented."
+   ],
+   "result": "The candidate is Selected and the scorecard average is 3.50.",
+   "mistakes": [
+    "Giving the same interviewer two cards for the same round (refused).",
+    "Choosing \"Strong hire\" with an average below 2.50 (refused).",
+    "Trying to select with only one scorecard (refused with the real numbers)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Add scorecard</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Round</b> = Technical; <b>Interviewer</b> = Mina Rao; <b>Role skills (1–5)</b> = 4; <b>Problem solving (1–5)</b> = 4; <b>Communication (1–5)</b> = 4; <b>Culture fit (1–5)</b> = 4; <b>Relevant experience (1–5)</b> = 4; <b>Recommendation</b> = Hire.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save scorecard</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Add scorecard</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Round</b> = HR; <b>Interviewer</b> = Omar Haddad; <b>Role skills (1–5)</b> = 3 — meets; <b>Problem solving (1–5)</b> = 3 — meets; <b>Communication (1–5)</b> = 4; <b>Culture fit (1–5)</b> = 4; <b>Relevant experience (1–5)</b> = 3 — meets; <b>Recommendation</b> = Hire.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save scorecard</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>an average score of 3.50 over 2 scorecards</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Move to Selected</b>.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.7",
+   "title": "Make, approve and send the offer",
+   "part": "3 Hiring",
+   "minutes": 20,
+   "role": "you, manager, finance",
+   "explain": [
+    "An offer commits the company to a salary and a joining date. It is drafted by one person, approved by another, sent, and then accepted or declined. A salary outside the vacancy band needs a written reason and an extra approval.",
+    "In the UAE the offer is also the basis of the labour contract and the work permit application, so the salary, the joining date and the probation period must be right."
+   ],
+   "result": "Aisha Khan is Hired, the vacancy shows 1 of 1 filled, and an onboarding case has been opened for her.",
+   "mistakes": [
+    "Setting a joining date in the past, or an offer that expires after the joining date (refused).",
+    "Setting the joining date more than 14 days ahead: the employee record cannot be created yet (the software lists this as a blocker).",
+    "Approving with the login that drafted the offer.",
+    "Entering a salary outside the vacancy band without a reason."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Candidates</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Open</b> on Aisha Khan.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Draft offer</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Monthly salary (AED)</b> = 5500; <b>Joining date</b> = a date 12 days from today (the software only lets you create the employee record when joining is within 14 days); <b>Offer valid until</b> = a date 5 days from today; <b>Probation (months)</b> = 6.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save draft offer</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Offers</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Submit for approval</b> on the offer to Aisha Khan.",
+     "kind": "click"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one). The person who drafted the offer cannot approve it.",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Offers</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Approve</b> on the offer to Aisha Khan (first approval).",
+     "kind": "click"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.finance</b>, your practice finance (for example <b>meera.finance</b>), with <b>your own password</b> (your practice team uses the same one). The second approver is a third person.",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Offers</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Approve</b> on the same offer (second approval).",
+     "kind": "click"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Offers</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Send to candidate</b> on the approved offer.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Candidate accepted</b> when Aisha Khan says yes.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.8",
+   "title": "Onboarding: documents, checklist, induction and policies",
+   "part": "3 Hiring",
+   "minutes": 25,
+   "role": "you",
+   "explain": [
+    "Hiring is not finished when the candidate says yes. Before an employee record may be created, the company collects documents (passport copy, photos, certificates), completes a checklist (contract signed, medical, bank details), assigns induction training and records that the employee has read the company policies.",
+    "In the UAE this is where Emirates ID, visa and work permit paperwork starts. The software blocks the creation of the employee record until all mandatory steps are complete and lists exactly what is missing."
+   ],
+   "result": "No blockers remain; one induction item is completed and the first policy is acknowledged with your name and date.",
+   "mistakes": [
+    "Trying to create the employee early (refused, with the list of what is missing).",
+    "Setting the induction due date before the joining date (refused)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Recruitment & Onboarding</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Onboarding</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Click <b>Open</b> on Aisha Khan.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a list of blockers: what is still missing</b>",
+     "kind": "see"
+    },
+    {
+     "text": "In the <b>Checklist</b>, for every item marked mandatory choose <b>Done</b> and press <b>Save</b> on that row. (A mandatory item can never be waived. An optional item may be waived, but only with a written reason.)",
+     "kind": "hidden"
+    },
+    {
+     "text": "In <b>Documents</b>, for each document in the list (passport copy, photo, Emirates ID, visa and so on) choose <b>Verified</b> and press <b>Save</b> on that row, after you have really seen the original. (Rejecting a document needs a note saying why.)",
+     "kind": "hidden"
+    },
+    {
+     "text": "You should see: <b>All mandatory steps are complete</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Assign induction item</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Training / induction item</b> = Workplace safety and conduct; <b>Trainer</b> = Mina Rao; <b>Due date</b> = a date after the joining date (for example 25 days from today).",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Assign</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Mark completed</b> when the training has been delivered.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Record acknowledgement</b> next to each company policy once the employee has read it.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "3.9",
+   "title": "Create the employee record",
+   "part": "3 Hiring",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "This is the moment the candidate becomes an employee. The software copies what it already knows (name, salary, position, department, joining date) into the employee master so nothing is typed twice. Bank and identity numbers are deliberately left empty: they must come from verified documents."
+   ],
+   "result": "The onboarding case shows the employee number. The position now has 1 of 2 seats filled.",
+   "mistakes": [
+    "Creating the employee twice: the software refuses the second attempt."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Create employee record</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a confirmation and the new employee number</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "4.1",
+   "title": "Find the new employee in the UAE Payroll Lab",
+   "part": "4 People records",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "The hire you completed in Part 3 created an employee record automatically. Payroll, leave and end-of-service all read this one record, so it must be complete and correct before the first salary is paid.",
+    "The UAE Payroll Lab keeps the UAE employees in its own <b>Employee Master</b>. It already had six practice employees; your hire is the seventh."
+   ],
+   "result": "You can see the seven employees, and Aisha Khan has a documents warning.",
+   "mistakes": [
+    "Looking in the India Employee Master: UAE employees are only in the UAE Payroll Lab."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Employee Master</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Aisha Khan (UAE-E007), Customer Support Agent, in the employee list</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>the column \"Documents\" showing that her identity documents are not complete yet</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "4.2",
+   "title": "Complete the employee file: allowances, login and identity documents",
+   "part": "4 People records",
+   "minutes": 25,
+   "role": "you",
+   "explain": [
+    "A UAE employee file is more than a salary. HR keeps the Emirates ID, passport, residence visa and work permit (number and expiry date for each), the monthly allowances that make up the total salary, and the username the employee will use to see their own payslips.",
+    "These practice documents use training formats on purpose: Emirates ID numbers start 784-0000, passports start TRN, visas and permits start REG-. The software refuses anything that looks like a real number. Never type a real identity number into a practice system."
+   ],
+   "result": "Aisha Khan has total fixed pay of AED 7,500 (5,500 + 1,500 + 500), a masked Emirates ID and no document warnings.",
+   "mistakes": [
+    "Typing a real passport number: only the training formats are accepted.",
+    "Setting the visa expiry before the joining date.",
+    "Leaving the work permit expiry empty: payroll will warn about it every month."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Employee Master</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Edit</b> on Aisha Khan.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Housing allowance (AED)</b> = 1500; <b>Transport allowance (AED)</b> = 500; <b>Linked login username (for payslip self-service; optional)</b> = aisha.khan.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Generate training Emirates ID</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Set <b>Emirates ID expiry</b> to a date about two years from today.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Fill in: <b>Passport no. (training: TRN + 3–6 chars)</b> = TRN500123; <b>Passport expiry</b> = a date about four years from today; <b>Residence visa no. (training: REG-…)</b> = REG-V-7007; <b>Residence visa expiry</b> = a date about two years from today; <b>Work permit / labour card no. (training: REG-…)</b> = REG-WP-7007; <b>Work permit expiry</b> = a date about two years from today.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save employee</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the Documents column for Aisha Khan now says \"all valid\"</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "4.3",
+   "title": "Read the document compliance panel",
+   "part": "4 People records",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "An expired residence visa or Emirates ID is a legal problem for the employee and the company, and renewals take time. The panel under the employee list shows every document that is expired, expiring within 60 days or missing, worst first.",
+    "Office administration checks it every week. One of the practice employees already has an expired visa, so you can see how it is reported."
+   ],
+   "result": "You know which documents need action this week.",
+   "mistakes": [
+    "Treating \"expiring\" as a problem for next year: the warning window is 60 days."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Employee Master</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Identity & permit document compliance</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>at least one EXPIRED document at the top of the table</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Write down which employee has the expired document and which document it is. In a real office this is the first renewal on your list.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "4.4",
+   "title": "UAE nationals: pension registration and Emiratisation",
+   "part": "4 People records",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "UAE nationals are not covered by the foreign-worker gratuity rules; they are registered with the pension authority (GPSSA) and the company pays contributions. The employer must register a national within 30 days of joining. Private companies above a size threshold also have targets for employing nationals in skilled jobs.",
+    "The Employee Master therefore asks, for nationals, for the date they were first insured and (optionally) the salary registered with the authority. The Emiratisation panel then counts who counts towards the target."
+   ],
+   "result": "You saw the 50+ track with how many Emiratis are required, how many count and the shortfall; the training boxes are empty again.",
+   "mistakes": [
+    "Leaving the training override in place: the panel would then show a company size that is not real."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Employee Master</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Emiratisation & GPSSA pension</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>the practice national UAE-E005 on \"Federal Law 7/1999\" with employee, employer and government amounts</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Configuration</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "To practise a larger company, set: <b>Emiratisation: training headcount override (empty = real)</b> = 60; <b>Emiratisation: training skilled-jobs override (empty = real)</b> = 50.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save configuration</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Employee Master</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Track 50+ with a required number of Emiratis and a shortfall</b>",
+     "kind": "see"
+    },
+    {
+     "text": "This was a simulation. Put the real figures back now.",
+     "kind": "note"
+    },
+    {
+     "text": "Click <b>Configuration</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Empty both training boxes: <b>Emiratisation: training headcount override (empty = real)</b> = ; <b>Emiratisation: training skilled-jobs override (empty = real)</b> = .",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save configuration</b>.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "5.1",
+   "title": "Record an annual leave request",
+   "part": "5 Daily operations",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "Leave is the most frequent request in any office. The employee asks, the manager or HR records it, and a different person approves. The software checks the rules for you: the balance, overlapping leave, the probation rule, the notice for long leave.",
+    "In the UAE a full-time employee earns 30 calendar days of annual leave a year (two days a month in the first year after the first six months). Public holidays inside the leave are counted according to the company policy; this lab counts calendar days."
+   ],
+   "result": "A 3-day annual leave request for Layla is waiting for approval.",
+   "mistakes": [
+    "Requesting more days than the balance (refused with the balance shown).",
+    "Overlapping an existing leave (refused with the clashing dates)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Leave</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Employee</b> = Layla Hassan (UAE-E001); <b>Leave type</b> = Annual leave; <b>From</b> = the 16th of the month in which Aisha joined; <b>To</b> = the 18th of the same month.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Submit request</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the request in the list with status Requested and 3 days</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "5.2",
+   "title": "Approve the leave (a different person)",
+   "part": "5 Daily operations",
+   "minutes": 10,
+   "role": "manager",
+   "explain": [
+    "The person who recorded the request cannot approve it. Approval turns the days into a booking that payroll and the leave balance both see."
+   ],
+   "result": "Layla's annual leave is Approved and her balance has gone down by three days.",
+   "mistakes": [
+    "Trying to approve with the login that recorded it (refused)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Leave</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Approve</b> on the request of Layla.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Confirm</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Approved</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.1",
+   "title": "Check the payroll rules of the company",
+   "part": "6 Monthly payroll",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "Before the month starts the payroll officer checks the rules the calculation will use: the working week, the pay and cut-off days, the leave basis and the overtime settings. They are stored per company in the Configuration tab.",
+    "The UAE rules (overtime, leave, gratuity, pension, working hours) live in the <b>Rules Library</b> with their legal source and a status. Every rule in this practice lab is marked <b>Needs Review</b>: it was read from a source but a person has not yet signed it off. That is realistic: payroll staff never apply a rule blindly."
+   ],
+   "result": "You know where the payroll rules are and that none of them is signed off.",
+   "mistakes": [
+    "Assuming a rule is correct because it is on screen: read its source and open issues."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Configuration</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the Configuration form with the Ramadan period box and the working-days setting</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Rules Library</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the rules, each with source and the status Needs Review</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.2",
+   "title": "Basic, gross and WPS salary are three different numbers",
+   "part": "6 Monthly payroll",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "A salary has more than one meaning. <b>Basic</b> is the base wage; <b>gross</b> is basic plus allowances; the <b>WPS</b> figure is what actually goes to the bank. Gratuity uses basic, overtime uses basic, the labour contract quotes gross, and the bank file shows net pay. Confusing them is the most common payroll error.",
+    "The Salary Structure tab shows how the three numbers are built for one employee in one month."
+   ],
+   "result": "You can explain why the first-month gross is pro-rated from her joining date.",
+   "mistakes": [
+    "Calculating overtime or gratuity on the gross instead of on basic."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Salary Structure</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Employee</b> = Aisha Khan.",
+     "kind": "fill"
+    },
+    {
+     "text": "Fill in: <b>Payroll month</b> = the month in which Aisha joined (for example 2026-12).",
+     "kind": "fill"
+    },
+    {
+     "text": "You should see: <b>Components — Aisha Khan: the fixed pay taken from the Employee Master (basic 5,500.00)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>Calculation preview: the month's earnings, deductions and net pay line by line</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Write down Aisha's basic, her gross and her net for the month. Why is her first-month gross lower than her fixed salary of 7,500?",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.3",
+   "title": "Open the payroll run for the month",
+   "part": "6 Monthly payroll",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "A payroll run is one month of salaries for one company. It moves through fixed steps and cannot jump ahead: import inputs, calculate earnings, calculate deductions, review exceptions, reconcile, approve twice, create payslips, prepare the bank (WPS) file, reconcile the file, close.",
+    "The person who creates the run (you) is the <b>maker</b>. Two other people, your manager and your finance controller, will approve it. Open the run for the month in which Aisha joined, so that you can see how a joiner is paid for part of a month."
+   ],
+   "result": "A run for the month exists and is at Import Inputs. You are its maker.",
+   "mistakes": [
+    "Creating a second run for the same month: it is refused."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Payroll Runs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Payroll month</b> = the month of Aisha's joining date.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Create run</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the step bar with <b>Import Inputs</b> as the current step</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.4",
+   "title": "Enter the month's inputs: who is included, unpaid leave, overtime",
+   "part": "6 Monthly payroll",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "Salaries are not only fixed amounts: each month brings changes. HR tells payroll who is on the run, how many days of unpaid leave each person took, and the approved overtime. Anything that is not entered here will not be paid.",
+    "This lab can pay mainland foreign staff and UAE nationals; a free-zone employee belongs to a different employer, so Dot Gulf Trading LLC must not pay her. You will remove the free-zone employee from this run.",
+    "Overtime is entered as the actual hours worked on a date (start and end time). It must be approved and must fall inside the month."
+   ],
+   "result": "Six employees are included, UAE-E003 has one unpaid day and UAE-E002 has two hours of approved overtime.",
+   "mistakes": [
+    "Entering overtime on a date outside the month (refused).",
+    "Forgetting to tick approved: unapproved overtime raises a blocking exception.",
+    "Paying the free-zone employee from the wrong company."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the row of the free-zone employee UAE-E006 type the exclusion reason: <b>Exclusion reason for UAE-E006</b> = Employed by the free-zone company.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Exclude</b> on that row.",
+     "kind": "click"
+    },
+    {
+     "text": "For Logistics Coordinator UAE-E003 enter one day of unpaid leave: <b>Unpaid leave days for UAE-E003</b> = 1.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "In the overtime form enter: <b>Employee</b> = UAE-E002; <b>Date</b> = the 10th of the run month; <b>Start</b> = 18:00; <b>End</b> = 20:00; <b>Day type</b> = Regular working day; <b>Approved?</b> = Approved.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Add overtime entry</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the overtime entry for UAE-E002 in the overtime list</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.5",
+   "title": "Calculate the payroll and read one payslip line by line",
+   "part": "6 Monthly payroll",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "The software now calculates each employee: earnings first, then deductions. Every figure has a \"how?\" explanation, so you can check the arithmetic by hand. A payroll officer always recalculates two or three employees manually before approving a run.",
+    "Pay special attention to the joiner (paid from the joining day only), the employee with unpaid leave (a day is deducted at basic divided by days in the month) and the UAE national (employee pension is deducted)."
+   ],
+   "result": "You reached Review Exceptions with calculated results for six employees.",
+   "mistakes": [
+    "Approving without recalculating any employee by hand."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Advance → Import Inputs</b> until the step bar shows <b>Review Exceptions</b> (earnings and deductions are calculated on the way).",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the Exception centre listing what needs attention</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Pick Aisha Khan and recalculate her month by hand: her fixed salary is 7,500, but she was paid only from her joining day. Then check the unpaid day for UAE-E003.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.6",
+   "title": "Clear the exceptions with a documented reason",
+   "part": "6 Monthly payroll",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "An <b>exception</b> is something the software noticed that a human must decide: an expired document, missing registration, a rule that cannot be applied. <b>Blocking</b> exceptions stop the run until they are resolved or <b>waived</b>. A waiver always needs a written note: the auditor will read it next year.",
+    "Here the engine cannot fully calculate the UAE national with its own rule set, so it raises a blocking exception. For the practice month you will document that the treatment is handled manually."
+   ],
+   "result": "No blocking exception is open and the run is waiting for manager approval.",
+   "mistakes": [
+    "Waiving with a vague note such as \"ok\": write what was decided and by whom."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "You should see: <b>the number of blocking exceptions</b>",
+     "kind": "see"
+    },
+    {
+     "text": "For each exception marked <b>blocking</b>, type a note (for example \"Training waiver: manual treatment documented\") in the note box and click <b>Waive</b>. A waiver without a note is refused.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Advance → Reconcile Totals</b> until the step bar shows <b>Manager Approval</b> (it also reconciles the totals).",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the totals reconciled with no difference</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.7",
+   "title": "Two approvals by two different people",
+   "part": "6 Monthly payroll",
+   "minutes": 15,
+   "role": "manager, finance",
+   "explain": [
+    "A payroll is approved twice: first by a manager who confirms the headcount and the changes, then by the payroll approver (finance) who confirms the money. Neither may be the person who created the run, and they must be different from each other: three people in total.",
+    "This is the strongest control in the whole payroll. If it is bypassed, one dishonest person could pay a fictitious employee."
+   ],
+   "result": "The run shows a manager approval by your manager and a payroll approval by your finance controller. Its inputs are now locked.",
+   "mistakes": [
+    "Approving as the creator.",
+    "Using the same login for both approvals."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Give manager approval</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a message \"Maker-checker: the run creator cannot give manager approval\" (you are still signed in as yourself, the creator)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one). The manager approver must be a different person from the creator.",
+     "kind": "as"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Payroll Runs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "If the run itself is on screen, click <b>Back</b> to the run list first. Then click <b>Open</b> on the run of the month.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Give manager approval</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Advance → Payroll Approval</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Give payroll approval</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the message that the payroll approver must differ from the manager approver (your manager tried both)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.finance</b>, your practice finance (for example <b>meera.finance</b>), with <b>your own password</b> (your practice team uses the same one). The payroll approver is the third person.",
+     "kind": "as"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Payroll Runs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "If the run itself is on screen, click <b>Back</b> to the run list first. Then click <b>Open</b> on the run of the month.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Give payroll approval</b>.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.8",
+   "title": "Create the payslips",
+   "part": "6 Monthly payroll",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "Once the run is approved, payslips are generated. A payslip must show the employer, the employee, the month, every earning and deduction and the net pay. In the UAE the payslip is also the evidence that wages were paid in full: keep copies.",
+    "Payslips are created only after both approvals, so nothing can be paid that nobody approved."
+   ],
+   "result": "There is one payslip per paid employee (six).",
+   "mistakes": [
+    "Looking for payslips before the run is approved."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Payroll Runs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "If the run itself is on screen, click <b>Back</b> to the run list first. Then click <b>Open</b> on the run of the month.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Advance → Generate Payslips</b> until the step bar shows <b>Generate Payslips</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Advance → Prepare WPS Output</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Payslips</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the payslips of the month, one per paid employee, including Aisha Khan</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.9",
+   "title": "Prepare and submit the bank (WPS) file",
+   "part": "6 Monthly payroll",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "Salaries in the UAE private sector are paid through the <b>Wage Protection System</b>: the company sends the bank a file listing every employee, the account and the amount. The bank pays and the authority can see who was paid. A file that does not match the payroll, or that has a duplicate or missing person, is rejected.",
+    "The practice lab builds a <b>training file</b>, not a real bank format. It checks the file against the payroll register before you submit it: the same check a careful payroll officer does by eye."
+   ],
+   "result": "The WPS batch shows Simulated accepted and its total equals the net pay of the run.",
+   "mistakes": [
+    "Submitting a file that does not validate (the button stays disabled).",
+    "Editing a bank account in the file without a reason: corrections always need a written reason."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>WPS Lab</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Open / create batch</b> on the run of the month.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Prepare from payroll</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Validated, with the number of records and a reconciliation with zero differences</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Submit (simulated)</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Submitted</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Simulated outcome: accept</b> to simulate the bank accepting the file.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>status Simulated accepted</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "6.10",
+   "title": "Reconcile the output and close the month",
+   "part": "6 Monthly payroll",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "Closing the month is the last control. The software compares the payroll register with the payslips and with the bank file. If even one fils differs, it refuses to close. A closed month is frozen: changes need a formal reopen request approved by someone else.",
+    "After closing, the figures go to accounts: the journal entries for the month are booked in the accounting system (see Part 9)."
+   ],
+   "result": "The month is closed. The run can no longer be edited.",
+   "mistakes": [
+    "Trying to change an input after closing: use a reopen request with a reason."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Payroll Runs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "If the run itself is on screen, click <b>Back</b> to the run list first. Then click <b>Open</b> on the run of the month.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Advance → Reconcile Output</b> until the step bar shows <b>Close Period</b> (the last click closes the month).",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a <b>Request reopen</b> button instead of the editing buttons: the month is closed and frozen</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "7.1",
+   "title": "Estimate the end-of-service gratuity",
+   "part": "7 Leaving the company",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "When a foreign employee leaves after at least one year of service the company pays <b>end-of-service gratuity</b>: 21 days of basic salary for each of the first five years and 30 days for each year after that, in proportion for part years, with a cap of two years of salary. Employees often ask HR \"how much will I get?\" before they resign, so HR must be able to give a reliable estimate.",
+    "The gratuity workspace gives the estimate and shows every step of the calculation. It also compares the current law with the old one, because exit dates and contracts can straddle rule changes."
+   ],
+   "result": "You have an estimate with the calculation steps.",
+   "mistakes": [
+    "Using gross salary instead of basic salary.",
+    "Forgetting that an employee with under one year of service gets no gratuity."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Exit & Settlement</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "In the gratuity workspace choose: <b>Employee</b> = Layla Hassan (UAE-E001); <b>Employment end date</b> = a date about 60 days from today; <b>Scenario</b> = Resignation.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Calculate gratuity</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the steps: service days, <b>Calculation base: basic-only</b> (not gross), the entitled days, and the amount in AED</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Check the amount by hand: basic salary divided by 30, multiplied by the days of gratuity.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "7.2",
+   "title": "Open an exit case for a resignation",
+   "part": "7 Leaving the company",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "An exit is a controlled process, not an e-mail. A <b>case</b> records who is leaving, why, when notice was given and the last working day. The reason matters: it decides the notice period, whether gratuity is payable and how the final settlement is calculated. The reasons in the list quote the legal article that governs them.",
+    "For this exercise Priya Nair (Logistics Coordinator) resigns with 30 days' notice."
+   ],
+   "result": "A draft exit case exists for UAE-E003.",
+   "mistakes": [
+    "Choosing \"Dismissal without notice\" for a normal resignation: it changes what the employee is owed."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Exit & Settlement</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Employee</b> = Priya Nair (UAE-E003); <b>Notice given on</b> = a date 5 days ago; <b>Last working day</b> = a date 25 days from today.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Open case</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Reason</b> = Resignation with notice (Art. 43).",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save inputs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the case open on screen with the buttons Save inputs and Calculate worksheet</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "7.3",
+   "title": "Calculate the final settlement and read the notices",
+   "part": "7 Leaving the company",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "The <b>final settlement</b> is everything the company owes the employee on the last day, and everything the employee owes the company: salary up to the last day, unused leave, gratuity, notice pay if any, less advances and other lawful deductions. The software builds a worksheet with every line explained.",
+    "Below the worksheet the software lists <b>notices</b> (exceptions): for example that a rule it used is still marked Needs Review, or that the work permit must be cancelled. A careful officer reads each one. If the employee is already on the payroll run of the last month, the software blocks a second payment of that month's salary until you say where it is paid: that is why the salary is set to \"Already paid through payroll\" first."
+   ],
+   "result": "The case shows a calculated worksheet and three notices.",
+   "mistakes": [
+    "Paying a settlement without recalculating it by hand.",
+    "Ignoring the permit-cancellation notice: the company must cancel the employee's work permit."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Priya is already on this month's payroll run, so her final-month salary will be paid there. In the case, set <b>Final-month salary</b> to: <b>Final-month salary</b> = Already paid through payroll.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save inputs</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Calculate worksheet</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the worksheet with earnings, deductions, gratuity and the net amount</b>",
+     "kind": "see"
+    },
+    {
+     "text": "You should see: <b>notices such as \"Rule … is Needs Review\" and \"Work-permit cancellation and repatriation are outside the calculation\"</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Write down the net settlement amount. Then recalculate the gratuity by hand using the Task 7.1 method.",
+     "kind": "note"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "7.4",
+   "title": "Clearance: assets, exit interview and documents",
+   "part": "7 Leaving the company",
+   "minutes": 20,
+   "role": "you",
+   "explain": [
+    "Before the last day the company takes back everything it lent (laptop, access card, SIM, company documents), holds an exit interview to learn why people leave, and prepares the documents the employee is entitled to, such as the experience certificate.",
+    "The software will not let you submit the case for approval while any asset is still <b>Pending</b>: it must be Returned, Missing (with a note), Waived or N/A."
+   ],
+   "result": "No asset is Pending and the exit interview is saved.",
+   "mistakes": [
+    "Marking an asset Missing without a note (refused).",
+    "Skipping the exit interview: HR loses the only honest feedback it will get."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In <b>Asset clearance</b>, for each of the six items choose <b>Returned</b> and click <b>Set</b> on that row.",
+     "kind": "hidden"
+    },
+    {
+     "text": "In the exit interview section enter: <b>Status</b> = Completed; <b>Date</b> = a date a few days before the last working day; <b>Main reason for leaving</b> = Better opportunity; <b>Overall rating (1–5)</b> = 4; <b>Feedback</b> = Supportive team; <b>If declined: note</b> = Planned move to another city.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Save exit interview</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the exit interview recorded</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "7.5",
+   "title": "Submit, approve and record the final settlement",
+   "part": "7 Leaving the company",
+   "minutes": 15,
+   "role": "you, manager",
+   "explain": [
+    "A settlement is money leaving the company, so it follows maker and checker. The officer who prepared the case submits it; a different person approves it. After approval the case is frozen: any change needs a documented reason."
+   ],
+   "result": "The exit case is Approved by a different person.",
+   "mistakes": [
+    "Approving with the login that prepared the case (refused)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Click <b>Submit for approval</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the case status Submitted</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one). The approver must be a different person from the preparer.",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Exit & Settlement</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Open</b> on the case of Priya Nair.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Approve settlement</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the case status Approved</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.1",
+   "title": "Download the payroll month as an Excel workbook",
+   "part": "8 Excel desk",
+   "minutes": 10,
+   "role": "you",
+   "explain": [
+    "In a GCC office the payroll software is not where the questions end. The finance manager asks for the salary cost by department, the PRO asks whose work permit expires next month, the auditor asks you to prove that the bank file equals the payroll. You answer those questions in <b>Excel</b>, from a file you export from the payroll system.",
+    "The software gives you the closed month as a real Excel workbook (.xlsx) with six sheets: Read me, Employees, Payroll register, Overtime, Bank WPS and Gratuity. Every figure is the figure of your own payroll run, so your answers are checked against your own work."
+   ],
+   "result": "You have your own copy of the data pack open in Excel, with six sheets.",
+   "mistakes": [
+    "Working in the Downloads folder: the next download overwrites your work.",
+    "Typing over the figures. Never change the source data; add new columns or a new sheet."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Excel Check</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "You should see: <b>Excel Check with the payroll run of the month selected and the button <b>Download Excel data pack</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Download Excel data pack</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Excel data pack downloaded: payroll-<i>month</i>-data-pack.xlsx (the file is in your Downloads folder)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Open the downloaded file (payroll-<i>month</i>-data-pack.xlsx) in Excel. If Excel shows a yellow bar <b>Protected View</b>, click <b>Enable Editing</b>. Save a copy as <b>Payroll analysis - <i>your name</i>.xlsx</b> in your folder and work only in the copy.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Read the sheet <b>Read me</b>. Then click each sheet tab at the bottom once and note how many data rows it has (the first row is the heading).",
+     "kind": "manual",
+     "app": "excel"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.2",
+   "title": "Prove the bank file equals the payroll",
+   "part": "8 Excel desk",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "The most important check of the month: what the bank pays must be exactly what the payroll says, to the fils. A difference means someone is overpaid, underpaid or missing, and in the UAE an unpaid or late salary is reported by the Wage Protection System.",
+    "You will turn the register into an Excel <b>table</b>, add a total row and compare it with the bank sheet."
+   ],
+   "result": "Your register total and your bank total are the same and the difference cell shows 0.",
+   "mistakes": [
+    "Adding the Employees sheet instead of the register: the register has this month’s figures (the new joiner is paid only from her joining day).",
+    "Summing the whole column including the total row: the total is counted twice."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the sheet <b>Payroll register</b> click any cell in the data, press <b>Ctrl+T</b>, keep <b>My table has headers</b> ticked and click <b>OK</b>. On the <b>Table Design</b> tab, name the table <b>tblReg</b> (box <b>Table Name</b> on the left) and tick <b>Total Row</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "In the total row, click the cell under <b>Net pay</b> and pick <b>Sum</b> from the drop-down. Do the same under <b>Gross earnings</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "On the sheet <b>Bank WPS</b>, in the cell under the last amount, type <b>=SUM(D2:D20)</b> (adjust to your last row). Next to it type <b>=SUM(tblReg[Net pay])-</b> and click your bank total: the result must be <b>0</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q1.</b> Total net pay of the run:  AED ____________________   Bank WPS total equal?  Yes / No",
+     "kind": "ask",
+     "qid": "Q1",
+     "answer": {
+      "value": "AED 51,729.94",
+      "formula": "=SUM('Payroll register'!P:P)",
+      "text": "Total net pay of the run (sheet Payroll register). Does it equal the total of the sheet Bank WPS?"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q2.</b> Total gross earnings of the run:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q2",
+     "answer": {
+      "value": "AED 53,030.75",
+      "formula": "=SUM('Payroll register'!K:K)",
+      "text": "Total gross earnings of the run."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.3",
+   "title": "Salary cost by department: SUMIF and a pivot table",
+   "part": "8 Excel desk",
+   "minutes": 30,
+   "role": "you (Excel)",
+   "explain": [
+    "Managers think in departments. Every month the finance manager wants the salary cost per department to compare with the budget. There are two ways: a formula (<b>SUMIF</b>) for one figure, and a <b>pivot table</b> for the whole picture in a few clicks."
+   ],
+   "result": "A pivot table that lists every department with its gross and net, largest first, and SUMIF figures that agree with it.",
+   "mistakes": [
+    "Values showing Count of Gross earnings: Excel counted rows instead of adding money.",
+    "Typing a department name with a different spelling or an extra space: SUMIF then returns 0."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On a new sheet named <b>Analysis</b>, type <b>Operations</b> in A2 and in B2 type <b>=SUMIF(tblReg[Department],A2,tblReg[Net pay])</b>. Copy the formula down after typing the other department names in A3, A4 ... (find them in the Department column).",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Click any cell of the register table. <b>Insert</b> &gt; <b>PivotTable</b> &gt; <b>New Worksheet</b> &gt; <b>OK</b>. In the field list drag <b>Department</b> to <b>Rows</b>, <b>Gross earnings</b> and <b>Net pay</b> to <b>Values</b>. Check that each value shows <b>Sum of</b> (not Count of); if not, click it &gt; <b>Value Field Settings</b> &gt; <b>Sum</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Right-click a number in Sum of Gross earnings &gt; <b>Sort</b> &gt; <b>Sort Largest to Smallest</b>. Format the numbers: select them, <b>Ctrl+1</b> &gt; <b>Number</b>, 2 decimals, <b>Use 1000 Separator</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q3.</b> Net pay of the Operations department:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q3",
+     "answer": {
+      "value": "AED 13,321.07",
+      "formula": "=SUMIF('Payroll register'!C:C,\"Operations\",'Payroll register'!P:P)",
+      "text": "Total net pay of the Operations department."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q12.</b> Department with the largest gross earnings:  ____________________",
+     "kind": "ask",
+     "qid": "Q12",
+     "answer": {
+      "value": "HR",
+      "formula": "PivotTable, or =SUMIF(C:C,\"<department>\",K:K) for each department",
+      "text": "Which department has the largest total gross earnings this month? (Use a pivot table: Department in Rows, Gross earnings as Sum.)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.4",
+   "title": "Questions the manager asks: COUNTIF, MAX, lookup, AVERAGE",
+   "part": "8 Excel desk",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "Short questions arrive by phone all day: \"How many people earn above ten thousand?\", \"Who is our highest paid?\", \"What is the average salary?\" A good office administrator answers them with a formula in a minute, and can show the formula when asked how the figure was found."
+   ],
+   "result": "Three formulas that answer the three questions and still work if a row is added to the table.",
+   "mistakes": [
+    "Typing the number 10000 without the quotes and the &gt; sign inside them: the condition must be \"&gt;10000\".",
+    "Using VLOOKUP to the left: Emp No is left of Net pay, so VLOOKUP cannot return it. Use XLOOKUP or INDEX/MATCH."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the sheet <b>Analysis</b>, in a free cell type <b>=COUNTIF(tblReg[Net pay],\"&gt;10000\")</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Find the highest net pay with <b>=MAX(tblReg[Net pay])</b>. Find whose it is with <b>=XLOOKUP(MAX(tblReg[Net pay]),tblReg[Net pay],tblReg[Emp No])</b>. If your Excel has no XLOOKUP (Excel 2016 or 2019), use <b>=INDEX(tblReg[Emp No],MATCH(MAX(tblReg[Net pay]),tblReg[Net pay],0))</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Average gross earnings: <b>=ROUND(AVERAGE(tblReg[Gross earnings]),2)</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q4.</b> Employees taking home more than AED 10,000:  ________",
+     "kind": "ask",
+     "qid": "Q4",
+     "answer": {
+      "value": "2",
+      "formula": "=COUNTIF('Payroll register'!P:P,\">10000\")",
+      "text": "How many employees on this run take home more than AED 10,000?"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q5.</b> Emp No with the highest net pay:  ____________",
+     "kind": "ask",
+     "qid": "Q5",
+     "answer": {
+      "value": "UAE-E005",
+      "formula": "=INDEX('Payroll register'!A:A,MATCH(MAX('Payroll register'!P:P),'Payroll register'!P:P,0))   or   =XLOOKUP(MAX(P:P),P:P,A:A)",
+      "text": "Which employee (Emp No) has the highest net pay?"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q6.</b> Average gross earnings:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q6",
+     "answer": {
+      "value": "AED 10,606.15",
+      "formula": "=ROUND(AVERAGE('Payroll register'!K2:K6),2)",
+      "text": "Average gross earnings per employee paid, rounded to 2 decimals."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.5",
+   "title": "The cost to the company and the pension figures",
+   "part": "8 Excel desk",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "What an employee costs the company is more than the gross salary. For UAE nationals the employer pays its own pension contribution to the pension authority on top of the salary; the employee’s share is deducted from the salary. Budgets and quotations to clients use the <b>cost to company</b>, not the gross.",
+    "You will also measure how much of the payroll is housing allowance: a number used when the company negotiates staff accommodation."
+   ],
+   "result": "A Cost to company column with a total, and the pension and housing figures.",
+   "mistakes": [
+    "Adding the employee pension again on top of the gross: it is already inside the gross.",
+    "Typing 0.24 for 24%: the app expects the percentage figure (24.27, not 0.2427)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Pension deducted from employees: <b>=SUM(tblReg[Pension (employee)])</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Add a column to the table: in the first empty cell to the right of the heading row type <b>Cost to company</b>; in the row below type <b>=[@[Gross earnings]]+[@[Employer pension]]</b> and press Enter (the table fills the whole column). Total it in the total row.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Housing share: <b>=ROUND(SUM(tblReg[Housing])/SUM(tblReg[Gross earnings])*100,2)</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q7.</b> Pension deducted from employees this month:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q7",
+     "answer": {
+      "value": "AED 1,075.00",
+      "formula": "=SUM('Payroll register'!L:L)",
+      "text": "Total pension deducted from employees this month."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q9.</b> Total cost to company for the month:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q9",
+     "answer": {
+      "value": "AED 55,718.25",
+      "formula": "=SUM('Payroll register'!K:K)+SUM('Payroll register'!Q:Q)",
+      "text": "Total salary cost to the company for the month (gross earnings plus employer pension)."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q13.</b> Housing allowance as a % of gross earnings:  ________ %",
+     "kind": "ask",
+     "qid": "Q13",
+     "answer": {
+      "value": "22.81%",
+      "formula": "=ROUND(SUM('Payroll register'!F:F)/SUM('Payroll register'!K:K)*100,2)",
+      "text": "Housing allowance as a percentage of total gross earnings, rounded to 2 decimals (type 23.45 for 23.45%)."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.6",
+   "title": "Overtime hours and the gratuity provision",
+   "part": "8 Excel desk",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "Overtime is paid on hours actually worked, and the operations manager checks the hours, not the money. The <b>gratuity</b> (end-of-service benefit) is earned every month although it is paid only when the employee leaves: accounts book the increase every month as a provision (see the Tally part)."
+   ],
+   "result": "The overtime hours and the gratuity movement of the month.",
+   "mistakes": [
+    "Taking the closing gratuity as the month’s expense: only the increase belongs to this month.",
+    "Counting the national’s gratuity: nationals are covered by pension in this lab, not gratuity."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the sheet <b>Overtime</b>, total the <b>Hours</b> column with <b>=SUM(G2:G50)</b>. Check the <b>Approved</b> column: every entry should say Yes. Use <b>=COUNTIF(F2:F50,\"No\")</b>: it must be 0.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "On the sheet <b>Gratuity</b> total the last two columns. The provision movement for the month is <b>closing total minus opening total</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q8.</b> Total overtime hours:  ________   All approved?  Yes / No",
+     "kind": "ask",
+     "qid": "Q8",
+     "answer": {
+      "value": "2 hours",
+      "formula": "=SUM(Overtime!G:G)",
+      "text": "Total overtime hours entered in this run, and check: are they all approved?"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>Q10.</b> Gratuity provision movement for the month:  AED ____________________",
+     "kind": "ask",
+     "qid": "Q10",
+     "answer": {
+      "value": "AED 1,278.22",
+      "formula": "=SUM(Gratuity!G:G)-SUM(Gratuity!F:F)",
+      "text": "Gratuity provision movement for the month (earned at this month-end minus earned at the previous month-end, all paid employees)."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.7",
+   "title": "A document expiry tracker for the PRO",
+   "part": "8 Excel desk",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "In the GCC the office administrator keeps the company legal with its people: work permits, residence visas, Emirates ID, passports and labour contracts all expire. A permit that expires unnoticed stops the employee working and costs the company fines. The PRO (public relations officer) needs a list every month of everything expiring in the next 60 days."
+   ],
+   "result": "A Days left column with red highlighting and a Renewals sheet for the PRO.",
+   "mistakes": [
+    "Subtracting text dates: if Days left shows #VALUE!, the cell is text. The data pack stores real dates; do not retype them.",
+    "Counting employees with no permit date (UAE nationals do not need a work permit): the second condition \"&lt;&gt;\" leaves blanks out."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "On the sheet <b>Employees</b>, add a heading <b>Days left</b> in the first free column and in row 2 type <b>=IF(H2=\"\",\"\",H2-DATE(YYYY,MM,DD))</b> with the last day of the payroll month in place of YYYY, MM, DD. Copy it down.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Select the Days left cells. <b>Home</b> &gt; <b>Conditional Formatting</b> &gt; <b>Highlight Cells Rules</b> &gt; <b>Less Than</b>, type <b>61</b>, choose <b>Light Red Fill</b>. Blank cells stay white.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Count the permits expiring within 60 days with <b>=COUNTIFS(Employees!H:H,\"&lt;=\"&amp;DATE(YYYY,MM,DD)+60,Employees!H:H,\"&lt;&gt;\")</b>. Then filter (<b>Data</b> &gt; <b>Filter</b>) to show only the red rows and copy them to a new sheet <b>Renewals</b> for the PRO.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>Q11.</b> Work permits expiring on or before 60 days after the month-end:  ________",
+     "kind": "ask",
+     "qid": "Q11",
+     "answer": {
+      "value": "3",
+      "formula": "=COUNTIFS(Employees!H:H,\"<=\"&DATE(2027,3,1),Employees!H:H,\"<>\")",
+      "text": "How many employees in the Employee Master have a work permit that expires on or before 2027-03-01 (60 days after the month-end)?"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.8",
+   "title": "Enter your Excel answers in the app and get them checked",
+   "part": "8 Excel desk",
+   "minutes": 15,
+   "role": "you",
+   "explain": [
+    "The app works the same questions out from its own figures and tells you which answers are right. Wrong answers get a hint; after three checks with a wrong answer you may show the answers, but your instructor sees how many checks you needed."
+   ],
+   "result": "All thirteen answers show Right.",
+   "mistakes": [
+    "Typing a total with the thousand separator in the wrong place: 1,2345.00 is refused; type 12345.00.",
+    "Answering from the Employees sheet instead of the register."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Open the <b>Excel Check</b> tab.",
+     "kind": "tab"
+    },
+    {
+     "text": "Type each answer from your Excel sheet in the box <b>Your answer</b> next to its question (Q1 to Q13). Amounts without \"AED\", for example 12345.67; a percentage as 24.27; an employee by Emp No.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Check my answers</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b><b>13 of 13 answers are right.</b> and each answer marked <b>Right</b> (a wrong answer shows <b>Check again</b> and a hint)</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "8.9",
+   "title": "More Excel drills on the same data pack",
+   "part": "8 Excel desk",
+   "minutes": 40,
+   "role": "you (Excel)",
+   "explain": [
+    "The thirteen questions of Excel Check test the main skills. A new office administrator is asked many more small questions on the same file, and the answer is always one formula away. These eight drills use the same workbook (the sheet <b>Payroll register</b>); the software does not mark them, so the <b>Instructor Key</b> gives the answer and the formula. Check every answer in two ways (for example with a pivot table and with a formula): if the two differ, find out why before you answer."
+   ],
+   "result": "Eight more answers in your Analysis sheet, each with its formula visible.",
+   "mistakes": [
+    "Using a whole column in AVERAGE or MIN: the heading text is skipped, but blanks below the data change the result of COUNT-type formulas.",
+    "Typing the answer instead of using the formula: the instructor will press Ctrl+` to show the formulas."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Open your copy of the data pack. Work on the sheet <b>Analysis</b> you made in task 8.3, one drill in each row, with the question in column A and the formula in column B.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "Use <b>whole-column</b> references such as <b>'Payroll register'!E:E</b> only for SUM, SUMIF and COUNTIF; use a fixed range such as <b>E2:E6</b> for AVERAGE, MIN and for INDEX/MATCH so that the heading row is never read as data.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>X1.</b> Total basic salary of the run:  AED ____________________",
+     "kind": "ask",
+     "qid": "X1",
+     "answer": {
+      "value": "AED 36,854.84",
+      "formula": "=SUM('Payroll register'!E:E)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X2.</b> Total housing allowance:  AED ____________________",
+     "kind": "ask",
+     "qid": "X2",
+     "answer": {
+      "value": "AED 12,096.77",
+      "formula": "=SUM('Payroll register'!F:F)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X3.</b> Number of employees who were paid overtime (Overtime above 0):  ________",
+     "kind": "ask",
+     "qid": "X3",
+     "answer": {
+      "value": "1",
+      "formula": "=COUNTIF('Payroll register'!J:J,\">0\")"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X4.</b> Average net pay per employee (2 decimals):  AED ____________________",
+     "kind": "ask",
+     "qid": "X4",
+     "answer": {
+      "value": "AED 10,345.99",
+      "formula": "=ROUND(AVERAGE('Payroll register'!P2:P6),2)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X5.</b> Emp No of the employee with the lowest net pay:  ____________",
+     "kind": "ask",
+     "qid": "X5",
+     "answer": {
+      "value": "UAE-E007",
+      "formula": "=INDEX('Payroll register'!A2:A6,MATCH(MIN('Payroll register'!P2:P6),'Payroll register'!P2:P6,0))"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X6.</b> Total net pay of UAE nationals (Category = national):  AED ____________________",
+     "kind": "ask",
+     "qid": "X6",
+     "answer": {
+      "value": "AED 20,425.00",
+      "formula": "=SUMIF('Payroll register'!D:D,\"national\",'Payroll register'!P:P)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X7.</b> Total deductions of the whole run:  AED ____________________",
+     "kind": "ask",
+     "qid": "X7",
+     "answer": {
+      "value": "AED 1,300.81",
+      "formula": "=SUM('Payroll register'!O:O)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>X8.</b> Number of different departments on the register:  ________",
+     "kind": "ask",
+     "qid": "X8",
+     "answer": {
+      "value": "4",
+      "formula": "=SUMPRODUCT(1/COUNTIF('Payroll register'!C2:C6,'Payroll register'!C2:C6))"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.1",
+   "title": "Create the practice company and the ledgers in TallyPrime",
+   "part": "9 Accounts in Tally",
+   "minutes": 30,
+   "role": "you (Tally)",
+   "explain": [
+    "The payroll software calculates salaries; the <b>books</b> are kept in the accounting software. Most small and medium companies in the GCC use <b>TallyPrime</b>, so an office accountant is expected to pass payroll entries in Tally without help.",
+    "Every amount in the books sits in a <b>ledger</b>, and every ledger belongs to a <b>group</b>. The group decides where the ledger appears in the Balance Sheet or the Profit &amp; Loss account. Choosing the wrong group is the most common Tally mistake: the totals still agree, but the reports are wrong."
+   ],
+   "result": "A Tally company for the practice firm with every payroll ledger in its correct group.",
+   "mistakes": [
+    "Putting Salary Payable under Indirect Expenses: it is money owed, a liability.",
+    "Creating one ledger \"Salary\" for both the expense and the amount owed: the Profit &amp; Loss and the Balance Sheet then both use the same figure.",
+    "Putting the bank under Current Liabilities: a bank account in credit is an asset, group <b>Bank Accounts</b>."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Open TallyPrime. Press <b>Alt+K</b> (Company) &gt; <b>Create</b>. Company name: <b>Dot Gulf Trading LLC - <i>your name</i></b>. Country: <b>United Arab Emirates</b>. Base currency: <b>AED</b> (symbol AED, 2 decimal places). Financial year from: 1 January of the payroll year. Accept with <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "From the Gateway of Tally choose <b>Create</b> &gt; <b>Ledger</b> (or <b>Alt+G</b> &gt; <b>Create Master</b> &gt; <b>Ledger</b>). For each ledger in the table below type the <b>Name</b>, choose the group in <b>Under</b>, leave the opening balance at 0 and press <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Write the Tally group of each ledger before you create it. (Hint: an expense of running the office is an <b>Indirect Expense</b>; money the company still owes at the month-end is a <b>Current Liability</b>; an amount set aside for a cost already earned by staff but paid later is a <b>Provision</b>.)",
+     "kind": "ask",
+     "qid": "T1",
+     "answer": {
+      "table": [
+       [
+        "Ledger",
+        "Group (Under)"
+       ],
+       [
+        "Salaries & Wages",
+        "Indirect Expenses"
+       ],
+       [
+        "Overtime",
+        "Indirect Expenses"
+       ],
+       [
+        "Employer GPSSA Contribution",
+        "Indirect Expenses"
+       ],
+       [
+        "Salary Payable",
+        "Current Liabilities"
+       ],
+       [
+        "GPSSA Payable",
+        "Current Liabilities"
+       ],
+       [
+        "Other Deductions Payable",
+        "Current Liabilities"
+       ],
+       [
+        "Bank Account",
+        "Bank Accounts"
+       ],
+       [
+        "Gratuity Expense",
+        "Indirect Expenses"
+       ],
+       [
+        "Provision for Gratuity",
+        "Provisions"
+       ]
+      ]
+     },
+     "blank": "ledgers",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Check your work: Gateway &gt; <b>Display More Reports</b> &gt; <b>List of Accounts</b>. Every ledger must appear under the group you chose. To correct one: <b>Alter</b> &gt; <b>Ledger</b>, pick it, change <b>Under</b>, <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.2",
+   "title": "Pass the payroll entry for the month (Journal)",
+   "part": "9 Accounts in Tally",
+   "minutes": 30,
+   "role": "you (Tally)",
+   "explain": [
+    "At the month-end the company has earned the right to its staff’s work and owes them the salary. The <b>accrual</b> entry records the cost (debit expense ledgers) and what is owed (credit Salary Payable and, for nationals, the pension payable). It is passed on the <b>last day of the month</b>, even if the bank pays a few days later.",
+    "Take the figures from your Excel analysis (Part 8) or from the payroll register: salaries, overtime, employee and employer pension, net pay."
+   ],
+   "result": "One journal on the last day of the month whose debit total equals its credit total, and equals the gross pay plus the employer pension.",
+   "mistakes": [
+    "Debiting the net pay as the expense: the cost is the gross; deductions are amounts the company keeps to pay someone else.",
+    "Treating the government’s share of the pension as the company’s cost."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Gateway &gt; <b>Vouchers</b>, press <b>F7</b> (Journal). Press <b>F2</b> and set the date to the last day of the payroll month.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Enter the debit lines first (<b>Dr</b>, ledger, amount), then the credit lines (<b>Cr</b>). Tally fills the last amount for you when the voucher balances. Narration: <b>Payroll for <i>month</i> - accrual</b>. Accept with <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Write the journal you passed (one row per ledger).",
+     "kind": "ask",
+     "qid": "T2",
+     "answer": {
+      "vouchers": [
+       {
+        "type": "Journal (F7)",
+        "date": "2026-12-31",
+        "lines": [
+         [
+          "Salaries & Wages",
+          "Indirect Expenses",
+          "52,983.87",
+          ""
+         ],
+         [
+          "Overtime",
+          "Indirect Expenses",
+          "46.88",
+          ""
+         ],
+         [
+          "Employer GPSSA Contribution",
+          "Indirect Expenses",
+          "2,687.50",
+          ""
+         ],
+         [
+          "Salary Payable",
+          "Current Liabilities",
+          "",
+          "51,729.94"
+         ],
+         [
+          "GPSSA Payable",
+          "Current Liabilities",
+          "",
+          "3,762.50"
+         ],
+         [
+          "Other Deductions Payable",
+          "Current Liabilities",
+          "",
+          "225.81"
+         ]
+        ]
+       }
+      ]
+     },
+     "blank": "voucher",
+     "rows": 7,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.3",
+   "title": "Record the salary payment through the bank (Payment)",
+   "part": "9 Accounts in Tally",
+   "minutes": 20,
+   "role": "you (Tally)",
+   "explain": [
+    "When the bank pays the WPS file, the amount owed to staff is settled. The entry is a <b>Payment</b> voucher: Salary Payable is debited (the debt is gone) and the bank is credited (the money left). The total is the WPS batch total, which you proved equal to the net pay in Excel."
+   ],
+   "result": "Salary Payable is back to zero for the month; the bank is lower by the net pay.",
+   "mistakes": [
+    "Using a Journal for a bank payment: Tally’s rule is that bank and cash movements go through Payment, Receipt or Contra vouchers.",
+    "Debiting Salaries &amp; Wages again: the expense was already booked by the accrual."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Gateway &gt; <b>Vouchers</b>, press <b>F5</b> (Payment). Set the date with <b>F2</b> (the payment date of the WPS batch).",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Account: <b>Bank Account</b>. Particulars: <b>Salary Payable</b>, amount = the WPS total. Narration: <b>WPS salary payment for <i>month</i></b>. <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Write the payment voucher.",
+     "kind": "ask",
+     "qid": "T3",
+     "answer": {
+      "vouchers": [
+       {
+        "type": "Payment (F5)",
+        "date": "2026-12-31",
+        "lines": [
+         [
+          "Salary Payable",
+          "Current Liabilities",
+          "51,729.94",
+          ""
+         ],
+         [
+          "Bank Account",
+          "Bank Accounts",
+          "",
+          "51,729.94"
+         ]
+        ]
+       }
+      ]
+     },
+     "blank": "voucher",
+     "rows": 3,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.4",
+   "title": "Pay the pension authority and provide for gratuity",
+   "part": "9 Accounts in Tally",
+   "minutes": 30,
+   "role": "you (Tally)",
+   "explain": [
+    "The pension deducted from nationals and the employer’s own share are paid to the pension authority (GPSSA in the UAE; other GCC countries have their own body, for example GOSI in Saudi Arabia). That is a <b>Payment</b> from the bank that clears <b>GPSSA Payable</b>.",
+    "The gratuity earned in the month is booked as an expense now and added to <b>Provision for Gratuity</b>, a liability that grows until the employee leaves. That is a <b>Journal</b> on the last day of the month, for the movement you worked out in Excel."
+   ],
+   "result": "GPSSA Payable is zero after the payment and Provision for Gratuity shows the gratuity earned so far.",
+   "mistakes": [
+    "Expensing the gratuity only when it is paid at the end of the employee’s service.",
+    "Paying only the employee share to the pension authority: the employer share is paid in the same remittance."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "<b>F5</b> Payment: Account <b>Bank Account</b>; Particulars <b>GPSSA Payable</b>, the total pension of the month (employee plus employer share). <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "<b>F7</b> Journal on the last day of the month: Dr <b>Gratuity Expense</b>, Cr <b>Provision for Gratuity</b>, the gratuity movement. <b>Ctrl+A</b>.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Write the pension payment voucher.",
+     "kind": "ask",
+     "qid": "T4a",
+     "answer": {
+      "vouchers": [
+       {
+        "type": "Payment (F5)",
+        "date": "2026-12-31",
+        "lines": [
+         [
+          "GPSSA Payable",
+          "Current Liabilities",
+          "3,762.50",
+          ""
+         ],
+         [
+          "Bank Account",
+          "Bank Accounts",
+          "",
+          "3,762.50"
+         ]
+        ]
+       }
+      ]
+     },
+     "blank": "voucher",
+     "rows": 3,
+     "grid": null
+    },
+    {
+     "text": "Write the gratuity provision journal.",
+     "kind": "ask",
+     "qid": "T4b",
+     "answer": {
+      "vouchers": [
+       {
+        "type": "Journal (F7)",
+        "date": "2026-12-31",
+        "lines": [
+         [
+          "Gratuity Expense",
+          "Indirect Expenses",
+          "1,278.22",
+          ""
+         ],
+         [
+          "Provision for Gratuity",
+          "Provisions",
+          "",
+          "1,278.22"
+         ]
+        ]
+       }
+      ]
+     },
+     "blank": "voucher",
+     "rows": 3,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.5",
+   "title": "Check the books: Day Book, ledger and Trial Balance",
+   "part": "9 Accounts in Tally",
+   "minutes": 20,
+   "role": "you (Tally)",
+   "explain": [
+    "Before you report \"done\" to the finance manager, you prove the entries. The <b>Day Book</b> lists the vouchers of the day, a <b>ledger</b> display shows one account, and the <b>Trial Balance</b> shows every ledger; its debit and credit totals must agree. A Salary Payable that is not zero after the WPS payment means a figure is wrong."
+   ],
+   "result": "Trial Balance totals agree and Salary Payable is nil.",
+   "mistakes": [
+    "Worrying that the bank shows a credit balance: the practice company started with no money in the bank. In a real company the bank would have an opening balance."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Gateway &gt; <b>Day Book</b>, press <b>Alt+F2</b> (Period) and choose the payroll month: you should see your four vouchers.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Gateway &gt; <b>Display More Reports</b> &gt; <b>Account Books</b> &gt; <b>Ledger</b> &gt; <b>Salary Payable</b>: the closing balance must be nil.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Gateway &gt; <b>Trial Balance</b> (press <b>Alt+F2</b> and cover the whole period). Note the debit total.",
+     "kind": "manual",
+     "app": "tally"
+    },
+    {
+     "text": "Trial Balance debit total = credit total:  AED ____________________   Salary Payable closing balance:  ____________",
+     "kind": "ask",
+     "qid": "T5",
+     "answer": {
+      "value": "AED 56,996.47; Salary Payable nil (the bank is in credit because the practice company has no opening balance)"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.6",
+   "title": "Put the payroll into the books (accrual and payment)",
+   "part": "9 Accounts in Tally",
+   "minutes": 30,
+   "role": "you",
+   "explain": [
+    "The payroll register is not the books. Accounts must record the cost of salaries and what is still owed when the month ends, then record the payment when the bank pays. A payroll officer who cannot explain the numbers to accounts will be asked to.",
+    "Do this work in <b>Tally</b>, not here: create the ledgers (salary expense, salary payable, pension payable, employer pension expense, bank), decide the groups, and pass the vouchers. Then record what you did in the app. The app checks the financial effect and gives hints; it does not give the answer first. Tasks 9.1 to 9.5 explain the method in Tally step by step."
+   ],
+   "result": "Both tasks show Passed.",
+   "mistakes": [
+    "Treating the government's share of pension as the company's cost.",
+    "Putting salaries payable and pension payable into one ledger (the totals match but the check says the accounts inside are wrong).",
+    "Using a Journal for the bank payment (refused with the Tally rule)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Tally Check</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Tally Check and the list of accounting tasks for the closed run</b>",
+     "kind": "see"
+    },
+    {
+     "text": "In Tally: pass the payroll entry for the month and the entry for the WPS payment. Do not look at the answer.",
+     "kind": "note"
+    },
+    {
+     "text": "In the <b>Accounting task</b> list choose <b>Payroll for (your payroll month): record the cost of the month</b>. Then type the vouchers you passed in Tally for this task only: for every line the <b>ledger name</b> you created, its <b>Tally group</b>, <b>Dr or Cr</b> and the <b>amount</b>; add lines and vouchers as needed. Use the figures in the box <b>Figures from your payroll run</b>.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Check my entries</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Result: Matches the model (if you see hints instead, read them, change one thing and check again)</b>",
+     "kind": "see"
+    },
+    {
+     "text": "In the <b>Accounting task</b> list choose <b>Salaries paid through WPS</b>. Then type the vouchers you passed in Tally for this task only: for every line the <b>ledger name</b> you created, its <b>Tally group</b>, <b>Dr or Cr</b> and the <b>amount</b>; add lines and vouchers as needed. Use the figures in the box <b>Figures from your payroll run</b>.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Check my entries</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Result: Matches the model</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "9.7",
+   "title": "Pay the pension authority and provide for gratuity",
+   "part": "9 Accounts in Tally",
+   "minutes": 25,
+   "role": "you",
+   "explain": [
+    "Two more entries finish the month: the payment of pension contributions for UAE nationals, and the monthly provision for end-of-service gratuity. Gratuity is a future payment that employees have already earned, so its cost belongs to the months in which it was earned.",
+    "Record both in Tally, then in the app."
+   ],
+   "result": "All four accounting tasks of the month show Passed.",
+   "mistakes": [
+    "Expensing the gratuity only when it is paid at the end of the employee's service."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Tally Check</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "In the <b>Accounting task</b> list choose <b>Pension contribution paid to GPSSA</b>. Then type the vouchers you passed in Tally for this task only: for every line the <b>ledger name</b> you created, its <b>Tally group</b>, <b>Dr or Cr</b> and the <b>amount</b>; add lines and vouchers as needed. Use the figures in the box <b>Figures from your payroll run</b>.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Check my entries</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Result: Matches the model</b>",
+     "kind": "see"
+    },
+    {
+     "text": "In the <b>Accounting task</b> list choose <b>End-of-service (gratuity) provision for (your payroll month)</b>. Then type the vouchers you passed in Tally for this task only: for every line the <b>ledger name</b> you created, its <b>Tally group</b>, <b>Dr or Cr</b> and the <b>amount</b>; add lines and vouchers as needed. Use the figures in the box <b>Figures from your payroll run</b>.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Check my entries</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>Result: Matches the model</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.1",
+   "title": "Create a new company with the Company Setup wizard",
+   "part": "10 Advanced desk",
+   "minutes": 30,
+   "role": "you",
+   "explain": [
+    "A real office does not only run payroll for one company. A group opens a new trading company, a free-zone branch or a subsidiary, and the office administrator sets it up: legal name, trade licence, the establishment number used by the labour ministry, the bank that sends the WPS file, the working week, departments, payroll cycle and who approves payroll.",
+    "The wizard asks for these in six steps and creates the company, its legal entity, head office, working calendar and departments together. All registration numbers are training references that start with <b>REG-</b>: the software refuses real-looking numbers so that no real company data is ever stored."
+   ],
+   "result": "The company box at the top shows Dot Training Services LLC, and the Organization screen lists it with a legal entity, a head office and five departments.",
+   "mistakes": [
+    "Typing a real trade-licence number: it is refused on purpose; use REG-LIC-#### style references.",
+    "Forgetting that the wizard sets only the weekly offs: public holidays are added in Organization, Calendars.",
+    "Creating the same company twice: a name can be used once in a country."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › Organization</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Companies & entities</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Create company (guided)</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>a window <b>Create company</b> with six steps: Basics, Registrations, Location &amp; calendar, Departments, Payroll &amp; approvals, Review</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Fill in: <b>Company name (as shown in menus)</b> = Dot Training Services LLC; <b>Legal name</b> = Dot Training Services L.L.C..",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Next</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Trade licence number</b> = REG-LIC-7001; <b>MOHRE establishment ID</b> = REG-MOH-7001; <b>Employer / establishment EID (WPS)</b> = REG-EID-7001; <b>WPS routing code (practice)</b> = REG-RTG-7001.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Next</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>City</b> = Dubai.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Next</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the department list with five departments ticked; tick or untick, or type others</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Next</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Fill in: <b>Payroll approval levels</b> = 2 (manager and payroll approver); <b>Attendance cut-off day of the month</b> = 25; <b>Salary pay day</b> = 28.",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Next</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the Review table with every choice you made</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Create company</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the message that the company is ready, with a list of next steps</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>N1.</b> Write the company id the software gave your new company:  ____________",
+     "kind": "ask",
+     "qid": "N1",
+     "answer": {
+      "value": "AE-03",
+      "formula": "The first new UAE company is AE-03 (two exist already)."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Click <b>✕</b>.",
+     "kind": "click"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.2",
+   "title": "Prepare the WPS file (SIF) and read it",
+   "part": "10 Advanced desk",
+   "minutes": 30,
+   "role": "you",
+   "explain": [
+    "In the UAE the bank does not take a spreadsheet. The salary file sent through the Wage Protection System is a plain text file called a <b>SIF</b> (salary information file). Every employee is one line starting <b>EDR</b> (employee detail record): person id, routing code, bank account, pay period, days, fixed income, variable income and days on leave. The file ends with one <b>SCR</b> line (salary control record): employer id, file date and time, salary month, the number of EDR lines and the total.",
+    "The software builds a <b>training</b> SIF from the accepted WPS batch and checks it the way a bank would check it first: the number of fields, the count and the total. Real files follow the specification your bank gives you; the training file has the same shape with fictional numbers."
+   ],
+   "result": "You have a .SIF file whose SCR total equals the WPS batch total and whose number of EDR lines equals the number of employees paid.",
+   "mistakes": [
+    "Opening the SIF in Excel and saving it again: Excel changes the format. Keep the original file untouched and work on a copy.",
+    "Sending a file with a different total than the payroll: always reconcile before sending."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>Payroll › UAE Payroll Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>WPS Lab</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Open / create batch</b> on the run of the month.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Download TRAINING SIF</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the message <b>Training SIF downloaded: … self-check passed (counts, total, dates)</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Open the downloaded file (its name starts with <b>TRAINING-</b> and ends with <b>.SIF</b>) in Notepad. Read the lines: each <b>EDR</b> line is one employee; the last line is the <b>SCR</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "In Excel open the same file (<b>Data</b> &gt; <b>From Text/CSV</b>, comma delimiter) and add up the fixed and variable income columns of the EDR lines. The sum must equal the total on the SCR line.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>S1.</b> Number of EDR lines (employees) in the file:  ________   Total salary on the SCR line:  AED ____________________",
+     "kind": "ask",
+     "qid": "S1",
+     "answer": {
+      "value": "5 EDR lines; AED 51729.94",
+      "formula": "Equal to the WPS batch total: the bank pays exactly what the payroll says."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.3",
+   "title": "UAE labour law: probation, leave and end of service",
+   "part": "10 Advanced desk",
+   "minutes": 40,
+   "role": "you",
+   "explain": [
+    "Payroll rules come from the labour law. When an employee, a manager or an auditor asks \"is this allowed?\", the office administrator is expected to know the basics and to find the rest. The <b>Labour Law Lab</b> gives short cases for the UAE and India: you read the facts, work out the answer, check it, and read why.",
+    "This task covers four UAE cases: the longest probation, annual leave in the first year, how sick leave is paid, and the end-of-service gratuity. They are practice summaries; always check the current law and the contract."
+   ],
+   "result": "Each of the cases shows Right with its explanation and legal reference.",
+   "mistakes": [
+    "Mixing up basic wage and total wage: gratuity and overtime use the basic wage; notice pay and unpaid-leave deductions use the total wage.",
+    "Typing the figure with the currency in another place: type the number, for example 27500.00."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Labour Law Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the Labour Law Lab with the list of cases, a country, topic and level filter, and your progress</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>UAE-01.</b> Read case UAE-01 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-01",
+     "answer": {
+      "value": "6 months",
+      "formula": "How long can probation last?. Probation may not exceed six months, and cannot be repeated with the same employer. The 9 months in her contract are not valid beyond month six.",
+      "text": "Hamda joins a mainland company in Dubai. Her contract says \"probation: 9 months\"."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-04.</b> Read case UAE-04 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-04",
+     "answer": {
+      "value": "16 days",
+      "formula": "Annual leave after eight months. 8 months x 2 days = 16 days. After one full year the entitlement is 30 days a year.",
+      "text": "Nadia has worked for 8 completed months. Annual leave is 30 calendar days a year, and during the first year after six months it builds up at 2 days for each month of service."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-05.</b> Read case UAE-05 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-05",
+     "answer": {
+      "value": "AED 2,000.00",
+      "formula": "Sick leave pay. 30 half-pay days lose 30 x 50 = AED 1,500; 5 unpaid days lose 5 x 100 = AED 500; total AED 2,000.",
+      "text": "Faisal (monthly basic AED 3,000, so AED 100 a day; he has finished probation) is sick for 50 days in the year with valid medical certificates. Sick leave pays 15 days in full, the next 30 days at half pay and the next 45 days unpaid."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-13.</b> Read case UAE-13 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-13",
+     "answer": {
+      "value": "AED 27,500.00",
+      "formula": "Gratuity for seven years. (5 x 21) + (2 x 30) = 165 days. 165 x 166.67 = AED 27,500. Allowances are not included; only basic wage counts.",
+      "text": "Mariam leaves after exactly 7 years of continuous service. Her monthly basic wage is AED 5,000 (daily AED 5,000 / 30). Gratuity: 21 days per year for the first 5 years, 30 days per year after."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Type or choose each answer in its case card and press <b>Check</b>. A wrong answer shows <b>Not yet</b> and a hint; after two wrong checks you may show the explanation. Read the <b>Why</b> and <b>Reference</b> under every solved case.",
+     "kind": "hidden"
+    },
+    {
+     "text": "You should see: <b>your progress line, for example <b>4 of 39 solved</b>, and a green <b>Right</b> on each case</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.4",
+   "title": "UAE labour law: overtime, dismissal and compensation",
+   "part": "10 Advanced desk",
+   "minutes": 40,
+   "role": "you",
+   "explain": [
+    "Overtime, notice and dismissal are where companies make most mistakes. Overtime is calculated from the <b>basic</b> wage: the hourly wage is the monthly basic divided by 30 days and by the daily hours. Day overtime pays the hourly wage plus 25%; hours between 10 pm and 4 am pay plus 50%.",
+    "Gratuity is capped at two years of basic wage, and compensation for arbitrary dismissal is capped at three months of total wage. These caps matter when you prepare a final settlement."
+   ],
+   "result": "Each of the cases shows Right with its explanation and legal reference.",
+   "mistakes": [
+    "Mixing up basic wage and total wage: gratuity and overtime use the basic wage; notice pay and unpaid-leave deductions use the total wage.",
+    "Typing the figure with the currency in another place: type the number, for example 27500.00."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Labour Law Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the Labour Law Lab with the list of cases, a country, topic and level filter, and your progress</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>UAE-09.</b> Read case UAE-09 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-09",
+     "answer": {
+      "value": "AED 46.88",
+      "formula": "Daytime overtime pay. Hourly = 3,000 / 30 / 8 = AED 12.50. Overtime rate = 12.50 x 1.25 = 15.625 per hour. 3 hours = AED 46.88.",
+      "text": "Rashed earns a basic wage of AED 3,000 a month and works 3 extra hours in the evening (before 10 pm). The hourly wage is basic / 30 days / 8 hours. Overtime pays the hourly wage plus 25%."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-10.</b> Read case UAE-10 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-10",
+     "answer": {
+      "value": "AED 37.50",
+      "formula": "Night overtime. 12.50 x 1.5 x 2 hours = AED 37.50.",
+      "text": "The same Rashed (basic AED 3,000) works 2 hours of overtime between 10 pm and 4 am."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-15.</b> Read case UAE-15 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-15",
+     "answer": {
+      "value": "AED 240,000.00",
+      "formula": "The two-year cap. 105 + (25 x 30) = 855 days = AED 285,000, which is above the cap of 24 x 10,000 = AED 240,000. The cap applies: AED 240,000.",
+      "text": "Khalid has 30 years of service. Basic wage AED 10,000 a month. Gratuity rule: 21 days x 5 years, then 30 days a year, but never more than 2 years of basic wage."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>UAE-17.</b> Read case UAE-17 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "UAE-17",
+     "answer": {
+      "value": "AED 36,000.00",
+      "formula": "Arbitrary dismissal. Compensation may be up to 3 months of the total wage: 3 x 12,000 = AED 36,000. The court sets the amount within that cap by the circumstances (job, service, damage).",
+      "text": "A tribunal decides that an employee was dismissed without a valid reason. His monthly total wage is AED 12,000."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Type or choose each answer in its case card and press <b>Check</b>. A wrong answer shows <b>Not yet</b> and a hint; after two wrong checks you may show the explanation. Read the <b>Why</b> and <b>Reference</b> under every solved case.",
+     "kind": "hidden"
+    },
+    {
+     "text": "You should see: <b>your progress line, for example <b>4 of 39 solved</b>, and a green <b>Right</b> on each case</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.5",
+   "title": "India: Labour Codes, wages, PF, ESI and gratuity",
+   "part": "10 Advanced desk",
+   "minutes": 40,
+   "role": "you",
+   "explain": [
+    "India replaced 29 central labour laws with four Labour Codes, in force from 21 November 2025, with Central rules notified in 2026 and State rules still being finalised. For payroll the practical changes are the wage definition (allowances left out of wages may not be more than half of total pay), gratuity for fixed-term employees after one year, and the PF wage ceiling of Rs 25,000 from 17 September 2026.",
+    "This task covers four India cases: the 50% rule, gratuity for a permanent employee, PF on the capped wage and the ESI contribution."
+   ],
+   "result": "Each of the cases shows Right with its explanation and legal reference.",
+   "mistakes": [
+    "Mixing up basic wage and total wage: gratuity and overtime use the basic wage; notice pay and unpaid-leave deductions use the total wage.",
+    "Typing the figure with the currency in another place: type the number, for example 27500.00."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Labour Law Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the Labour Law Lab with the list of cases, a country, topic and level filter, and your progress</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>IND-01.</b> Read case IND-01 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "IND-01",
+     "answer": {
+      "value": "Rs 30,000.00",
+      "formula": "The 50% rule. Excluded allowances of Rs 40,000 are more than 50% of 60,000 (Rs 30,000). So wages = 60,000 - 30,000 = Rs 30,000. This raises PF, gratuity and bonus costs for many employers.",
+      "text": "Anita’s total monthly pay is Rs 60,000: basic Rs 20,000 and allowances Rs 40,000. Under the Code on Wages, the allowances that are left out of \"wages\" may not be more than 50% of the total pay; any excess is added back to wages."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>IND-02.</b> Read case IND-02 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "IND-02",
+     "answer": {
+      "value": "Rs 207,692.31",
+      "formula": "Gratuity for a permanent employee. 7 months is more than 6, so 9 years. 40,000 x 15/26 x 9 = Rs 207,692.31. The statutory ceiling is Rs 20 lakh (check the current notification).",
+      "text": "Ravi leaves after 8 years and 7 months. His last monthly basic + DA was Rs 40,000. Gratuity = last pay x 15/26 x completed years; more than 6 months over a year counts as one more year."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>IND-04.</b> Read case IND-04 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "IND-04",
+     "answer": {
+      "value": "Rs 3,000.00",
+      "formula": "PF on a capped wage. 12% of Rs 25,000 = Rs 3,000. Before 17 September 2026 the same wage gave 12% of Rs 15,000 = Rs 1,800. Employers may contribute on actual wages with the employee’s agreement.",
+      "text": "Vikram’s PF wage is Rs 30,000 a month. The company pays PF on the statutory wage ceiling only, which is Rs 25,000 from 17 September 2026 (it was Rs 15,000 before). Employee share: 12%."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "<b>IND-06.</b> Read case IND-06 in the lab and write your answer here before you type it in the lab:  ______________________",
+     "kind": "ask",
+     "qid": "IND-06",
+     "answer": {
+      "value": "Rs 139.00",
+      "formula": "ESI contribution. 18,500 x 0.75% = 138.75, rounded up to Rs 139. The employer pays 3.25% = Rs 602.",
+      "text": "Meera earns Rs 18,500 gross a month. ESI covers employees whose gross wages are up to Rs 21,000. Employee share 0.75%, rounded up to the next rupee."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Type or choose each answer in its case card and press <b>Check</b>. A wrong answer shows <b>Not yet</b> and a hint; after two wrong checks you may show the explanation. Read the <b>Why</b> and <b>Reference</b> under every solved case.",
+     "kind": "hidden"
+    },
+    {
+     "text": "You should see: <b>your progress line, for example <b>4 of 39 solved</b>, and a green <b>Right</b> on each case</b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.6",
+   "title": "Handle a disciplinary case from show-cause to decision",
+   "part": "10 Advanced desk",
+   "minutes": 45,
+   "role": "you, then your manager",
+   "explain": [
+    "Sooner or later an employee is absent without leave, breaks a safety rule or is accused of misconduct. How the office handles it decides whether the company can later defend its decision. The safe order is always the same: <b>look into the facts, give the employee a written show-cause notice, hear the employee, decide with written reasons, and have a serious penalty approved by a second person</b>.",
+    "The <b>HR Advanced Desk</b> forces that order. Every step is recorded in the case history, a checklist of safeguards turns green as you complete them, and the letters are prepared from the case. In the UAE a dismissal without notice needs a legal ground; without one the company owes notice and end-of-service pay and risks a claim for arbitrary dismissal (up to three months’ wage). In India a sexual-harassment complaint never goes through this route: it goes to the Internal Committee."
+   ],
+   "result": "ER-0001 shows the stage Closed, a history of eight lines and every safeguard in green.",
+   "mistakes": [
+    "Skipping the show-cause notice and going straight to a penalty: the decision can be overturned.",
+    "Deciding and approving as the same person.",
+    "Writing no reasons: \"reasons\" are what the company shows a labour tribunal."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › HR Advanced Desk</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the HR Advanced Desk with five tabs; the first tab, <b>Employee relations</b>, has the form <b>Raise a case</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Choose an employee, the type <b>Absence without leave</b>, an incident date three days ago, and describe what happened. Press <b>Raise case</b>.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Raise case</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the case <b>ER-0001</b> in the list, with its safeguards checklist and the first step, <b>Investigate</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Fill in: <b>What was checked</b> = Attendance register and gate log checked: absent on all three days..",
+     "kind": "fill"
+    },
+    {
+     "text": "Click <b>Record investigation</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Give the employee a reply date <b>two days from today</b> and state the allegation. A date nearer than two days is refused.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Issue notice</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the stage <b>Show-cause issued</b>; the button <b>Show-cause letter</b> prepares the notice</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Click <b>Let 3 days pass</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "The hearing can only be recorded after the reply date, and a classroom cannot wait two days. The button <b>Let 3 days pass</b> (training only) moves the dates back; the history records it.",
+     "kind": "note"
+    },
+    {
+     "text": "Record the hearing: the date (yesterday), what the employee said and a summary.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Record hearing</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Decide <b>Final warning</b> and write the reasons (at least 20 characters).",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Record decision</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the stage <b>Decided</b> with the step <b>Approval</b>: a final warning, a suspension or a dismissal needs a second person</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>D1.</b> Why can you not press Approve yourself?  ______________________________________",
+     "kind": "ask",
+     "qid": "D1",
+     "answer": {
+      "value": "Maker-checker: the person who decided cannot approve.",
+      "formula": "A different manager or administrator must approve a final warning, suspension or dismissal."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › HR Advanced Desk</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>ER-0001</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Approve</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the stage <b>Approved</b>; now the case can be appealed or closed</b>",
+     "kind": "see"
+    },
+    {
+     "text": "No appeal was filed, so press <b>Close case</b>.",
+     "kind": "note"
+    },
+    {
+     "text": "Click <b>Close case</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "<b>D2.</b> Write the stages of the case in order, from the first to the last:  ____________________________________________",
+     "kind": "ask",
+     "qid": "D2",
+     "answer": {
+      "value": "Raised, Investigating, Show-cause issued, Hearing held, Decided, Approved, Closed",
+      "formula": "Seven stages; nothing can be skipped."
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.7",
+   "title": "Give a salary advance and track it",
+   "part": "10 Advanced desk",
+   "minutes": 30,
+   "role": "you, then your manager",
+   "explain": [
+    "Staff ask for advances and loans: rent deposits, school fees, an emergency. The office decides the amount, the number of months and what is deducted from each salary. Two rules keep it safe: the loan is <b>approved by a second person</b>, and all deductions together may not take more than <b>half</b> of the monthly pay (the cap used by both the UAE and the India payroll rules of this lab). This lab also limits the amount to six months’ pay.",
+    "The desk builds the repayment schedule (interest, if any, is flat on the original amount), shows the balance after every deduction, and lets you settle early. When an employee leaves, the balance is recovered from the final settlement."
+   ],
+   "result": "LN-0001 is Active, approved by your manager, with a balance column that falls by AED 2,500 a month to zero.",
+   "mistakes": [
+    "Approving your own request.",
+    "Setting an EMI above half of the monthly pay: the desk refuses it; lengthen the tenure instead.",
+    "Forgetting to type the EMI into that month’s payroll input: the schedule does not change the payroll by itself."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › HR Advanced Desk</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Loans & advances</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the form <b>Request a loan or salary advance</b> with the practice rules under it</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Choose an employee, amount <b>30000</b>, <b>12</b> months, interest <b>0</b>, and the first deduction in the next month.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Request loan</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the loan <b>LN-0001</b> with a twelve-row repayment schedule</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Sign out (profile menu, top right) and sign in as <b>&lt;your username&gt;.manager</b>, your practice manager (for example <b>meera.manager</b>), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › HR Advanced Desk</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Loans & advances</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>LN-0001</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Approve</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "Click <b>Mark as paid out</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the status <b>Active</b> and the button <b>Settle in full now</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>L1.</b> Monthly instalment (EMI):  AED ____________   Balance after the third deduction:  AED ____________",
+     "kind": "ask",
+     "qid": "L1",
+     "answer": {
+      "value": "AED 2,500.00; AED 22,500.00",
+      "formula": "30,000 / 12 = 2,500; after 3 deductions 30,000 - 7,500 = 22,500"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "10.8",
+   "title": "Salary bands, training records and the attrition figure",
+   "part": "10 Advanced desk",
+   "minutes": 40,
+   "role": "you",
+   "explain": [
+    "<b>Grades and bands:</b> every job sits in a grade with a minimum, a midpoint and a maximum pay. The <b>compa-ratio</b> (pay divided by midpoint) tells HR whether someone is paid below, at or above the market for the grade. Before a revision, HR checks where the new pay will land and what it costs for a year.",
+    "<b>Training and certificates:</b> fire safety, health and safety and data protection must be renewed on time. The desk lists every mandatory course that is missing, expiring within 60 days or expired. <b>Analytics:</b> attrition is the number of leavers in the last twelve months divided by the average headcount."
+   ],
+   "result": "A grade on the first employee with a compa-ratio, a recorded fire-safety training that no longer appears as a gap, and the attrition card.",
+   "mistakes": [
+    "Revising pay without looking at the band maximum: the desk flags a revision that goes above it.",
+    "Letting a certificate expire: renew within 60 days of the expiry date.",
+    "Quoting attrition as leavers divided by today’s headcount: use the average of the start and the end."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Sign out (profile menu, top right) and sign in as yourself (your own username), with <b>your own password</b> (your practice team uses the same one).",
+     "kind": "as"
+    },
+    {
+     "text": "In the top bar choose the company <b>Dot Gulf Trading LLC</b> (the country follows).",
+     "kind": "ctx"
+    },
+    {
+     "text": "In the menu bar at the top open <b>HR › HR Advanced Desk</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "Click <b>Grades & salary bands</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the band table (grades G1 to G7, minimum, midpoint, maximum) and the list of employees</b>",
+     "kind": "see"
+    },
+    {
+     "text": "Give the first employee the grade whose maximum covers the monthly pay, then type a <b>10</b> in the revision box to see the new pay and the yearly cost.",
+     "kind": "hidden"
+    },
+    {
+     "text": "<b>G1.</b> Compa-ratio of that employee:  ________   Yearly cost of a 10% revision:  AED ____________",
+     "kind": "ask",
+     "qid": "G1",
+     "answer": {
+      "value": "1.03; AED 21,000.00",
+      "formula": "pay / midpoint of the grade; (pay x 10%) x 12"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Click <b>Training & certificates</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the list of mandatory training gaps and the form <b>Record a completed training or certificate</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Record <b>Fire safety and evacuation</b> for the first employee, completed 20 days ago.",
+     "kind": "hidden"
+    },
+    {
+     "text": "Click <b>Record</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "<b>R1.</b> Mandatory training gaps still listed after you recorded it:  ________",
+     "kind": "ask",
+     "qid": "R1",
+     "answer": {
+      "value": "14",
+      "formula": "three mandatory courses for every active employee, minus the one recorded"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    },
+    {
+     "text": "Click <b>Analytics</b>.",
+     "kind": "click"
+    },
+    {
+     "text": "You should see: <b>the attrition percentage, joiners and leavers by month, tenure bands, headcount by department and probation ending soon</b>",
+     "kind": "see"
+    },
+    {
+     "text": "<b>A1.</b> Attrition % shown for the last 12 months:  ________ %   Leavers:  ________",
+     "kind": "ask",
+     "qid": "A1",
+     "answer": {
+      "value": "0 %; 0 leavers",
+      "formula": "leavers in the last 12 months / average headcount x 100; the practice company may show 0 if nobody has left yet"
+     },
+     "blank": "line",
+     "rows": 0,
+     "grid": null
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "11.1",
+   "title": "Work the case book, then check every case in the lab",
+   "part": "11 Labour law case book",
+   "minutes": 120,
+   "role": "you",
+   "explain": [
+    "The next pages are the <b>Labour Law Case Book</b>: all 39 cases of the Labour Law Lab (23 for the UAE, 16 for India), printed so that you can work them on paper first. Cases are in the same order as in the lab. Read the facts, write your answer in the box and only then type it in the lab, where you get a hint if it is wrong and the explanation and legal reference when it is right.",
+    "Do the UAE cases and the India cases on different days. A good result is 35 or more cases right at the first try; for the others read the <b>Why</b> carefully: the same ideas come back in the real work of an office."
+   ],
+   "result": "The progress line of the lab reads 39 of 39 solved.",
+   "mistakes": [
+    "Guessing without reading the hint: the hint tells you which rule or which figure to look at.",
+    "Doing the calculation cases without Excel: build one small calculator sheet for gratuity and one for overtime and reuse them."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In the menu bar at the top open <b>HR › Labour Law Lab</b>.",
+     "kind": "go"
+    },
+    {
+     "text": "You should see: <b>the Labour Law Lab with the progress line <b>x of 39 solved</b></b>",
+     "kind": "see"
+    },
+    {
+     "text": "Work the cases of the Case Book on paper, in order, with a calculator and Excel. Note the cases you were not sure of.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "In the lab type or choose your answer in each case card and press <b>Check</b>. Use the filters (country, topic, level, status) to find the cases you have not solved yet.",
+     "kind": "hidden"
+    },
+    {
+     "text": "You should see: <b><b>39 of 39 solved</b> and every case marked <b>Right</b></b>",
+     "kind": "see"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "12.1",
+   "title": "Wages and the 50% rule",
+   "part": "12 India payroll by hand",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "Under the Code on Wages, allowances that are left out of \"wages\" cannot be more than half of the total pay. If they are, the excess is added back to wages. The result decides the base for provident fund, gratuity and bonus, so every payroll assistant in India must be able to work it out in a minute.",
+    "Rule: wages = total pay minus the excluded allowances, but never less than half of the total pay. The add-back is the part of the allowances that has been moved into wages."
+   ],
+   "result": "Five rows with wages and add-back; the sum of wages and allowances left out equals the total pay in every row.",
+   "mistakes": [
+    "Taking the add-back from the allowances twice.",
+    "Forgetting that basic above half of total needs no add-back (the last row)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In Excel make a table with the columns <b>Basic</b>, <b>Allowances</b>, <b>Total</b>, <b>Half of total</b>, <b>Wages</b> and <b>Add-back</b>. Wages: <b>=MAX(Total-Allowances, Total/2)</b>; add-back: <b>=Wages-Basic</b>.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>W1.</b> Work out the wages and the add-back for each employee (amounts in rupees a month).",
+     "kind": "ask",
+     "qid": "W1",
+     "answer": {
+      "grid": [
+       [
+        "30,000.00",
+        "10,000.00"
+       ],
+       [
+        "30,000.00",
+        "0.00"
+       ],
+       [
+        "30,000.00",
+        "5,000.00"
+       ],
+       [
+        "50,000.00",
+        "0.00"
+       ],
+       [
+        "60,000.00",
+        "0.00"
+       ]
+      ],
+      "formula": "wages = max(total - allowances, total / 2); add-back = wages - basic"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Basic",
+       "Allowances"
+      ],
+      "inputs": [
+       [
+        20000,
+        40000
+       ],
+       [
+        30000,
+        30000
+       ],
+       [
+        25000,
+        35000
+       ],
+       [
+        50000,
+        20000
+       ],
+       [
+        60000,
+        10000
+       ]
+      ],
+      "answerHead": [
+       "Wages",
+       "Add-back"
+      ]
+     }
+    },
+    {
+     "text": "Check one row by hand: for Basic 20,000 and Allowances 40,000 the total is 60,000, half is 30,000, so wages are 30,000 and the add-back is 10,000.",
+     "kind": "manual",
+     "app": "excel"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "12.2",
+   "title": "Provident fund contributions",
+   "part": "12 India payroll by hand",
+   "minutes": 30,
+   "role": "you (Excel)",
+   "explain": [
+    "The provident fund (PF) is paid by the employee (12% of the PF wage) and by the employer (12%, split between the pension scheme EPS at 8.33% and the provident fund EPF for the rest). From 17 September 2026 the PF wage ceiling is Rs 25,000 a month. Pension (EPS) is paid only for members; in this lab an employee whose wage is above the ceiling is not an EPS member unless stated.",
+    "All amounts are rounded to the rupee the way the practice engine does it. Month used: December 2026."
+   ],
+   "result": "Five rows; in every row employee share = employer EPS + employer EPF for members.",
+   "mistakes": [
+    "Using the old ceiling of Rs 15,000.",
+    "Paying EPS for a non-member: the whole employer 12% then goes to EPF."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Make columns for the PF wage, the capped wage (<b>=MIN(wage, 25000)</b>), employee 12%, employer total 12%, EPS 8.33% on the capped wage (members only) and EPF (= employer total minus EPS).",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>P1.</b> Work out the contributions (December 2026, ceiling Rs 25,000). Round to the rupee.",
+     "kind": "ask",
+     "qid": "P1",
+     "answer": {
+      "grid": [
+       [
+        "1,440.00",
+        "1,000.00",
+        "440.00"
+       ],
+       [
+        "3,000.00",
+        "2,083.00",
+        "917.00"
+       ],
+       [
+        "3,000.00",
+        "0.00",
+        "3,000.00"
+       ],
+       [
+        "3,000.00",
+        "2,083.00",
+        "917.00"
+       ],
+       [
+        "2,220.00",
+        "1,541.00",
+        "679.00"
+       ]
+      ],
+      "formula": "employee = 12% of the capped wage; EPS = 8.33% of the capped wage (members); EPF = 12% - EPS"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "PF wage",
+       "EPS member?"
+      ],
+      "inputs": [
+       [
+        12000,
+        "yes"
+       ],
+       [
+        25000,
+        "yes"
+       ],
+       [
+        40000,
+        "no"
+       ],
+       [
+        40000,
+        "yes"
+       ],
+       [
+        18500,
+        "yes"
+       ]
+      ],
+      "answerHead": [
+       "Employee 12%",
+       "Employer EPS",
+       "Employer EPF"
+      ]
+     }
+    },
+    {
+     "text": "Check the second row by hand: wage 25,000 equals the ceiling, so employee 12% = 3,000; EPS 8.33% = 2,082.50 which rounds to 2,083; EPF = 3,000 - 2,083 = 917.",
+     "kind": "manual",
+     "app": "excel"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "12.3",
+   "title": "ESI: who is covered and what is paid",
+   "part": "12 India payroll by hand",
+   "minutes": 20,
+   "role": "you (Excel)",
+   "explain": [
+    "The Employees’ State Insurance (ESI) covers employees whose gross wages are up to Rs 21,000 a month. The employee pays 0.75% and the employer 3.25% of gross wages, each rounded up to the next rupee. An employee above the limit is not covered (a person who was covered at the start of a contribution period stays covered to its end)."
+   ],
+   "result": "The wage of exactly Rs 21,000 is covered, Rs 21,001 is not.",
+   "mistakes": [
+    "Rounding to the nearest rupee: ESI rounds up.",
+    "Computing ESI on basic only: it is on gross wages."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Columns: gross wage, covered? (<b>=IF(wage&lt;=21000,\"yes\",\"no\")</b>), employee 0.75% (<b>=ROUNDUP(wage*0.0075,0)</b>) and employer 3.25% (<b>=ROUNDUP(wage*0.0325,0)</b>), both zero when not covered.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>E1.</b> Work out ESI for these gross wages (rupees a month).",
+     "kind": "ask",
+     "qid": "E1",
+     "answer": {
+      "grid": [
+       [
+        "yes",
+        "139.00",
+        "602.00"
+       ],
+       [
+        "yes",
+        "158.00",
+        "683.00"
+       ],
+       [
+        "no",
+        "0.00",
+        "0.00"
+       ],
+       [
+        "yes",
+        "74.00",
+        "319.00"
+       ],
+       [
+        "yes",
+        "115.00",
+        "496.00"
+       ]
+      ],
+      "formula": "covered if wage <= 21,000; employee = ROUNDUP(wage x 0.75%); employer = ROUNDUP(wage x 3.25%)"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Gross wage"
+      ],
+      "inputs": [
+       [
+        18500
+       ],
+       [
+        21000
+       ],
+       [
+        21001
+       ],
+       [
+        9800
+       ],
+       [
+        15250
+       ]
+      ],
+      "answerHead": [
+       "Covered?",
+       "Employee",
+       "Employer"
+      ]
+     }
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "12.4",
+   "title": "Income tax on salary: new and old regime",
+   "part": "12 India payroll by hand",
+   "minutes": 35,
+   "role": "you (Excel)",
+   "explain": [
+    "Tax on salary is deducted every month (TDS) from an estimate of the year’s tax. The first step is the tax on the year’s <b>taxable income</b> (after the standard deduction and any other deduction the regime allows). The practice engine applies the slab rates, the rebate with marginal relief, the surcharge and the 4% cess of the rules in its register. These rules change with every budget: the figures below belong to the rules register of this lab, marked <b>Needs Review</b>."
+   ],
+   "result": "A table of seven incomes with their yearly tax; the new regime shows no tax up to 12,00,000.",
+   "mistakes": [
+    "Using gross salary instead of taxable income.",
+    "Forgetting the 4% cess."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "In Excel keep the slabs of each regime in a small table and calculate the tax with <b>SUMPRODUCT</b> over the slices, then add the rebate, surcharge and cess. For a first check use the engine’s answer on the lowest and the highest line.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>IT1.</b> Total yearly tax including cess (rupees) for each taxable income.",
+     "kind": "ask",
+     "qid": "IT1",
+     "answer": {
+      "grid": [
+       [
+        "0.00"
+       ],
+       [
+        "0.00"
+       ],
+       [
+        "10,400.00"
+       ],
+       [
+        "109,200.00"
+       ],
+       [
+        "312,000.00"
+       ],
+       [
+        "0.00"
+       ],
+       [
+        "117,000.00"
+       ]
+      ],
+      "formula": "slabs, then rebate with marginal relief, surcharge, 4% cess (see the Rules Library of the app)"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Regime",
+       "Taxable income"
+      ],
+      "inputs": [
+       [
+        "new",
+        800000
+       ],
+       [
+        "new",
+        1200000
+       ],
+       [
+        "new",
+        1210000
+       ],
+       [
+        "new",
+        1500000
+       ],
+       [
+        "new",
+        2400000
+       ],
+       [
+        "old",
+        500000
+       ],
+       [
+        "old",
+        1000000
+       ]
+      ],
+      "answerHead": [
+       "Total tax"
+      ]
+     }
+    },
+    {
+     "text": "Compare rows 2 and 3: income of 12,00,000 pays no tax, while 12,10,000 pays only a little more than the Rs 10,000 above the limit. That is marginal relief: the tax can never be more than the income above the rebate limit.",
+     "kind": "manual",
+     "app": "excel"
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "12.5",
+   "title": "Gratuity on leaving",
+   "part": "12 India payroll by hand",
+   "minutes": 30,
+   "role": "you (Excel)",
+   "explain": [
+    "Gratuity = last monthly wage x 15/26 x completed years of service (more than six months over the last year counts as a full year). A permanent employee needs five years of service (waived on death or disablement); a fixed-term employee needs one year. The amount has a ceiling in the rules register."
+   ],
+   "result": "The second row (9 years 7 months) is higher than the first (9 years) by one more year of service.",
+   "mistakes": [
+    "Counting 9 years 6 months as 10.",
+    "Using 30 days instead of 26 in the divisor."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Columns: last wage, years, extra months, type, <b>counted years</b> (<b>=years+IF(months&gt;6,1,0)</b>), eligible? and amount (<b>=wage/26*15*counted</b>).",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>G1.</b> Work out the gratuity (rupees).",
+     "kind": "ask",
+     "qid": "G1",
+     "answer": {
+      "grid": [
+       [
+        "yes",
+        "9",
+        "270,000.00"
+       ],
+       [
+        "yes",
+        "10",
+        "300,000.00"
+       ],
+       [
+        "yes",
+        "3",
+        "45,000.00"
+       ],
+       [
+        "no",
+        "-",
+        "0.00"
+       ],
+       [
+        "yes",
+        "1",
+        "17,307.69"
+       ]
+      ],
+      "formula": "wage x 15/26 x counted years; capped; nothing if the minimum service is not met"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Last wage",
+       "Years",
+       "Extra months",
+       "Case"
+      ],
+      "inputs": [
+       [
+        52000,
+        9,
+        0,
+        "permanent, resigns"
+       ],
+       [
+        52000,
+        9,
+        7,
+        "permanent, resigns"
+       ],
+       [
+        26000,
+        3,
+        0,
+        "permanent, dies"
+       ],
+       [
+        26000,
+        3,
+        0,
+        "permanent, resigns"
+       ],
+       [
+        30000,
+        1,
+        2,
+        "fixed-term, ends"
+       ]
+      ],
+      "answerHead": [
+       "Eligible?",
+       "Years counted",
+       "Gratuity"
+      ]
+     }
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "13.1",
+   "title": "End-of-service gratuity in the UAE",
+   "part": "13 UAE calculations by hand",
+   "minutes": 25,
+   "role": "you (Excel)",
+   "explain": [
+    "Gratuity is calculated on the <b>basic</b> wage only: 21 days for each of the first five years and 30 days for each further year, part years in proportion, nothing below one year and never more than two years’ basic wage."
+   ],
+   "result": "Seven rows; the row of 30 years shows the cap.",
+   "mistakes": [
+    "Adding allowances to the basic.",
+    "Paying gratuity for 11 months of service."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Columns: years, basic, days (<b>=MIN(years,5)*21+MAX(0,years-5)*30</b>), amount (<b>=days*basic/30</b>), cap (<b>=24*basic</b>) and the payable amount (<b>=IF(years&lt;1,0,MIN(amount,cap))</b>).",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>U1.</b> Work out the gratuity in AED.",
+     "kind": "ask",
+     "qid": "U1",
+     "answer": {
+      "grid": [
+       [
+        "0.00"
+       ],
+       [
+        "2,100.00"
+       ],
+       [
+        "12,600.00"
+       ],
+       [
+        "28,000.00"
+       ],
+       [
+        "27,500.00"
+       ],
+       [
+        "94,500.00"
+       ],
+       [
+        "240,000.00"
+       ]
+      ],
+      "formula": "(min(years,5) x 21 + max(0, years-5) x 30) x basic / 30; nothing under 1 year; cap 24 x basic"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Years",
+       "Monthly basic"
+      ],
+      "inputs": [
+       [
+        0.9,
+        4000
+       ],
+       [
+        1,
+        3000
+       ],
+       [
+        3,
+        6000
+       ],
+       [
+        5,
+        8000
+       ],
+       [
+        7,
+        5000
+       ],
+       [
+        12,
+        9000
+       ],
+       [
+        30,
+        10000
+       ]
+      ],
+      "answerHead": [
+       "Gratuity"
+      ]
+     }
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "13.2",
+   "title": "Overtime, sick leave and unpaid leave",
+   "part": "13 UAE calculations by hand",
+   "minutes": 35,
+   "role": "you (Excel)",
+   "explain": [
+    "<b>Overtime</b> uses the hourly wage = monthly basic / 30 days / 8 hours; ordinary overtime pays +25%, night hours (10 pm to 4 am) and work on a rest day without a substitute day pay +50%. <b>Sick leave</b> pays 15 days in full, the next 30 at half pay and the next 45 unpaid. <b>Unpaid leave</b> is deducted at total monthly wage / 30 per day."
+   ],
+   "result": "Twelve answers from three calculators.",
+   "mistakes": [
+    "Using total wage for overtime: it is based on basic wage.",
+    "Treating all 90 sick days as half pay."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Build three small calculators in Excel, one for each rule, and test them with the rows below.",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>U2.</b> Overtime pay in AED (2 decimals).",
+     "kind": "ask",
+     "qid": "U2",
+     "answer": {
+      "grid": [
+       [
+        "46.88"
+       ],
+       [
+        "56.25"
+       ],
+       [
+        "156.25"
+       ],
+       [
+        "60.00"
+       ],
+       [
+        "75.00"
+       ]
+      ],
+      "formula": "basic / 30 / 8 x (1.25 day, 1.5 night or rest day) x hours"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Monthly basic",
+       "Hours",
+       "Kind"
+      ],
+      "inputs": [
+       [
+        3000,
+        3,
+        "day"
+       ],
+       [
+        4500,
+        2,
+        "night"
+       ],
+       [
+        6000,
+        5,
+        "day"
+       ],
+       [
+        2400,
+        4,
+        "rest"
+       ],
+       [
+        8000,
+        1.5,
+        "night"
+       ]
+      ],
+      "answerHead": [
+       "Overtime pay"
+      ]
+     }
+    },
+    {
+     "text": "<b>U3.</b> Pay deducted for sick leave in AED (compared with full pay).",
+     "kind": "ask",
+     "qid": "U3",
+     "answer": {
+      "grid": [
+       [
+        "0.00"
+       ],
+       [
+        "750.00"
+       ],
+       [
+        "3,000.00"
+       ],
+       [
+        "12,000.00"
+       ]
+      ],
+      "formula": "15 days full pay, 30 days half pay, 45 days unpaid"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Daily wage",
+       "Sick days"
+      ],
+      "inputs": [
+       [
+        100,
+        10
+       ],
+       [
+        100,
+        30
+       ],
+       [
+        150,
+        50
+       ],
+       [
+        200,
+        90
+       ]
+      ],
+      "answerHead": [
+       "Deducted"
+      ]
+     }
+    },
+    {
+     "text": "<b>U4.</b> Deduction for unpaid leave in AED.",
+     "kind": "ask",
+     "qid": "U4",
+     "answer": {
+      "grid": [
+       [
+        "900.00"
+       ],
+       [
+        "833.33"
+       ],
+       [
+        "1,100.00"
+       ]
+      ],
+      "formula": "total wage / 30 x days"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Total monthly wage",
+       "Unpaid days"
+      ],
+      "inputs": [
+       [
+        9000,
+        3
+       ],
+       [
+        12500,
+        2
+       ],
+       [
+        6600,
+        5
+       ]
+      ],
+      "answerHead": [
+       "Deduction"
+      ]
+     }
+    }
+   ],
+   "error": null
+  },
+  {
+   "id": "13.3",
+   "title": "A final settlement from start to finish",
+   "part": "13 UAE calculations by hand",
+   "minutes": 40,
+   "role": "you (Excel)",
+   "explain": [
+    "When an employee leaves, the office prepares the <b>final settlement</b>: salary up to the last day, annual leave not taken, notice pay if the notice is not worked, gratuity, minus any loan balance and other recoveries. This practice formula is used here: unused leave and notice pay are paid at total monthly wage / 30 per day; gratuity is on basic wage; the loan balance is recovered in full (within the limits of the contract and the law)."
+   ],
+   "result": "Four settlements; the last employee has no gratuity because of the service below one year.",
+   "mistakes": [
+    "Paying the loan balance back to the employee instead of recovering it.",
+    "Computing leave pay on basic wage instead of total wage (practice rule here)."
+   ],
+   "tryAlso": [],
+   "ok": true,
+   "steps": [
+    {
+     "text": "Make one row for each employee and one column for each part: gratuity, leave pay, notice pay, loan recovery, and the net settlement (<b>= gratuity + leave + notice - loan</b>).",
+     "kind": "manual",
+     "app": "excel"
+    },
+    {
+     "text": "<b>S1.</b> Work out each net final settlement in AED (salary up to the last day is paid with the normal payroll and is not included).",
+     "kind": "ask",
+     "qid": "S1",
+     "answer": {
+      "grid": [
+       [
+        "27,500.00",
+        "3,000.00",
+        "0.00",
+        "30,500.00"
+       ],
+       [
+        "5,250.00",
+        "700.00",
+        "4,200.00",
+        "8,650.00"
+       ],
+       [
+        "105,000.00",
+        "10,666.67",
+        "0.00",
+        "111,666.67"
+       ],
+       [
+        "0.00",
+        "1,333.33",
+        "5,000.00",
+        "6,333.33"
+       ]
+      ],
+      "formula": "gratuity + total/30 x leave days + total/30 x notice days - loan"
+     },
+     "blank": "grid",
+     "rows": 0,
+     "grid": {
+      "head": [
+       "Basic",
+       "Total wage",
+       "Years",
+       "Unused leave days",
+       "Notice days paid in lieu",
+       "Loan balance"
+      ],
+      "inputs": [
+       [
+        5000,
+        7500,
+        7,
+        12,
+        0,
+        0
+       ],
+       [
+        3000,
+        4200,
+        2.5,
+        5,
+        30,
+        1500
+       ],
+       [
+        10000,
+        16000,
+        12,
+        20,
+        0,
+        4000
+       ],
+       [
+        4000,
+        5000,
+        0.8,
+        8,
+        30,
+        0
+       ]
+      ],
+      "answerHead": [
+       "Gratuity",
+       "Leave pay",
+       "Notice pay",
+       "Net settlement"
+      ]
+     }
+    }
+   ],
+   "error": null
+  }
+ ],
+ "scriptErrors": [],
+ "state": {
+  "me": {
+   "name": "Meera Nair",
+   "username": "meera",
+   "password": "myPass1"
+  },
+  "positionId": "PS-AE-01-001",
+  "vacId": "VAC-0001",
+  "levels": 2,
+  "afterHr": "Approved",
+  "cand": "CAN-0002",
+  "cand2": "CAN-0003",
+  "offerId": "OFR-0006",
+  "hired": 1,
+  "caseId": "ONB-0007",
+  "empId": "UAE-E007",
+  "empNo": "UAE-E007",
+  "joinDate": "2026-12-30",
+  "lvId": "LV-mxtb2pik2hy",
+  "exitId": "EXIT-MXTB399W"
+ },
+ "builtFor": "2026-12-18"
+}
