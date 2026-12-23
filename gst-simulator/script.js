@@ -4896,7 +4896,7 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
       window.openTaxpayerDashboard();
     }
     window.gstHideLoader();
-    },4000);
+    },2000);
   };
 
   // Route every simulator login entry point to the full-page login instead of the old modal.
