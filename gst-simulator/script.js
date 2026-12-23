@@ -1230,7 +1230,7 @@ window.gstHideLoader=function(){
 // believable "government portal" loading feel instead of snapping
 // instantly between screens. Login specifically uses a fixed 4s instead
 // of this (see submitGSTFullLogin).
-window.gstRandomDelay=function(){ if(window.__gstNavFast) return 60; /* Back button re-opening a screen: no fake wait */ return 2000+Math.random()*2000; };
+window.gstRandomDelay=function(){ if(window.__gstNavFast) return 60; /* Back button re-opening a screen: no fake wait */return 2000; };
 // Runs `after` behind a brief spinner, matching the real portal's page-
 // transition loading state instead of an instant snap between screens.
 window.gstWithLoader=function(msg,after,delay){
