@@ -1338,8 +1338,8 @@ function gstDashboardBody(){
   </div>
   <div class="gst-section-title">Return Filing Status — ${esc(p.fy)}</div>
   <table class="gst-table"><thead><tr><th>Return</th><th>Period</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
-    <tr><td>GSTR-1</td><td>Jul 2026</td><td>11-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
-    <tr><td>GSTR-3B</td><td>Jul 2026</td><td>20-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
+    <tr><td>GSTR-1</td><td>Jul 2026</td><td>11-Aug-2026</td><td><span class="gst-status orange">${gstTileStatus(gstGstr1Data())}</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
+    <tr><td>GSTR-3B</td><td>Jul 2026</td><td>20-Aug-2026</td><td><span class="gst-status orange">${gstTileStatus(gst3bData())}</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
     <tr><td>GSTR-1</td><td>Jun 2026</td><td>11-Jul-2026</td><td><span class="gst-status green">Filed</span></td><td><button class="gst-action secondary" onclick="notify('Filed return preview opened in simulator')">VIEW</button></td></tr>
   </tbody></table>
   <div class="gst-section-title">Quick Links</div>
@@ -1391,7 +1391,7 @@ function gstSearchReturns(){
   const m1=['Apr','Jul','Oct','Jan'].includes(month), m2=['May','Aug','Nov','Feb'].includes(month);
   const iff=q&&(m1||m2);
   const tiles=[];
-  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,'Not Filed','PREPARE ONLINE','PREPARE OFFLINE']);
+  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,gstTileStatus(gstGstr1Data()),'PREPARE ONLINE','PREPARE OFFLINE']);
   if(iff) tiles.push(['IFF','Invoice Furnishing Facility for QRMP taxpayers','IFF',due1,period,'Not Filed','PREPARE ONLINE','']);
   tiles.push(['GSTR-1A','Amendment facility for GSTR-1','GSTR-1A','As applicable',period,'Available','PREPARE ONLINE','']);
   tiles.push(['GSTR-2B','Auto-drafted ITC Statement (For view only)','GSTR-2B','As applicable',period,'Available','VIEW','DOWNLOAD']);
@@ -1565,12 +1565,12 @@ function gstGstr1B2B(){
   (d.invoices||[]).forEach((x,i)=>{const g=(x.recipientGstin||'').toUpperCase()||'UNKNOWN';if(!grouped[g])grouped[g]={gstin:g,name:x.recipientName||'Recipient Taxpayer',type:x.recipientType||'Regular',processed:0,pending:0,errored:0,total:0,indices:[]};grouped[g].total++;grouped[g].indices.push(i);if(x.status==='Pending')grouped[g].pending++;else if(x.status==='Errored')grouped[g].errored++;else grouped[g].processed++});
   const q=document.getElementById('g1bSearch')?.value?.trim().toUpperCase()||'';
   const groups=Object.values(grouped).filter(g=>!q||g.gstin.includes(q)||g.name.toUpperCase().includes(q));
-  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
+  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button> <button class="gst-action secondary" onclick="gstB2BEdit('${esc(g.gstin)}')">EDIT</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
   feature('GSTR-1 — B2B Invoices','Services > Returns > GSTR-1 > ADD RECORD DETAILS > B2B',`<div class="gst-pagebar"><div><b>4A, 4B, 4C, 6B, 6C — B2B Invoices</b><div class="muted">Taxable outward supplies made to registered persons</div></div><button class="gst-action secondary" onclick="gstOpenGstr1()">BACK</button></div>
   <div class="gst-alert info"><b>B2B Invoices — Recipient-wise Summary</b><br>Records are grouped recipient-wise. Processed, pending and errored counts can be opened from this summary.</div>
   <div class="gst-toolbar"><div class="gst-search"><label>Search</label><input id="g1bSearch" class="f-input" placeholder="Search GSTIN / Legal Name" value="${esc(q)}"><button class="gst-action" onclick="gstGstr1B2B()">SEARCH</button></div><div class="gst-toolbar-right"><button class="gst-action secondary" onclick="gstGstr1B2BAdd('')">ADD INVOICE</button><button class="gst-action secondary" onclick="gstGstr1ImportEInvoices()">DOWNLOAD DETAILS FROM E-INVOICES</button><label>Records per page <select class="f-select"><option>10</option><option>25</option><option>50</option></select></label></div></div>
   <div class="gst-section-title">Recipient-wise Summary</div>
-  <table class="gst-table gst-portal-table"><thead><tr><th>Recipient GSTIN</th><th>Recipient Name</th><th>Taxpayer Type</th><th>Processed Invoice</th><th>Pending Invoice</th><th>Errored Invoice</th><th>Add Invoice</th></tr></thead><tbody>${rows}</tbody></table>
+  <table class="gst-table gst-portal-table"><thead><tr><th>Recipient GSTIN</th><th>Recipient Name</th><th>Taxpayer Type</th><th>Processed Invoice</th><th>Pending Invoice</th><th>Errored Invoice</th><th>Add / Edit Invoice</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="gst-section-title">Training Note</div><div class="gst-alert info">Click <b>+</b> to open the Add Invoice screen with the recipient GSTIN pre-filled. After SAVE, the Add Invoice screen reopens so multiple invoices can be entered for the same recipient.</div>`);
 }
 function gstGstr1ImportEInvoices(){
@@ -5411,11 +5411,12 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
   window.gstReopenReturn=function(form){
     const is3b=form==='GSTR-3B',d=is3b?gst3bData():gstGstr1Data();
     const note=is3b&&d.payment?'\n\nNote: the earlier payment stays in the ledgers. Paying again will deduct again.':'';
-    if(!confirm('Reopen '+form+' for editing? Status goes back to Draft. Your data is kept.'+note))return;
+    if(!confirm('Reopen '+form+' for editing? Status goes back to Draft. Your data is kept.'+note))return false;
     DROP.forEach(f=>delete d[f]);d.status='Draft';
     if(is3b){delete d.payment;gst3bSave(d)}else gstSaveGstr1(d);
     unfile(form);
     if(is3b)gst3bOpen();else gstOpenGstr1();
+    return true;
   };
   const reopenBtn=(form,d)=>locked(d.status)?`<div class="gst-action-row"><button class="gst-action" onclick="gstReopenReturn('${form}')">EDIT ${form}</button></div>`:'';
   function recordList(d){
@@ -5439,10 +5440,20 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
       r[f]=typeof r[f]==='number'&&Number.isFinite(Number(v))?Number(v):v;
     });
     DROP.forEach(f=>delete d[f]);d.status='Draft';
-    gstSaveGstr1(d);gstOpenGstr1();
+    gstSaveGstr1(d);if(k==='invoices')gstGstr1B2B();else gstOpenGstr1();
+  };
+  window.gstB2BEdit=function(gstin){
+    const st=gstGstr1Data().status;
+    if((st==='Submitted'||st==='Filed')&&!gstReopenReturn('GSTR-1'))return;
+    const list=(gstGstr1Data().invoices||[]).map((r,i)=>({r,i})).filter(x=>String(x.r.recipientGstin||'').toUpperCase()===gstin);
+    if(list.length===1)return gstEditRecord('invoices',list[0].i);
+    const rows=list.map(x=>`<tr><td>${esc(String(x.r.invoiceNo||''))}</td><td>${esc(String(x.r.invoiceDate||''))}</td><td><button class="gst-action secondary" onclick="gstEditRecord('invoices',${x.i})">EDIT</button></td></tr>`).join('');
+    feature('GSTR-1 — Edit B2B Invoices','GSTR-1 > B2B > Edit',`<table class="gst-table"><thead><tr><th>Invoice No.</th><th>Date</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table><div class="gst-action-row"><button class="gst-action secondary" onclick="gstGstr1B2B()">BACK</button></div>`);
   };
   const g1=window.gstGstr1Body;
   window.gstGstr1Body=function(){const d=gstGstr1Data();return g1.apply(this,arguments)+recordList(d)+reopenBtn('GSTR-1',d)};
   const g3=window.gst3bBody;
   window.gst3bBody=function(d){return g3.apply(this,arguments)+reopenBtn('GSTR-3B',d)};
 })();
+
+function gstTileStatus(d){const t=d&&d.status;return t==='Filed'||t==='Submitted'?t:'Not Filed'}
