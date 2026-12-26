@@ -1573,7 +1573,7 @@ function gstGstr1B2B(){
   (d.invoices||[]).forEach((x,i)=>{const g=(x.recipientGstin||'').toUpperCase()||'UNKNOWN';if(!grouped[g])grouped[g]={gstin:g,name:x.recipientName||'Recipient Taxpayer',type:x.recipientType||'Regular',processed:0,pending:0,errored:0,total:0,indices:[]};grouped[g].total++;grouped[g].indices.push(i);if(x.status==='Pending')grouped[g].pending++;else if(x.status==='Errored')grouped[g].errored++;else grouped[g].processed++});
   const q=document.getElementById('g1bSearch')?.value?.trim().toUpperCase()||'';
   const groups=Object.values(grouped).filter(g=>!q||g.gstin.includes(q)||g.name.toUpperCase().includes(q));
-  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
+  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button> <button class="gst-action secondary" title="Edit invoice" onclick="${g.indices.length===1?`gstEditGstr1Invoice(${g.indices[0]})`:`gstGstr1B2BDocuments('${esc(g.gstin)}')`}">EDIT</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
   feature('GSTR-1 — B2B Invoices','Services > Returns > GSTR-1 > ADD RECORD DETAILS > B2B',`<div class="gst-pagebar"><div><b>4A, 4B, 4C, 6B, 6C — B2B Invoices</b><div class="muted">Taxable outward supplies made to registered persons</div></div><button class="gst-action secondary" onclick="gstOpenGstr1()">BACK</button></div>
   <div class="gst-alert info"><b>B2B Invoices — Recipient-wise Summary</b><br>Records are grouped recipient-wise. Processed, pending and errored counts can be opened from this summary.</div>
   <div class="gst-toolbar"><div class="gst-search"><label>Search</label><input id="g1bSearch" class="f-input" placeholder="Search GSTIN / Legal Name" value="${esc(q)}"><button class="gst-action" onclick="gstGstr1B2B()">SEARCH</button></div><div class="gst-toolbar-right"><button class="gst-action secondary" onclick="gstGstr1B2BAdd('')">ADD INVOICE</button><button class="gst-action secondary" onclick="gstGstr1ImportEInvoices()">DOWNLOAD DETAILS FROM E-INVOICES</button><label>Records per page <select class="f-select"><option>10</option><option>25</option><option>50</option></select></label></div></div>
@@ -5488,3 +5488,91 @@ function gstUpdateGstr1Invoice(i){
   else after.invoices.splice(i,0,old);
   gstWrite(gstGstr1Key(),after);
 }
+
+
+/* ===== EDIT for the other GSTR-1 record lists (B2C, exports, notes, advances, HSN, documents) ===== */
+(function(){
+  const nth=(arr,test,i)=>(arr||[]).map((x,k)=>test(x)?k:-1).filter(k=>k>=0)[i];
+  const KIND={
+    b2c:{list:d=>d.b2c, save:'gstAddGstr1B2C(', open:x=>({'B2C Large':gstGstr1B2CLargeAdd,'B2C Others':gstGstr1B2COthersAdd}[x.type]||gstGstr1B2CNilAdd)(), add:x=>gstAddGstr1B2C(x.type),
+      map:{g1bInv:'invoiceNo',g1bDate:'date',g1bPos:'pos',g1bInvoiceValue:'invoiceValue',g1bTaxable:'taxable',g1bRate:'rate',g1bNature:'nature',g1bCess:'cess'}},
+    exp:{list:d=>d.exports, save:'gstAddGstr1Export(', add:()=>gstAddGstr1Export(),
+      map:{g1eType:'type',g1eInv:'invoiceNo',g1eDate:'date',g1ePort:'port',g1eSb:'sb',g1eSbDate:'sbDate',g1eGstin:'gstin',g1ePos:'pos',g1eTaxable:'taxable',g1eIgst:'igst',g1eCess:'cess'}},
+    note:{list:d=>d.notes, save:'gstGstr1NoteAdd(', add:x=>gstGstr1NoteAdd(x.party),
+      map:{g1nType:'noteType',g1nNo:'noteNo',g1nDate:'noteDate',g1nRecipient:'recipient',g1nOrig:'original',g1nPos:'pos',g1nTax:'taxable',g1nRate:'rate',g1nCess:'cess'}},
+    adv:{list:d=>d.advances, save:'gstGstr1AdvanceAdd(', add:x=>gstGstr1AdvanceAdd(x.kind),
+      map:{g1aRef:'ref',g1aDate:'date',g1aPos:'pos',g1aTax:'taxable',g1aRate:'rate'}},
+    hsnB2B:{list:d=>d.hsnB2B, save:'gstGstr1HsnAdd(', add:()=>gstGstr1HsnAdd('B2B')},
+    hsnB2C:{list:d=>d.hsnB2C, save:'gstGstr1HsnAdd(', add:()=>gstGstr1HsnAdd('B2C')},
+    doc:{list:d=>d.documents, save:'gstGstr1DocAdd(', add:()=>gstGstr1DocAdd(), map:{g1dType:'type',g1dFrom:'from',g1dTo:'to',g1dTotal:'total',g1dCancel:'cancelled'}}
+  };
+  KIND.hsnB2B.map=KIND.hsnB2C.map={g1hProduct:'product',g1hCode:'hsn',g1hDesc:'desc',g1hUqc:'uqc',g1hQty:'qty',g1hTaxable:'taxable',g1hRate:'rate',g1hIgst:'igst',g1hCgst:'cgst',g1hSgst:'sgst',g1hCess:'cess'};
+  const frozen=d=>d.status==='Submitted'||d.status==='Filed';
+  function store(d,kind){ if(/^hsn/.test(kind)) d.hsn=[].concat(d.hsnB2B||[],d.hsnB2C||[]); gstWrite(gstGstr1Key(),d); }
+
+  window.gstEditRow=function(kind,i){
+    const k=KIND[kind], d=gstGstr1Data(), x=(k.list(d)||[])[i];
+    if(!x) return;
+    if(frozen(d)){notify('Submitted return records cannot be edited');return}
+    if(k.open) k.open(x);
+    let tries=0;
+    const t=setInterval(function(){
+      const btn=document.querySelector('#featureBody [onclick^="'+k.save+'"], #featureBody [data-edit="'+kind+'"]');
+      if(!btn){ if(++tries>100) clearInterval(t); return; }
+      clearInterval(t);
+      Object.keys(k.map).forEach(function(id){const e=document.getElementById(id), v=x[k.map[id]]; if(e&&v!=null) e.value=v;});
+      btn.dataset.edit=kind; btn.textContent='UPDATE';
+      btn.setAttribute('onclick',"gstUpdateRow('"+kind+"',"+i+")");
+      (document.getElementById(Object.keys(k.map)[0])||btn).scrollIntoView({block:'center'});
+    },100);
+  };
+  window.gstUpdateRow=function(kind,i){
+    const k=KIND[kind], d=gstGstr1Data(), list=k.list(d), old=list&&list[i];
+    if(!old||frozen(d)) return;
+    /* take the old row out so the normal checks apply; put it back if the new values are rejected */
+    list.splice(i,1); store(d,kind);
+    const count=list.length;
+    try{ k.add(old); } finally {
+      const after=gstGstr1Data(), l=k.list(after);
+      if(l.length>count) l.splice(i,0,l.pop()); else l.splice(i,0,old);
+      store(after,kind);
+    }
+  };
+
+  function button(kind,i){
+    const b=document.createElement('button');
+    b.className='gst-action secondary'; b.textContent='EDIT'; b.dataset.rowEdit='1';
+    b.setAttribute('onclick',"gstEditRow('"+kind+"',"+i+")");
+    return b;
+  }
+  function decorate(){
+    const host=document.getElementById('featureBody'); if(!host) return;
+    const d=gstGstr1Data();
+    host.querySelectorAll('button[onclick*="Delete"]').forEach(function(del){
+      if(del.dataset.hasEdit) return;
+      const c=del.getAttribute('onclick'); let m,kind,i;
+      if(m=c.match(/^gstDeleteGstr1B2C\((\d+)\)/)){kind='b2c';i=+m[1]}
+      else if(m=c.match(/^gstDeleteGstr1Export\((\d+)\)/)){kind='exp';i=+m[1]}
+      else if(m=c.match(/^gstGstr1NoteDelete\('([^']*)',(\d+)\)/)){kind='note';i=nth(d.notes,x=>x.party===m[1],+m[2])}
+      else if(m=c.match(/^gstGstr1HsnDelete\('(B2B|B2C)',(\d+)\)/)){kind='hsn'+m[1];i=+m[2]}
+      else if(m=c.match(/^gstGstr1DocDelete\((\d+)\)/)){kind='doc';i=+m[1]}
+      else return;
+      del.dataset.hasEdit='1';
+      del.before(button(kind,i),' ');
+    });
+    /* Table 11 has no action column of its own */
+    const save=host.querySelector('[onclick^="gstGstr1AdvanceAdd("], [data-edit="adv"]');
+    const table=save&&host.querySelector('#g1aRef')&&save.closest('.gst-real-content').querySelector('table.gst-table');
+    if(table&&!table.dataset.hasEdit){
+      table.dataset.hasEdit='1';
+      const label=(save.closest('.gst-real-content').textContent.indexOf('Enter adjustments')>=0)?'Adjustment':'Received';
+      table.querySelector('thead tr').insertAdjacentHTML('beforeend','<th>Action</th>');
+      table.querySelectorAll('tbody tr').forEach(function(tr,n){
+        if(tr.cells.length<2) return;
+        const td=tr.insertCell(); td.appendChild(button('adv',nth(d.advances,x=>x.kind===label,n)));
+      });
+    }
+  }
+  const host=document.getElementById('featureBody');
+  if(host){ new MutationObserver(decorate).observe(host,{childList:true,subtree:true}); decorate(); }
+})();
