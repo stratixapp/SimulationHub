@@ -896,7 +896,7 @@ function partBTab(tab){
   } else if(tab==='goods'){
     const sub=window.gstGoodsSubTab||'goods';
     const goodsList=d.goodsList||[]; const servicesList=d.servicesList||[];
-    const HSN=[['1001','Wheat And Meslin - Durum Wheat'],['1006','Rice'],['1006 30','Semi-Milled Or Wholly-Milled Rice, Whether Or Not Polished Or Glazed'],['0811','Fruit And Nuts, Uncooked Or Cooked By Steaming Or Boiling In Water, Frozen'],['0901','Coffee'],['1806','Chocolate And Other Food Preparations Containing Cocoa'],['2101','Coffee/Tea Extracts, Essences And Concentrates'],['2710','Petroleum Oils And Oils Obtained From Bituminous Minerals, Other Than Crude'],['2710 12','Petroleum Oils And Oils Obtained From Bituminous Minerals (Light Oils And Preparations)'],['3004','Medicaments (Excluding Goods Of Heading 3002, 3005 Or 3006)'],['4201','Saddlery And Harness For Any Animal, Of Any Material'],['4202','Trunks, Suit-Cases, Vanity-Cases, Executive-Cases, Brief-Cases, School Satchels'],['4801','Newsprint, In Rolls Or Sheets'],['4802','Uncoated Paper And Paperboard, Of A Kind Used For Writing, Printing'],['4802 10','Uncoated Kraft Paper And Paperboard, In Rolls Or Sheets'],['4804','Hand-Made Paper And Paperboard'],['4818','Toilet Paper And Similar Paper, Cellulose Wadding Or Webs Of Cellulose Fibres'],['5208','Woven Fabrics Of Cotton, Containing 85% Or More By Weight Of Cotton'],['6109','T-Shirts, Singlets And Other Vests, Knitted Or Crocheted'],['6404','Footwear With Outer Soles Of Rubber, Plastics, Leather Or Composition Leather'],['6901','Bricks, Blocks, Tiles And Other Ceramic Goods Of Siliceous Fossil Meals'],['6910','Ceramic Sinks, Wash Basins, Baths, Bidets, Water Closet Pans'],['7009','Glass Mirrors, Whether Or Not Framed, Including Rear-View Mirrors'],['7113','Articles Of Jewellery And Parts Thereof, Of Precious Metal'],['8308','Clasps, Frames With Clasps, Buckles, Buckle-Clasps, Hooks, Eyelets And The Like, Of Base Metal'],['8471','Automatic Data Processing Machines And Units Thereof (Computers)'],['8515','Electric (Including Electrically Heated Gas), Laser Or Other Light Or Photo Beam Welding Machines'],['8517','Telephone Sets, Including Telephones For Cellular Networks Or For Other Wireless Networks'],['8534','Printed Circuits'],['9403','Other Furniture And Parts Thereof'],['9954','Construction Services'],['9962','Sale Or Purchase Of Goods'],['9973','Leasing Or Rental Services Without Operator'],['9983','Other Professional, Technical And Business Services'],['9985','Support Services'],['27101211','Petroleum Oils And Oils Obtained From Bituminous Minerals, Not Elsewhere Specified Or Included']];
+    const HSN=[['1001','Wheat And Meslin - Durum Wheat'],['1006','Rice'],['1006 30','Semi-Milled Or Wholly-Milled Rice, Whether Or Not Polished Or Glazed'],['0811','Fruit And Nuts, Uncooked Or Cooked By Steaming Or Boiling In Water, Frozen'],['0901','Coffee'],['1806','Chocolate And Other Food Preparations Containing Cocoa'],['0910','Ginger, Saffron, Turmeric And Other Spices'],['2103','Sauces, Condiments And Mixed Seasonings'],['0902','Tea'],['0801','Coconuts, Brazil Nuts And Cashew Nuts'],['2008','Fruit And Nuts, Otherwise Prepared Or Preserved'],['1905','Bread, Biscuits And Other Bakery Products'],['1211','Plants And Parts Used In Perfumery Or Pharmacy'],['3304','Beauty And Skin-Care Preparations'],['0409','Natural Honey'],['2007','Jams, Fruit Jellies And Marmalades'],['6307','Other Made-Up Textile Articles'],['8201','Hand Tools Used In Agriculture'],['8432','Agricultural Machinery For Soil Preparation'],['2101','Coffee/Tea Extracts, Essences And Concentrates'],['2710','Petroleum Oils And Oils Obtained From Bituminous Minerals, Other Than Crude'],['2710 12','Petroleum Oils And Oils Obtained From Bituminous Minerals (Light Oils And Preparations)'],['3004','Medicaments (Excluding Goods Of Heading 3002, 3005 Or 3006)'],['4201','Saddlery And Harness For Any Animal, Of Any Material'],['4202','Trunks, Suit-Cases, Vanity-Cases, Executive-Cases, Brief-Cases, School Satchels'],['4801','Newsprint, In Rolls Or Sheets'],['4802','Uncoated Paper And Paperboard, Of A Kind Used For Writing, Printing'],['4802 10','Uncoated Kraft Paper And Paperboard, In Rolls Or Sheets'],['4804','Hand-Made Paper And Paperboard'],['4818','Toilet Paper And Similar Paper, Cellulose Wadding Or Webs Of Cellulose Fibres'],['5208','Woven Fabrics Of Cotton, Containing 85% Or More By Weight Of Cotton'],['6109','T-Shirts, Singlets And Other Vests, Knitted Or Crocheted'],['6404','Footwear With Outer Soles Of Rubber, Plastics, Leather Or Composition Leather'],['6901','Bricks, Blocks, Tiles And Other Ceramic Goods Of Siliceous Fossil Meals'],['6910','Ceramic Sinks, Wash Basins, Baths, Bidets, Water Closet Pans'],['7009','Glass Mirrors, Whether Or Not Framed, Including Rear-View Mirrors'],['7113','Articles Of Jewellery And Parts Thereof, Of Precious Metal'],['8308','Clasps, Frames With Clasps, Buckles, Buckle-Clasps, Hooks, Eyelets And The Like, Of Base Metal'],['8471','Automatic Data Processing Machines And Units Thereof (Computers)'],['8515','Electric (Including Electrically Heated Gas), Laser Or Other Light Or Photo Beam Welding Machines'],['8517','Telephone Sets, Including Telephones For Cellular Networks Or For Other Wireless Networks'],['8534','Printed Circuits'],['9403','Other Furniture And Parts Thereof'],['9954','Construction Services'],['9962','Sale Or Purchase Of Goods'],['9973','Leasing Or Rental Services Without Operator'],['9983','Other Professional, Technical And Business Services'],['9985','Support Services'],['27101211','Petroleum Oils And Oils Obtained From Bituminous Minerals, Not Elsewhere Specified Or Included']];
     html=`<section class="pb-section"><div class="goods-tabs"><button class="${sub==='goods'?'active':''}" onclick="switchGoodsTab('goods')">Goods</button><button class="${sub==='services'?'active':''}" onclick="switchGoodsTab('services')">Services</button></div>`+
     (sub==='goods'?`<div class="pb-grid"><h4 class="pb-subhead full">Details of Goods / Commodities supplied by the business</h4><div class="full">Please specify top 5 Commodities</div><div class="full"><label class="field">Search HSN Chapter by Name or Code</label><select id="hsnPick"><option value="">Select</option>${HSN.map(h=>`<option value="${h[0]}">${h[0]} - ${h[1]}</option>`).join('')}</select> <button type="button" class="small-btn" onclick="addGoodsHsn()">+ ADD</button></div>${goodsList.length?`<div class="full"><table class="pb-table"><thead><tr><th>#</th><th>HSN Code</th><th>Description</th><th></th></tr></thead><tbody>${goodsList.map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.code)}</td><td>${esc(g.desc)}</td><td><a href="#" onclick="event.preventDefault();removeGoods(${i})">Remove</a></td></tr>`).join('')}</tbody></table></div>`:''}</div>`:
     `<div class="pb-grid"><h4 class="pb-subhead full">Details of Services supplied by the business</h4><div class="full">Please specify top 5 Services</div><div class="full"><label class="field">Search SAC by Name or Code</label><select id="sacPick"><option value="">Select</option>${HSN.filter(h=>h[0].startsWith('99')).map(h=>`<option value="${h[0]}">${h[0]} - ${h[1]}</option>`).join('')}</select> <button type="button" class="small-btn" onclick="addServiceSac()">+ ADD</button></div>${servicesList.length?`<div class="full"><table class="pb-table"><thead><tr><th>#</th><th>SAC Code</th><th>Description</th><th></th></tr></thead><tbody>${servicesList.map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.code)}</td><td>${esc(g.desc)}</td><td><a href="#" onclick="event.preventDefault();removeService(${i})">Remove</a></td></tr>`).join('')}</tbody></table></div>`:''}</div>`)+
@@ -1334,12 +1334,12 @@ function gstDashboardBody(){
     <div class="gst-summary"><div class="label">Cash Balance</div><div class="value">₹25,250.00</div><div class="sub">Electronic Cash Ledger</div></div>
     <div class="gst-summary"><div class="label">ITC Balance</div><div class="value">₹42,800.00</div><div class="sub">Electronic Credit Ledger</div></div>
     <div class="gst-summary"><div class="label">Outstanding Liability</div><div class="value">₹18,450.00</div><div class="sub">Liability Register</div></div>
-    <div class="gst-summary"><div class="label">Pending Returns</div><div class="value">2</div><div class="sub">Current FY</div></div>
+    <div class="gst-summary"><div class="label">Pending Returns</div><div class="value">${['GSTR-1','GSTR-3B'].filter(f=>gstFiledStatus(f,'2026-27','Jul 2026')!=='Filed').length}</div><div class="sub">Current FY</div></div>
   </div>
   <div class="gst-section-title">Return Filing Status — ${esc(p.fy)}</div>
   <table class="gst-table"><thead><tr><th>Return</th><th>Period</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
-    <tr><td>GSTR-1</td><td>Jul 2026</td><td>11-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
-    <tr><td>GSTR-3B</td><td>Jul 2026</td><td>20-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
+    ${gstDashRow('GSTR-1','11-Aug-2026')}
+    ${gstDashRow('GSTR-3B','20-Aug-2026')}
     <tr><td>GSTR-1</td><td>Jun 2026</td><td>11-Jul-2026</td><td><span class="gst-status green">Filed</span></td><td><button class="gst-action secondary" onclick="notify('Filed return preview opened in simulator')">VIEW</button></td></tr>
   </tbody></table>
   <div class="gst-section-title">Quick Links</div>
@@ -1378,6 +1378,14 @@ function gstSyncQuarterPeriod(){
   const months={Q1:['Apr 2026','May 2026','Jun 2026'],Q2:['Jul 2026','Aug 2026','Sep 2026'],Q3:['Oct 2026','Nov 2026','Dec 2026'],Q4:['Jan 2027','Feb 2027','Mar 2027']};
   p.innerHTML=(months[q.value]||months.Q2).map((m,i)=>`<option>${m}</option>`).join('');
 }
+function gstFiledStatus(form,fy,period){
+  const d=gstRead('gst'+(form==='GSTR-1'?'Gstr1':'Gstr3B')+'_'+fy+'_'+period.replace(/[^A-Za-z0-9]/g,'_'),null), st=d&&d.status;
+  return /^Filed/.test(st||'')?'Filed':st==='Submitted'?'Submitted':'Not Filed';
+}
+function gstDashRow(form,due){
+  const st=gstFiledStatus(form,'2026-27','Jul 2026');
+  return '<tr><td>'+form+'</td><td>Jul 2026</td><td>'+due+'</td><td><span class="gst-status '+(st==='Filed'?'green':st==='Submitted'?'blue':'orange')+'">'+st+'</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">'+(st==='Filed'?'VIEW':'PREPARE')+'</button></td></tr>';
+}
 function gstSearchReturns(){
   const fy=document.getElementById('gstFY')?.value||'2026-27';
   const period=document.getElementById('gstPeriod')?.value||'Jul 2026';
@@ -1391,7 +1399,7 @@ function gstSearchReturns(){
   const m1=['Apr','Jul','Oct','Jan'].includes(month), m2=['May','Aug','Nov','Feb'].includes(month);
   const iff=q&&(m1||m2);
   const tiles=[];
-  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,'Not Filed','PREPARE ONLINE','PREPARE OFFLINE']);
+  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,gstFiledStatus('GSTR-1',fy,period),'PREPARE ONLINE','PREPARE OFFLINE']);
   if(iff) tiles.push(['IFF','Invoice Furnishing Facility for QRMP taxpayers','IFF',due1,period,'Not Filed','PREPARE ONLINE','']);
   tiles.push(['GSTR-1A','Amendment facility for GSTR-1','GSTR-1A','As applicable',period,'Available','PREPARE ONLINE','']);
   tiles.push(['GSTR-2B','Auto-drafted ITC Statement (For view only)','GSTR-2B','As applicable',period,'Available','VIEW','DOWNLOAD']);
@@ -1799,9 +1807,25 @@ window.gstOpenReturn=function(name){if(name==='GSTR-1')return gstOpenGstr1();ret
 
 /* ===== IMS — Invoice Management System / recipient workflow ===== */
 function gstImsKey(){const c=gstReturnContext();return 'gstIMS_'+c.fy+'_'+c.period.replace(/[^A-Za-z0-9]/g,'_')}
+/* Purchase documents of the 10 workbook cases, chosen by the registered PAN (July 2026 only). */
+const GST_CASE_PURCHASES={"AAACK2345D":[["Mysuru Packaging Pvt Ltd","SP/26-27/2101",70000,6300],["Rajkot Spice Mills","RSM/412/26",95000,17100],["Mysuru Packaging Pvt Ltd","CN/26-27/18",8000,720],["BOE-6104521",150000,27000],[155000,27900],["SEZ/BOE/3310",80000,14400],[84000,15120],["ISD/26-27/11",7500]],"AAACS3456F":[["Dharwad Machinery Pvt Ltd","DM/26-27/778",90000,8100],["Coimbatore Tea Equipments","CTE/221/26",110000,19800],["Dharwad Machinery Pvt Ltd","CN/26-27/09",12000,1080],["BOE-6205533",180000,32400],[185000,33300],["SEZ/BOE/4421",60000,10800],[64000,11520],["ISD/26-27/07",4500]],"AAACN4567G":[["Mangaluru Roasters Pvt Ltd","MR/26-27/3310",60000,5400],["Kochi Machinery Works","KMW/905/26",90000,16200],["Kerala Tools Pvt Ltd","CN/26-27/22",9000,810],["BOE-5301772",100000,18000],[105000,18900],["SEZ/BOE/5512",50000,9000],[52000,9360],["ISD/26-27/14",5000]],"AAACT5678H":[["Ballari Mill Machines Pvt Ltd","BMM/26-27/0782",40000,3600],["Raichur Packaging Industries","RPI/318/26",60000,10800],["Ballari Mill Machines Pvt Ltd","CN/26-27/12",6000,540],["BOE-5402883",190000,34200],[195000,35100],["SEZ/BOE/6623",89000,16020],[91000,16380],["ISD/26-27/05",3000]],"AAACC6789J":[["Belagavi Engineering Works","BEW/26-27/2205",143000,12870],["Pune Extraction Systems","PES/611/26",40000,7200],["Belagavi Engineering Works","CN/26-27/17",5000,450],["BOE-5503994",30000,5400],[35000,6300],["SEZ/BOE/7734",20000,3600],[22000,3960],["ISD/26-27/08",5000]],"AAACM7890K":[["Shivamogga Glass and Jars","SGJ/26-27/4418",110000,9900],["Nagpur Packaging Industries","NPI/902/26",130000,23400],["Shivamogga Glass and Jars","CN/26-27/40",15000,1350],["BOE-5604105",140000,25200],[145000,26100],["SEZ/BOE/8845",80000,14400],[82000,14760],["ISD/26-27/16",7000]],"AAACD8901L":[["Kalaburagi Looms Pvt Ltd","KLP/26-27/1127",76000,6840],["Surat Dyes and Chemicals","SDC/456/26",60000,10800],["Kalaburagi Looms Pvt Ltd","CN/26-27/08",4000,360],["BOE-5705216",40000,7200],[45000,8100],["SEZ/BOE/9956",38500,6930],[40500,7290],["ISD/26-27/03",3000]],"AAACK9012M":[["Vijayapura Steel Pvt Ltd","VSP/26-27/5530",200000,18000],["Coimbatore Forgings Pvt Ltd","CFP/1207/26",250000,45000],["Vijayapura Steel Pvt Ltd","CN/26-27/52",18000,1620],["BOE-5806327",180000,32400],[185000,33300],["SEZ/BOE/1067",120000,21600],[122000,21960],["ISD/26-27/21",10000]],"AAACS0123N":[["Tumakuru Oil Expellers Pvt Ltd","TOE/26-27/2764",70000,6300],["Salem Machinery Pvt Ltd","SMP/733/26",110000,19800],["Tumakuru Oil Expellers Pvt Ltd","CN/26-27/19",7000,630],["BOE-5907438",130000,23400],[135000,24300],["SEZ/BOE/1178",60000,10800],[62000,11160],["ISD/26-27/10",4000]],"AAACA1234C":[["Southern Components Pvt Ltd","SC/26-27/1045",50000,4500],["Maharashtra Industrial Supplies","MIS/784/26",80000,14400],["Southern Components Pvt Ltd","CN/26-27/31",10000,900],["BOE-7821456",120000,21600],[125000,22500],["SEZ/BOE/2291",70000,12600],[72000,12960],["ISD/26-27/09",6000]]};
+function gstCasePurchases(p){
+  if(gstReturnContext().period!=='Jul 2026') return null;
+  return GST_CASE_PURCHASES[String((p&&p.gstin)||'').toUpperCase().slice(2,12)]||null;
+}
 function gstImsSeed(){
   const p=gstRead('gstTaxpayer',GST_DEMO), key=gstImsKey(), existing=localStorage.getItem(key);
-  if(existing!==null) return gstRead(key,{records:[]});
+  const cs=gstCasePurchases(p);
+  let keep=[];
+  if(existing!==null){
+    const old=gstRead(key,{records:[]}), first=(old.records||[]).find(r=>r.id==='IMS-B2B-1001');
+    const c=gstReturnContext(), tail=c.fy+'_'+c.period.replace(/[^A-Za-z0-9]/g,'_'), b=gstRead('gstGstr3B_'+tail,null);
+    /* replace only when another case's purchases were saved earlier and GSTR-3B is not yet paid or filed */
+    if(!cs||!first||first.invoiceNo===cs[0][1]||(b&&['Payment Completed','Filed'].includes(b.status))) return old;
+    keep=(old.records||[]).filter(r=>r.sourceId);
+    localStorage.removeItem('gstGstr2B_'+tail);
+    if(b){b.status='Draft';b.savedAt=null;b.autoPopulated=false;gstWrite('gstGstr3B_'+tail,b)}
+  }
   const now=new Date().toISOString();
   const records=[
     {id:'IMS-B2B-1001',source:'GSTR-1',type:'B2B Invoice',supplierGstin:gstHomeCode()+'SUPPLIER1234F1Z5',supplierName:'Southern Components Pvt Ltd',invoiceNo:'SC/26-27/1045',invoiceDate:'2026-07-05',taxable:50000,igst:0,cgst:4500,sgst:4500,pos:gstHomeState(),itcEligible:true,action:'No Action',remark:'',itcReduction:0,createdAt:now},
@@ -1813,7 +1837,19 @@ function gstImsSeed(){
     {id:'IMS-BOE-1007',source:'Import of Goods',type:'IMPGSEZA Amendments',supplierGstin:'SEZ-IMPORT',supplierName:'SEZ Unit Supplier',invoiceNo:'SEZ/BOE/2291-A1',invoiceDate:'2026-07-24',taxable:72000,igst:12960,cgst:0,sgst:0,pos:gstHomeState(),itcEligible:true,action:'No Action',remark:'',itcReduction:0,createdAt:now},
     {id:'IMS-ISD-1008',source:'ISD',type:'ISD Credit',supplierGstin:gstHomeCode()+'ISDOFFICE001Z1',supplierName:'Head Office (ISD)',invoiceNo:'ISD/26-27/09',invoiceDate:'2026-07-12',taxable:0,igst:0,cgst:6000,sgst:6000,pos:gstHomeState(),itcEligible:true,action:'No Action',remark:'',itcReduction:0,createdAt:now}
   ];
-  gstWrite(key,{records,updatedAt:now}); return {records};
+  if(cs){
+    const [a,b,cn,imp,impA,sz,szA,isd]=cs, set=(i,o)=>Object.assign(records[i],o);
+    set(0,{supplierName:a[0],invoiceNo:a[1],taxable:a[2],cgst:a[3],sgst:a[3]});
+    set(1,{supplierName:b[0],invoiceNo:b[1],taxable:b[2],igst:b[3]});
+    set(2,{supplierName:cn[0],invoiceNo:cn[1],taxable:-cn[2],cgst:-cn[3],sgst:-cn[3]});
+    set(3,{invoiceNo:imp[0],taxable:imp[1],igst:imp[2]});
+    set(4,{invoiceNo:imp[0]+'-A1',taxable:impA[0],igst:impA[1]});
+    set(5,{invoiceNo:sz[0],taxable:sz[1],igst:sz[2],remark:'Superseded by amended document '+sz[0]+'-A1 (the amendment replaces the original, so the original is not counted twice)'});
+    set(6,{invoiceNo:sz[0]+'-A1',taxable:szA[0],igst:szA[1]});
+    set(7,{invoiceNo:isd[0],cgst:isd[1],sgst:isd[1]});
+  }
+  records.push(...keep);
+  gstWrite(key,{records,updatedAt:now}); return {records,updatedAt:now};
 }
 function gstImsData(){return gstImsSeed()}
 function gstSaveIms(d){d.updatedAt=new Date().toISOString();gstWrite(gstImsKey(),d)}
@@ -1971,7 +2007,7 @@ function gst2ADownload(){
 
 /* ===== GSTR-2B — official IMS-connected recipient ITC statement ===== */
 function gst2BKey(){const c=gstReturnContext();return 'gstGstr2B_'+c.fy+'_'+c.period.replace(/[^A-Za-z0-9]/g,'_')}
-function gst2BData(){return gstRead(gst2BKey(),{status:'Not Generated',generatedAt:null,recomputedAt:null,records:[],reconcile:{}})}
+function gst2BData(){if(gstCasePurchases(gstRead('gstTaxpayer',GST_DEMO))&&localStorage.getItem(gstImsKey())!==null)gstImsSeed();return gstRead(gst2BKey(),{status:'Not Generated',generatedAt:null,recomputedAt:null,records:[],reconcile:{}})}
 function gst2BIsQuarterly(){const p=gstRead('gstTaxpayer',GST_DEMO);return p.frequency==='Quarterly'}
 function gst2BQuarterInfo(period){
   const m={'Jan 2026':'Q4 FY2025-26','Feb 2026':'Q4 FY2025-26','Mar 2026':'Q4 FY2025-26','Apr 2026':'Q1 FY2026-27','May 2026':'Q1 FY2026-27','Jun 2026':'Q1 FY2026-27','Jul 2026':'Q2 FY2026-27','Aug 2026':'Q2 FY2026-27','Sep 2026':'Q2 FY2026-27','Oct 2026':'Q3 FY2026-27','Nov 2026':'Q3 FY2026-27','Dec 2026':'Q3 FY2026-27'};
