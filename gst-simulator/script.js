@@ -1659,7 +1659,7 @@ function gstAddGstr1B2B(reopen=false){
   const t=gstB2BTax(v.g1rTaxable,+v.g1rRate,v.g1rPos,v.g1rType,v.g1rRCM);const item={invoiceNo:v.g1rInv,invoiceDate:v.g1rDate,invoiceValue:+v.g1rInvoiceValue,recipientGstin:gstin,recipientName:v.g1rRecipientName||'Recipient Taxpayer',recipientType:'Regular',pos:v.g1rPos,rate:+v.g1rRate,taxable:+v.g1rTaxable,igst:t.igst,cgst:t.cgst,sgst:t.sgst,cess:+v.g1rCess||0,rcm:v.g1rRCM,invoiceType:v.g1rType,ecomGstin:v.g1rEcom||'',hsn:v.g1rHsn,status:'Processed',savedAt:new Date().toISOString()};d.invoices.push(item);d.savedAt=new Date().toISOString();gstSaveGstr1(d);
   if(reopen){gstGstr1B2BAdd(gstin);const box=document.getElementById('gstB2BMsg');if(box)box.innerHTML='<span style="color:#176b35"><b>Request accepted successfully.</b> Invoice saved. You can continue adding invoices for this recipient.</span>';}else gstGstr1B2B();
 }
-function gstGstr1B2BDocuments(gstin){const d=gstGstr1Data();const arr=d.invoices.map((x,i)=>({...x,_i:i})).filter(x=>x.recipientGstin===gstin);const rows=arr.map(x=>`<tr><td>${esc(x.invoiceNo)}</td><td>${esc(x.invoiceDate)}</td><td>${gstMoney(x.invoiceValue)}</td><td>${esc(x.pos)}</td><td>${gstMoney(x.taxable)}</td><td>${gstMoney((+x.igst||0)+(+x.cgst||0)+(+x.sgst||0)+(+x.cess||0))}</td><td><button class="gst-action secondary" onclick="gstDeleteGstr1Invoice(${x._i})">DELETE</button></td></tr>`).join('')||'<tr><td colspan="7">No documents.</td></tr>';feature('GSTR-1 — B2B Document Details','GSTR-1 > B2B > Document Details',`<div class="gst-pagebar"><div><b>Document Details</b><div class="muted">Recipient GSTIN: ${esc(gstin)}</div></div><button class="gst-action" onclick="gstGstr1B2BAdd('${esc(gstin)}')">ADD INVOICE</button></div><div class="gst-toolbar"><div class="gst-search"><label>Search</label><input class="f-input" placeholder="Invoice number / date"></div></div><table class="gst-table"><thead><tr><th>Invoice No.</th><th>Invoice Date</th><th>Total Invoice Value</th><th>POS</th><th>Taxable Value</th><th>Total Tax</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table><div class="gst-action-row"><button class="gst-action secondary" onclick="gstGstr1B2B()">BACK</button></div>`)}
+function gstGstr1B2BDocuments(gstin){const d=gstGstr1Data();const arr=d.invoices.map((x,i)=>({...x,_i:i})).filter(x=>x.recipientGstin===gstin);const rows=arr.map(x=>`<tr><td>${esc(x.invoiceNo)}</td><td>${esc(x.invoiceDate)}</td><td>${gstMoney(x.invoiceValue)}</td><td>${esc(x.pos)}</td><td>${gstMoney(x.taxable)}</td><td>${gstMoney((+x.igst||0)+(+x.cgst||0)+(+x.sgst||0)+(+x.cess||0))}</td><td><button class="gst-action secondary" onclick="gstEditGstr1Invoice(${x._i})">EDIT</button> <button class="gst-action secondary" onclick="gstDeleteGstr1Invoice(${x._i})">DELETE</button></td></tr>`).join('')||'<tr><td colspan="7">No documents.</td></tr>';feature('GSTR-1 — B2B Document Details','GSTR-1 > B2B > Document Details',`<div class="gst-pagebar"><div><b>Document Details</b><div class="muted">Recipient GSTIN: ${esc(gstin)}</div></div><button class="gst-action" onclick="gstGstr1B2BAdd('${esc(gstin)}')">ADD INVOICE</button></div><div class="gst-toolbar"><div class="gst-search"><label>Search</label><input class="f-input" placeholder="Invoice number / date"></div></div><table class="gst-table"><thead><tr><th>Invoice No.</th><th>Invoice Date</th><th>Total Invoice Value</th><th>POS</th><th>Taxable Value</th><th>Total Tax</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table><div class="gst-action-row"><button class="gst-action secondary" onclick="gstGstr1B2B()">BACK</button></div>`)}
 function gstDeleteGstr1Invoice(i){const d=gstGstr1Data();if(d.status==='Submitted'||d.status==='Filed'){notify('Submitted return records cannot be deleted');return}d.invoices.splice(i,1);gstSaveGstr1(d);gstGstr1B2B()}
 function gstGstr1B2C(){
   const d=gstGstr1Data();
@@ -5121,7 +5121,7 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
       const how=g=>' (supplies '+gstMoney(g.supplies)+' + debit notes '+gstMoney(g.debit)+' \u2212 credit notes '+gstMoney(g.credit)+(g.amend?' '+(g.amend>0?'+':'\u2212')+' amendments '+gstMoney(Math.abs(g.amend)):'')+')';
       if((x.hsnB2B||[]).length||(x.hsnB2C||[]).length){
         [['B2B',sum(x.hsnB2B||[]),B],['B2C',sum(x.hsnB2C||[]),C]].forEach(([tab,h,g])=>{const n=net(g),diff=h-n;
-          if(Math.abs(diff)>1)warn.push('Table 12 ('+tab+') taxable value '+gstMoney(h)+' differs from '+tab+' supplies net of notes '+gstMoney(n)+how(g)+'. Table 12 is '+gstMoney(Math.abs(diff))+(diff>0?' more':' less')+'.')})}}
+          if(Math.abs(diff)>1&&Math.abs(h-g.supplies)>1)warn.push('Table 12 ('+tab+') taxable value '+gstMoney(h)+' differs from '+tab+' supplies net of notes '+gstMoney(n)+how(g)+'. Table 12 is '+gstMoney(Math.abs(diff))+(diff>0?' more':' less')+'.')})}}
     m.innerHTML='<span style="color:#176b35"><b>Validation successful.</b> GSTR-1 is ready for submission.</span>'+(warn.length?'<div style="color:#8a5a00;margin-top:6px"><b>Warnings (the portal lets you proceed, but please review):</b><ul>'+warn.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>':'');return true;
   };
 
@@ -5456,3 +5456,35 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
   const host=document.getElementById('featureBody');
   if(host){ new MutationObserver(off).observe(host,{childList:true,subtree:true}); off(); }
 })();
+
+
+/* ===== Edit a saved B2B invoice ===== */
+function gstEditGstr1Invoice(i){
+  const d=gstGstr1Data(), x=d.invoices[i];
+  if(!x) return;
+  if(d.status==='Submitted'||d.status==='Filed'){notify('Submitted return records cannot be edited');return}
+  gstGstr1B2BAdd(x.recipientGstin);
+  let tries=0;
+  const t=setInterval(function(){
+    const btn=document.querySelector('#featureBody [onclick="gstAddGstr1B2B(true)"]');
+    if(!btn){ if(++tries>100) clearInterval(t); return; }
+    clearInterval(t);
+    const map={g1rRecipientName:x.recipientName,g1rInv:x.invoiceNo,g1rDate:x.invoiceDate,g1rInvoiceValue:x.invoiceValue,g1rPos:x.pos,g1rRCM:x.rcm,g1rType:x.invoiceType,g1rEcom:x.ecomGstin,g1rHsn:x.hsn,g1rRate:x.rate,g1rTaxable:x.taxable,g1rCess:x.cess};
+    Object.keys(map).forEach(function(id){const e=document.getElementById(id); if(e&&map[id]!=null) e.value=map[id];});
+    gstPreviewB2BTax();
+    btn.textContent='UPDATE';
+    btn.setAttribute('onclick','gstUpdateGstr1Invoice('+i+')');
+  },100);
+}
+function gstUpdateGstr1Invoice(i){
+  const d=gstGstr1Data(), old=d.invoices[i];
+  if(!old||d.status==='Submitted'||d.status==='Filed') return;
+  /* take the old row out so the normal checks apply; put it back if the new values are rejected */
+  d.invoices.splice(i,1); gstWrite(gstGstr1Key(),d);
+  const count=d.invoices.length;
+  gstAddGstr1B2B(false);
+  const after=gstGstr1Data();
+  if(after.invoices.length>count) after.invoices.splice(i,0,after.invoices.pop());
+  else after.invoices.splice(i,0,old);
+  gstWrite(gstGstr1Key(),after);
+}
