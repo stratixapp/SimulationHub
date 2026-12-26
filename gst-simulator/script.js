@@ -896,7 +896,7 @@ function partBTab(tab){
   } else if(tab==='goods'){
     const sub=window.gstGoodsSubTab||'goods';
     const goodsList=d.goodsList||[]; const servicesList=d.servicesList||[];
-    const HSN=[['0910','Ginger, Saffron, Turmeric, Curry And Other Spices'],['2103','Sauces, Mixed Condiments And Mixed Seasonings'],['0902','Tea'],['0801','Coconuts, Brazil Nuts And Cashew Nuts'],['2008','Fruit, Nuts And Other Edible Parts Of Plants, Prepared Or Preserved'],['1905','Bread, Pastry, Cakes, Biscuits And Other Bakery Products'],['1211','Plants And Parts Of Plants Used In Perfumery Or Pharmacy'],['3304','Beauty, Make-Up And Skin-Care Preparations'],['0409','Natural Honey'],['2007','Jams, Fruit Jellies, Marmalades And Fruit Purees'],['6307','Other Made Up Textile Articles'],['8201','Hand Tools Used In Agriculture, Horticulture Or Forestry'],['8432','Agricultural Machinery For Soil Preparation Or Cultivation'],['1513','Coconut (Copra), Palm Kernel Or Babassu Oil'],['1001','Wheat And Meslin - Durum Wheat'],['1006','Rice'],['1006 30','Semi-Milled Or Wholly-Milled Rice, Whether Or Not Polished Or Glazed'],['0811','Fruit And Nuts, Uncooked Or Cooked By Steaming Or Boiling In Water, Frozen'],['0901','Coffee'],['1806','Chocolate And Other Food Preparations Containing Cocoa'],['2101','Coffee/Tea Extracts, Essences And Concentrates'],['2710','Petroleum Oils And Oils Obtained From Bituminous Minerals, Other Than Crude'],['2710 12','Petroleum Oils And Oils Obtained From Bituminous Minerals (Light Oils And Preparations)'],['3004','Medicaments (Excluding Goods Of Heading 3002, 3005 Or 3006)'],['4201','Saddlery And Harness For Any Animal, Of Any Material'],['4202','Trunks, Suit-Cases, Vanity-Cases, Executive-Cases, Brief-Cases, School Satchels'],['4801','Newsprint, In Rolls Or Sheets'],['4802','Uncoated Paper And Paperboard, Of A Kind Used For Writing, Printing'],['4802 10','Uncoated Kraft Paper And Paperboard, In Rolls Or Sheets'],['4804','Hand-Made Paper And Paperboard'],['4818','Toilet Paper And Similar Paper, Cellulose Wadding Or Webs Of Cellulose Fibres'],['5208','Woven Fabrics Of Cotton, Containing 85% Or More By Weight Of Cotton'],['6109','T-Shirts, Singlets And Other Vests, Knitted Or Crocheted'],['6404','Footwear With Outer Soles Of Rubber, Plastics, Leather Or Composition Leather'],['6901','Bricks, Blocks, Tiles And Other Ceramic Goods Of Siliceous Fossil Meals'],['6910','Ceramic Sinks, Wash Basins, Baths, Bidets, Water Closet Pans'],['7009','Glass Mirrors, Whether Or Not Framed, Including Rear-View Mirrors'],['7113','Articles Of Jewellery And Parts Thereof, Of Precious Metal'],['8308','Clasps, Frames With Clasps, Buckles, Buckle-Clasps, Hooks, Eyelets And The Like, Of Base Metal'],['8471','Automatic Data Processing Machines And Units Thereof (Computers)'],['8515','Electric (Including Electrically Heated Gas), Laser Or Other Light Or Photo Beam Welding Machines'],['8517','Telephone Sets, Including Telephones For Cellular Networks Or For Other Wireless Networks'],['8534','Printed Circuits'],['9403','Other Furniture And Parts Thereof'],['9954','Construction Services'],['9962','Sale Or Purchase Of Goods'],['9973','Leasing Or Rental Services Without Operator'],['9983','Other Professional, Technical And Business Services'],['9985','Support Services'],['27101211','Petroleum Oils And Oils Obtained From Bituminous Minerals, Not Elsewhere Specified Or Included']];
+    const HSN=[['1001','Wheat And Meslin - Durum Wheat'],['1006','Rice'],['1006 30','Semi-Milled Or Wholly-Milled Rice, Whether Or Not Polished Or Glazed'],['0811','Fruit And Nuts, Uncooked Or Cooked By Steaming Or Boiling In Water, Frozen'],['0901','Coffee'],['1806','Chocolate And Other Food Preparations Containing Cocoa'],['2101','Coffee/Tea Extracts, Essences And Concentrates'],['2710','Petroleum Oils And Oils Obtained From Bituminous Minerals, Other Than Crude'],['2710 12','Petroleum Oils And Oils Obtained From Bituminous Minerals (Light Oils And Preparations)'],['3004','Medicaments (Excluding Goods Of Heading 3002, 3005 Or 3006)'],['4201','Saddlery And Harness For Any Animal, Of Any Material'],['4202','Trunks, Suit-Cases, Vanity-Cases, Executive-Cases, Brief-Cases, School Satchels'],['4801','Newsprint, In Rolls Or Sheets'],['4802','Uncoated Paper And Paperboard, Of A Kind Used For Writing, Printing'],['4802 10','Uncoated Kraft Paper And Paperboard, In Rolls Or Sheets'],['4804','Hand-Made Paper And Paperboard'],['4818','Toilet Paper And Similar Paper, Cellulose Wadding Or Webs Of Cellulose Fibres'],['5208','Woven Fabrics Of Cotton, Containing 85% Or More By Weight Of Cotton'],['6109','T-Shirts, Singlets And Other Vests, Knitted Or Crocheted'],['6404','Footwear With Outer Soles Of Rubber, Plastics, Leather Or Composition Leather'],['6901','Bricks, Blocks, Tiles And Other Ceramic Goods Of Siliceous Fossil Meals'],['6910','Ceramic Sinks, Wash Basins, Baths, Bidets, Water Closet Pans'],['7009','Glass Mirrors, Whether Or Not Framed, Including Rear-View Mirrors'],['7113','Articles Of Jewellery And Parts Thereof, Of Precious Metal'],['8308','Clasps, Frames With Clasps, Buckles, Buckle-Clasps, Hooks, Eyelets And The Like, Of Base Metal'],['8471','Automatic Data Processing Machines And Units Thereof (Computers)'],['8515','Electric (Including Electrically Heated Gas), Laser Or Other Light Or Photo Beam Welding Machines'],['8517','Telephone Sets, Including Telephones For Cellular Networks Or For Other Wireless Networks'],['8534','Printed Circuits'],['9403','Other Furniture And Parts Thereof'],['9954','Construction Services'],['9962','Sale Or Purchase Of Goods'],['9973','Leasing Or Rental Services Without Operator'],['9983','Other Professional, Technical And Business Services'],['9985','Support Services'],['27101211','Petroleum Oils And Oils Obtained From Bituminous Minerals, Not Elsewhere Specified Or Included']];
     html=`<section class="pb-section"><div class="goods-tabs"><button class="${sub==='goods'?'active':''}" onclick="switchGoodsTab('goods')">Goods</button><button class="${sub==='services'?'active':''}" onclick="switchGoodsTab('services')">Services</button></div>`+
     (sub==='goods'?`<div class="pb-grid"><h4 class="pb-subhead full">Details of Goods / Commodities supplied by the business</h4><div class="full">Please specify top 5 Commodities</div><div class="full"><label class="field">Search HSN Chapter by Name or Code</label><select id="hsnPick"><option value="">Select</option>${HSN.map(h=>`<option value="${h[0]}">${h[0]} - ${h[1]}</option>`).join('')}</select> <button type="button" class="small-btn" onclick="addGoodsHsn()">+ ADD</button></div>${goodsList.length?`<div class="full"><table class="pb-table"><thead><tr><th>#</th><th>HSN Code</th><th>Description</th><th></th></tr></thead><tbody>${goodsList.map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.code)}</td><td>${esc(g.desc)}</td><td><a href="#" onclick="event.preventDefault();removeGoods(${i})">Remove</a></td></tr>`).join('')}</tbody></table></div>`:''}</div>`:
     `<div class="pb-grid"><h4 class="pb-subhead full">Details of Services supplied by the business</h4><div class="full">Please specify top 5 Services</div><div class="full"><label class="field">Search SAC by Name or Code</label><select id="sacPick"><option value="">Select</option>${HSN.filter(h=>h[0].startsWith('99')).map(h=>`<option value="${h[0]}">${h[0]} - ${h[1]}</option>`).join('')}</select> <button type="button" class="small-btn" onclick="addServiceSac()">+ ADD</button></div>${servicesList.length?`<div class="full"><table class="pb-table"><thead><tr><th>#</th><th>SAC Code</th><th>Description</th><th></th></tr></thead><tbody>${servicesList.map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.code)}</td><td>${esc(g.desc)}</td><td><a href="#" onclick="event.preventDefault();removeService(${i})">Remove</a></td></tr>`).join('')}</tbody></table></div>`:''}</div>`)+
@@ -1230,7 +1230,7 @@ window.gstHideLoader=function(){
 // believable "government portal" loading feel instead of snapping
 // instantly between screens. Login specifically uses a fixed 4s instead
 // of this (see submitGSTFullLogin).
-window.gstRandomDelay=function(){ if(window.__gstNavFast) return 60; /* Back button re-opening a screen: no fake wait */ return 2000; };
+window.gstRandomDelay=function(){ if(window.__gstNavFast) return 60; /* Back button re-opening a screen: no fake wait */ return 2000+Math.random()*2000; };
 // Runs `after` behind a brief spinner, matching the real portal's page-
 // transition loading state instead of an instant snap between screens.
 window.gstWithLoader=function(msg,after,delay){
@@ -1338,8 +1338,8 @@ function gstDashboardBody(){
   </div>
   <div class="gst-section-title">Return Filing Status — ${esc(p.fy)}</div>
   <table class="gst-table"><thead><tr><th>Return</th><th>Period</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody>
-    <tr><td>GSTR-1</td><td>Jul 2026</td><td>11-Aug-2026</td><td><span class="gst-status orange">${gstTileStatus(gstGstr1Data())}</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
-    <tr><td>GSTR-3B</td><td>Jul 2026</td><td>20-Aug-2026</td><td><span class="gst-status orange">${gstTileStatus(gst3bData())}</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
+    <tr><td>GSTR-1</td><td>Jul 2026</td><td>11-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
+    <tr><td>GSTR-3B</td><td>Jul 2026</td><td>20-Aug-2026</td><td><span class="gst-status orange">Not Filed</span></td><td><button class="gst-action" onclick="openReturnsDashboard()">PREPARE</button></td></tr>
     <tr><td>GSTR-1</td><td>Jun 2026</td><td>11-Jul-2026</td><td><span class="gst-status green">Filed</span></td><td><button class="gst-action secondary" onclick="notify('Filed return preview opened in simulator')">VIEW</button></td></tr>
   </tbody></table>
   <div class="gst-section-title">Quick Links</div>
@@ -1391,7 +1391,7 @@ function gstSearchReturns(){
   const m1=['Apr','Jul','Oct','Jan'].includes(month), m2=['May','Aug','Nov','Feb'].includes(month);
   const iff=q&&(m1||m2);
   const tiles=[];
-  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,gstTileStatus(gstGstr1Data()),'PREPARE ONLINE','PREPARE OFFLINE']);
+  tiles.push(['GSTR-1','Details of outward supplies of goods or services','GSTR-1',due1,period,'Not Filed','PREPARE ONLINE','PREPARE OFFLINE']);
   if(iff) tiles.push(['IFF','Invoice Furnishing Facility for QRMP taxpayers','IFF',due1,period,'Not Filed','PREPARE ONLINE','']);
   tiles.push(['GSTR-1A','Amendment facility for GSTR-1','GSTR-1A','As applicable',period,'Available','PREPARE ONLINE','']);
   tiles.push(['GSTR-2B','Auto-drafted ITC Statement (For view only)','GSTR-2B','As applicable',period,'Available','VIEW','DOWNLOAD']);
@@ -1565,12 +1565,12 @@ function gstGstr1B2B(){
   (d.invoices||[]).forEach((x,i)=>{const g=(x.recipientGstin||'').toUpperCase()||'UNKNOWN';if(!grouped[g])grouped[g]={gstin:g,name:x.recipientName||'Recipient Taxpayer',type:x.recipientType||'Regular',processed:0,pending:0,errored:0,total:0,indices:[]};grouped[g].total++;grouped[g].indices.push(i);if(x.status==='Pending')grouped[g].pending++;else if(x.status==='Errored')grouped[g].errored++;else grouped[g].processed++});
   const q=document.getElementById('g1bSearch')?.value?.trim().toUpperCase()||'';
   const groups=Object.values(grouped).filter(g=>!q||g.gstin.includes(q)||g.name.toUpperCase().includes(q));
-  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button> <button class="gst-action secondary" onclick="gstB2BEdit('${esc(g.gstin)}')">EDIT</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
+  const rows=groups.map((g,idx)=>`<tr><td>${esc(g.gstin)}</td><td>${esc(g.name)}</td><td>${esc(g.type)}</td><td><a href="#" onclick="event.preventDefault();gstGstr1B2BDocuments('${esc(g.gstin)}')">${g.processed}</a></td><td>${g.pending||0}</td><td>${g.errored||0}</td><td><button class="gst-icon-btn" title="Add Invoice" onclick="gstGstr1B2BAdd('${esc(g.gstin)}')">+</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty-state">No recipient records found.</td></tr>';
   feature('GSTR-1 — B2B Invoices','Services > Returns > GSTR-1 > ADD RECORD DETAILS > B2B',`<div class="gst-pagebar"><div><b>4A, 4B, 4C, 6B, 6C — B2B Invoices</b><div class="muted">Taxable outward supplies made to registered persons</div></div><button class="gst-action secondary" onclick="gstOpenGstr1()">BACK</button></div>
   <div class="gst-alert info"><b>B2B Invoices — Recipient-wise Summary</b><br>Records are grouped recipient-wise. Processed, pending and errored counts can be opened from this summary.</div>
   <div class="gst-toolbar"><div class="gst-search"><label>Search</label><input id="g1bSearch" class="f-input" placeholder="Search GSTIN / Legal Name" value="${esc(q)}"><button class="gst-action" onclick="gstGstr1B2B()">SEARCH</button></div><div class="gst-toolbar-right"><button class="gst-action secondary" onclick="gstGstr1B2BAdd('')">ADD INVOICE</button><button class="gst-action secondary" onclick="gstGstr1ImportEInvoices()">DOWNLOAD DETAILS FROM E-INVOICES</button><label>Records per page <select class="f-select"><option>10</option><option>25</option><option>50</option></select></label></div></div>
   <div class="gst-section-title">Recipient-wise Summary</div>
-  <table class="gst-table gst-portal-table"><thead><tr><th>Recipient GSTIN</th><th>Recipient Name</th><th>Taxpayer Type</th><th>Processed Invoice</th><th>Pending Invoice</th><th>Errored Invoice</th><th>Add / Edit Invoice</th></tr></thead><tbody>${rows}</tbody></table>
+  <table class="gst-table gst-portal-table"><thead><tr><th>Recipient GSTIN</th><th>Recipient Name</th><th>Taxpayer Type</th><th>Processed Invoice</th><th>Pending Invoice</th><th>Errored Invoice</th><th>Add Invoice</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="gst-section-title">Training Note</div><div class="gst-alert info">Click <b>+</b> to open the Add Invoice screen with the recipient GSTIN pre-filled. After SAVE, the Add Invoice screen reopens so multiple invoices can be entered for the same recipient.</div>`);
 }
 function gstGstr1ImportEInvoices(){
@@ -4007,7 +4007,7 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
   function r3bNav(){return `<div class="gst-tabs" style="margin:0 0 14px"><button class="gst-tab active" onclick="gst3bOpen()">GSTR-3B</button><button class="gst-tab" onclick="gst3bSystemSummary()">SYSTEM GENERATED 3B</button><button class="gst-tab" onclick="gst3bPreview()">PREVIEW</button><button class="gst-tab" onclick="gst3bPayment()">PAYMENT / OFFSET</button></div>`}
   function r3bStatus(d){return `<div class="gst-alert info"><b>Training simulator:</b> Values may be assisted from GSTR-1 and GSTR-2B. Review all system-generated values before proceeding. This offline simulator is not connected to GSTN.</div><div class="gst-form-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div><label>GSTR-1</label><div class="gst-readonly">${esc(gst3bGstr1Source()?.status||'Not Furnished')}</div></div><div><label>GSTR-2B</label><div class="gst-readonly">${esc(gst2BData().status||'Not Generated')}</div></div><div><label>Return Status</label><div class="gst-readonly">${esc(d.status)}</div></div><div><label>Filing Frequency</label><div class="gst-readonly">Monthly / QRMP as applicable</div></div></div>`}
   function tile(title,sub,fn,status){return `<div class="gst-return-tile"><div class="rt-head">${title}</div><div class="rt-body"><div class="rt-row"><span>${sub}</span><b>${status||'Review / Edit'}</b></div><div class="rt-actions"><button class="gst-action" onclick="${fn}()">OPEN</button></div></div></div>`}
-  function tableRow(label,obj){obj=obj||{};return `<tr><th>${label}</th><td>${gstMoney(obj.igst)}</td><td>${gstMoney(obj.cgst)}</td><td>${gstMoney(obj.sgst)}</td><td>${gstMoney(obj.cess)}</td><td>${gstMoney(gst3bSum(obj))}</td></tr>`}
+  function tableRow(label,obj){obj=obj||{};return `<tr><th>${label}</th><td>${gstMoney(obj.taxable)}</td><td>${gstMoney(obj.igst)}</td><td>${gstMoney(obj.cgst)}</td><td>${gstMoney(obj.sgst)}</td><td>${gstMoney(obj.cess)}</td></tr>`}
 
   window.gst3bBody=function(d){
     const g=gst3bGstr1Source(), b=gst2BData(), l=gst3bLiability(d);
@@ -5069,12 +5069,23 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
     for(const r of x.b2c||[]){if((+r.taxable||0)<0)e.push('B2C taxable value cannot be negative.');}
     if(e.length){m.innerHTML='<span style="color:#9a2f2f"><b>Validation failed.</b><ul>'+e.map(esc).map(v=>'<li>'+v+'</li>').join('')+'</ul></span>';return false}
     x.status='Validated';x.validatedAt=new Date().toISOString();save(x);
-    const warn=[];{const sg=n=>/credit/i.test(n.noteType||'')?-1:1,sum=(a,f)=>a.reduce((q,r)=>q+(+r[f]||0),0);
-      const b2bT=sum(x.invoices||[],'taxable')+(x.notes||[]).filter(n=>n.party==='Registered').reduce((q,n)=>q+sg(n)*(+n.taxable||0),0);
-      const b2cT=sum(x.b2c||[],'taxable')+sum(x.exports||[],'taxable')+(x.notes||[]).filter(n=>n.party!=='Registered').reduce((q,n)=>q+sg(n)*(+n.taxable||0),0);
-      if((x.hsnB2B||[]).length||(x.hsnB2C||[]).length){const hb=sum(x.hsnB2B||[],'taxable'),hc=sum(x.hsnB2C||[],'taxable');
-        if(Math.abs(hb-b2bT)>1)warn.push('Table 12 (B2B) taxable value '+gstMoney(hb)+' differs from B2B supplies net of notes '+gstMoney(b2bT)+'.');
-        if(Math.abs(hc-b2cT)>1)warn.push('Table 12 (B2C) taxable value '+gstMoney(hc)+' differs from B2C + export supplies net of notes '+gstMoney(b2cT)+'.')}}
+    const warn=[];{const num=v=>+v||0,sum=a=>a.reduce((q,r)=>q+num(r.taxable),0);
+      /* Table 12: SEZ and deemed-export supplies go to the B2B tab; other exports and B2C go to the B2C tab.
+         Credit notes reduce, debit notes increase, and amendments count by their difference. */
+      const sez=r=>/sez|deemed/i.test(r.type||''),isReg=n=>n.party==='Registered';
+      const part=(list,notes)=>({supplies:sum(list),debit:sum(notes.filter(n=>gstNoteSign(n)>0)),credit:sum(notes.filter(n=>gstNoteSign(n)<0)),amend:0});
+      const B=part((x.invoices||[]).concat((x.exports||[]).filter(sez)),(x.notes||[]).filter(isReg));
+      const C=part((x.b2c||[]).concat((x.exports||[]).filter(r=>!sez(r))),(x.notes||[]).filter(n=>!isReg(n)));
+      const latest={};(x.amendments||[]).forEach(a=>{latest[a.table+'|'+a.original]=a});
+      Object.values(latest).forEach(a=>{const src={'9A-B2B':x.invoices,'9A-EXP':x.exports,'10-B2C':x.b2c,'9C-CDNR':x.notes,'9C-CDNUR':x.notes}[a.table];if(!src)return;
+        const ref=String(a.original||'').split(' \u2014 ')[0],o=src.find(r=>String(r.invoiceNo||r.noteNo||r.ref||'')===ref);if(!o)return;
+        const isNote=/^9C/.test(a.table),g=a.table==='9A-B2B'||(a.table==='9A-EXP'&&sez(o))||(isNote&&isReg(o))?B:C;
+        g.amend+=(isNote?gstNoteSign(o):1)*(num(a.taxable)-num(o.taxable))});
+      const net=g=>g.supplies+g.debit-g.credit+g.amend;
+      const how=g=>' (supplies '+gstMoney(g.supplies)+' + debit notes '+gstMoney(g.debit)+' \u2212 credit notes '+gstMoney(g.credit)+(g.amend?' '+(g.amend>0?'+':'\u2212')+' amendments '+gstMoney(Math.abs(g.amend)):'')+')';
+      if((x.hsnB2B||[]).length||(x.hsnB2C||[]).length){
+        [['B2B',sum(x.hsnB2B||[]),B],['B2C',sum(x.hsnB2C||[]),C]].forEach(([tab,h,g])=>{const n=net(g),diff=h-n;
+          if(Math.abs(diff)>1)warn.push('Table 12 ('+tab+') taxable value '+gstMoney(h)+' differs from '+tab+' supplies net of notes '+gstMoney(n)+how(g)+'. Table 12 is '+gstMoney(Math.abs(diff))+(diff>0?' more':' less')+'.')})}}
     m.innerHTML='<span style="color:#176b35"><b>Validation successful.</b> GSTR-1 is ready for submission.</span>'+(warn.length?'<div style="color:#8a5a00;margin-top:6px"><b>Warnings (the portal lets you proceed, but please review):</b><ul>'+warn.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>':'');return true;
   };
 
@@ -5384,7 +5395,7 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
 
   /* Table 12: suggest codes from the HSN master (the live portal is dropdown-only) */
   const _hsn=window.gstGstr1Hsn;
-  if(typeof _hsn==='function')window.gstGstr1Hsn=function(){const r=_hsn.apply(this,arguments);try{const inp=document.getElementById('g1hCode');if(inp&&!document.getElementById('g1hList')){const rows=[['1001','Wheat and meslin'],['0910','Ginger, Saffron, Turmeric, Curry And Other Spices'],['2103','Sauces, Mixed Condiments And Mixed Seasonings'],['0902','Tea'],['0801','Coconuts, Brazil Nuts And Cashew Nuts'],['2008','Fruit, Nuts And Other Edible Parts Of Plants, Prepared Or Preserved'],['1905','Bread, Pastry, Cakes, Biscuits And Other Bakery Products'],['1211','Plants And Parts Of Plants Used In Perfumery Or Pharmacy'],['3304','Beauty, Make-Up And Skin-Care Preparations'],['0409','Natural Honey'],['2007','Jams, Fruit Jellies, Marmalades And Fruit Purees'],['6307','Other Made Up Textile Articles'],['8201','Hand Tools Used In Agriculture, Horticulture Or Forestry'],['8432','Agricultural Machinery For Soil Preparation Or Cultivation'],['1513','Coconut (Copra), Palm Kernel Or Babassu Oil'],['1006','Rice'],['0901','Coffee'],['1806','Chocolate and cocoa preparations'],['2710','Petroleum oils'],['3004','Medicaments'],['4202','Trunks, suit-cases, briefcases'],['4802','Uncoated paper and paperboard'],['5208','Woven fabrics of cotton'],['6109','T-shirts, singlets and vests, knitted'],['6404','Footwear'],['6910','Ceramic sinks, wash basins'],['7113','Articles of jewellery'],['8471','Computers and data processing machines'],['8517','Telephone sets and mobile phones'],['8534','Printed circuits'],['9403','Other furniture'],['9954','Construction services'],['9973','Leasing or rental services'],['9983','Other professional, technical and business services'],['9985','Support services']];const dl=document.createElement('datalist');dl.id='g1hList';dl.innerHTML=rows.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');inp.setAttribute('list','g1hList');inp.parentNode.appendChild(dl);inp.addEventListener('change',()=>{const m=rows.find(x=>x[0]===inp.value.trim()),d=document.getElementById('g1hDesc');if(m&&d&&!d.value)d.value=m[1]})}}catch(e){}return r};
+  if(typeof _hsn==='function')window.gstGstr1Hsn=function(){const r=_hsn.apply(this,arguments);try{const inp=document.getElementById('g1hCode');if(inp&&!document.getElementById('g1hList')){const rows=[['1001','Wheat and meslin'],['1006','Rice'],['0901','Coffee'],['1806','Chocolate and cocoa preparations'],['2710','Petroleum oils'],['3004','Medicaments'],['4202','Trunks, suit-cases, briefcases'],['4802','Uncoated paper and paperboard'],['5208','Woven fabrics of cotton'],['6109','T-shirts, singlets and vests, knitted'],['6404','Footwear'],['6910','Ceramic sinks, wash basins'],['7113','Articles of jewellery'],['8471','Computers and data processing machines'],['8517','Telephone sets and mobile phones'],['8534','Printed circuits'],['9403','Other furniture'],['9954','Construction services'],['9973','Leasing or rental services'],['9983','Other professional, technical and business services'],['9985','Support services']];const dl=document.createElement('datalist');dl.id='g1hList';dl.innerHTML=rows.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');inp.setAttribute('list','g1hList');inp.parentNode.appendChild(dl);inp.addEventListener('change',()=>{const m=rows.find(x=>x[0]===inp.value.trim()),d=document.getElementById('g1hDesc');if(m&&d&&!d.value)d.value=m[1]})}}catch(e){}return r};
 })();
 
 /* v63: Services > E-Way Bill (and every old eway-* link) now opens the standalone e-Way Bill portal simulator.
@@ -5398,62 +5409,14 @@ gstOpenIMSFilter=function(filter){imsFidelityRender(filter,1)};
 })();
 
 
-/* ===== v74: reopen a saved / filed GSTR-1 or GSTR-3B for editing, and edit saved GSTR-1 records ===== */
+/* ===== Stop the browser from re-filling earlier entries into simulator forms ===== */
 (function(){
-  const LISTS={invoices:'B2B Invoice',b2c:'B2C',exports:'Export',notes:'Credit / Debit Note',advances:'Advance',amendments:'Amendment',hsn:'HSN',hsnB2B:'HSN (B2B)',hsnB2C:'HSN (B2C)',documents:'Documents Issued'};
-  const DROP=['submittedAt','validatedAt','filedAt','reference','arn','summary','summaryGeneratedAt'];
-  const locked=s=>!!s&&s!=='Draft';
-  function unfile(form){
-    const c=gstReturnContext(),k='gstFiledReturnsTraining';
-    const a=JSON.parse(localStorage.getItem(k)||'[]').filter(x=>!(x.form===form&&x.fy===c.fy&&x.period===c.period));
-    localStorage.setItem(k,JSON.stringify(a));
-  }
-  window.gstReopenReturn=function(form){
-    const is3b=form==='GSTR-3B',d=is3b?gst3bData():gstGstr1Data();
-    const note=is3b&&d.payment?'\n\nNote: the earlier payment stays in the ledgers. Paying again will deduct again.':'';
-    if(!confirm('Reopen '+form+' for editing? Status goes back to Draft. Your data is kept.'+note))return false;
-    DROP.forEach(f=>delete d[f]);d.status='Draft';
-    if(is3b){delete d.payment;gst3bSave(d)}else gstSaveGstr1(d);
-    unfile(form);
-    if(is3b)gst3bOpen();else gstOpenGstr1();
-    return true;
-  };
-  const reopenBtn=(form,d)=>locked(d.status)?`<div class="gst-action-row"><button class="gst-action" onclick="gstReopenReturn('${form}')">EDIT ${form}</button></div>`:'';
-  function recordList(d){
-    if(d.status==='Submitted'||d.status==='Filed')return '';
-    let rows='';
-    Object.keys(LISTS).forEach(k=>(d[k]||[]).forEach((r,i)=>{
-      const name=r.invoiceNo||r.noteNo||r.ref||r.hsn||r.code||r.original||r.from||r.type||('Record '+(i+1));
-      rows+=`<tr><td>${LISTS[k]}</td><td>${esc(String(name))}</td><td><button class="gst-action secondary" onclick="gstEditRecord('${k}',${i})">EDIT</button></td></tr>`;
-    }));
-    return rows?`<div class="gst-section-title">EDIT SAVED RECORDS</div><table class="gst-table"><thead><tr><th>Type</th><th>Record</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table>`:'';
-  }
-  window.gstEditRecord=function(k,i){
-    const r=(gstGstr1Data()[k]||[])[i];if(!r)return;
-    const fields=Object.keys(r).filter(f=>r[f]===null||typeof r[f]!=='object').map(f=>`<div><label>${esc(f)}</label><input class="f-input g1EditField" data-k="${esc(f)}" value="${esc(String(r[f]??''))}"></div>`).join('');
-    feature('GSTR-1 — Edit '+LISTS[k],'GSTR-1 > Edit Record',`<div class="gst-form-grid">${fields}</div><div class="gst-action-row"><button class="gst-action" onclick="gstSaveRecord('${k}',${i})">SAVE CHANGES</button><button class="gst-action secondary" onclick="gstOpenGstr1()">BACK</button></div>`);
-  };
-  window.gstSaveRecord=function(k,i){
-    const d=gstGstr1Data(),r=(d[k]||[])[i];if(!r||d.status==='Submitted'||d.status==='Filed')return;
-    document.querySelectorAll('.g1EditField').forEach(el=>{
-      const f=el.dataset.k,v=el.value.trim();
-      r[f]=typeof r[f]==='number'&&Number.isFinite(Number(v))?Number(v):v;
+  function off(){
+    document.querySelectorAll('#featureBody input, #featureBody select, #featureBody textarea').forEach(function(el){
+      if(el.type==='password'||/^username$/.test(el.getAttribute('autocomplete')||'')) return;
+      if(el.getAttribute('autocomplete')!=='off') el.setAttribute('autocomplete','off');
     });
-    DROP.forEach(f=>delete d[f]);d.status='Draft';
-    gstSaveGstr1(d);if(k==='invoices')gstGstr1B2B();else gstOpenGstr1();
-  };
-  window.gstB2BEdit=function(gstin){
-    const st=gstGstr1Data().status;
-    if((st==='Submitted'||st==='Filed')&&!gstReopenReturn('GSTR-1'))return;
-    const list=(gstGstr1Data().invoices||[]).map((r,i)=>({r,i})).filter(x=>String(x.r.recipientGstin||'').toUpperCase()===gstin);
-    if(list.length===1)return gstEditRecord('invoices',list[0].i);
-    const rows=list.map(x=>`<tr><td>${esc(String(x.r.invoiceNo||''))}</td><td>${esc(String(x.r.invoiceDate||''))}</td><td><button class="gst-action secondary" onclick="gstEditRecord('invoices',${x.i})">EDIT</button></td></tr>`).join('');
-    feature('GSTR-1 — Edit B2B Invoices','GSTR-1 > B2B > Edit',`<table class="gst-table"><thead><tr><th>Invoice No.</th><th>Date</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table><div class="gst-action-row"><button class="gst-action secondary" onclick="gstGstr1B2B()">BACK</button></div>`);
-  };
-  const g1=window.gstGstr1Body;
-  window.gstGstr1Body=function(){const d=gstGstr1Data();return g1.apply(this,arguments)+recordList(d)+reopenBtn('GSTR-1',d)};
-  const g3=window.gst3bBody;
-  window.gst3bBody=function(d){return g3.apply(this,arguments)+reopenBtn('GSTR-3B',d)};
+  }
+  const host=document.getElementById('featureBody');
+  if(host){ new MutationObserver(off).observe(host,{childList:true,subtree:true}); off(); }
 })();
-
-function gstTileStatus(d){const t=d&&d.status;return t==='Filed'||t==='Submitted'?t:'Not Filed'}
