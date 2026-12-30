@@ -311,6 +311,7 @@ function enterApp() {
   // so the handoff feels like one continuous task, not two apps.
   const bridge = (typeof DotBridge !== 'undefined') ? DotBridge.getBridge() : null;
   if (bridge && bridge.active && !bridge.completed) {
+    if (tcosResumeBridgeFiling(bridge)) return;   // an unfinished filing for this shipment exists: continue it, do not start a blank one
     if (bridge.filingType === 'freight') {
       if (bridge.bookingId && typeof getBooking === 'function' && getBooking(bridge.bookingId)) {
         openBookingOrWizard(bridge.bookingId); // resume the booking already started for this bridge
@@ -1861,3 +1862,35 @@ document.addEventListener('keydown', (e) => {
     t.click();
   }
 });
+
+/* Coming back from the Logistics Simulator: reopen the student's unfinished Shipping Bill / Bill of Entry for this shipment.
+   Before this, every visit started a new blank filing, so a saved draft looked as if it had disappeared. */
+function tcosResumeBridgeFiling(bridge) {
+  const desk = bridge.filingType === 'consignia' && (!bridge.consignaDocType || bridge.consignaDocType === 'SHIPPING_BILL');
+  const type = desk ? 'export' : bridge.filingType;
+  if (type !== 'export' && type !== 'import') return false;
+  const lot = String((bridge.jobData && bridge.jobData.jobId) || '');
+  const lotOf = f => {
+    if (f.bridgeLot) return f.bridgeLot;
+    const job = f.exportJobId && typeof getExportJob === 'function' ? getExportJob(f.exportJobId) : null;
+    return String((job && job.sourceJobData && job.sourceJobData.jobId) || '');
+  };
+  const open = (STATE.filings || []).filter(f => f.type === type && !f.scenarioId && !f.leo && !f.ooc &&
+    ['LEO', 'OOC', 'COMPLETED', 'REJECTED'].indexOf(f.status) < 0);
+  /* how much the student has typed: picks the real work over blank filings left by earlier visits */
+  const filled = v => v && typeof v === 'object' ? Object.values(v).reduce((n, x) => n + filled(x), 0) : (v === '' || v == null ? 0 : 1);
+  const typed = f => filled([f.party, f.counterparty, f.shipment, f.invoice, f.items, f.packages, f.containers, f.icegate]);
+  const best = list => list.sort((a, b) => typed(b) - typed(a) || (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+  let filing = bridge.filingId ? open.find(f => f.id === bridge.filingId) : null;
+  if (!filing && lot) filing = best(open.filter(f => lotOf(f) === lot));
+  /* drafts saved before this fix carry no shipment number */
+  if (!filing && !desk) filing = best(open.filter(f => f.status === 'DRAFT' && !lotOf(f) && typed(f) > 0));
+  if (!filing) return false;
+  if (lot && !filing.bridgeLot) { filing.bridgeLot = lot; saveState(); }
+  if (desk) DotBridge.retarget('export', 'shipping-bill');
+  DotBridge.bindFiling(filing.id);
+  renderBridgeBanner();
+  openFilingOrWizard(filing.id);
+  if (typeof toast === 'function') toast('Your saved ' + (type === 'export' ? 'Shipping Bill' : 'Bill of Entry') + ' is open - continue from where you stopped.', 'success');
+  return true;
+}
