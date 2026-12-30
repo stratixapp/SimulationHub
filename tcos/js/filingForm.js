@@ -320,6 +320,7 @@ function skTcosPrefillFilingFromJobData(filing, type, jd) {
 }
 function beginFilingFromBridge(type, jobData) {
   const filing = startNewFiling(type, null);
+  filing.bridgeLot = String((jobData && jobData.jobId) || '');
   if (type === 'export' || type === 'import') {
     /* v51: the Shipping Bill (21 steps) and the Bill of Entry (24 steps) are typed by the student - no pre-fill from the Shipment Lot */
     try { if (typeof DotBridge !== 'undefined' && DotBridge.bindFiling) DotBridge.bindFiling(filing.id); } catch (e) { /* bridge is optional */ }
@@ -359,7 +360,7 @@ function renderWizard() {
   `;
   const stepper = $('#wzStepper');
   stepper.innerHTML = steps.map((s, i) => `<div class="step ${i === stepIndex ? 'on' : ''} ${i < stepIndex ? 'done' : ''}" data-i="${i}"><i>${i < stepIndex ? '✓' : i + 1}</i>${esc(s.title)}<em class="tt-s" data-tt="${esc(typeof tcosTimerKey === 'function' ? tcosTimerKey(s, i) : s.key)}"></em></div>`).join('');
-  $all('.step', stepper).forEach(s => s.addEventListener('click', () => { WZ.stepIndex = Number(s.dataset.i); renderWizard(); }));
+  $all('.step', stepper).forEach(s => s.addEventListener('click', () => { syncCurrentStepFields(); saveState(); WZ.stepIndex = Number(s.dataset.i); renderWizard(); }));
   renderWizardPane();
   if (typeof tcosTimerEnter === 'function') tcosTimerEnter(filing, tcosTimerKey(steps[stepIndex], stepIndex), steps[stepIndex].title);   // v53: filing timer
 }
@@ -475,6 +476,16 @@ function wzNext() {
     });
   }
 }
+/* AUTO-SAVE: keep the draft up to date while the student types, so a refresh or a closed tab does not lose the current step.
+   Steps with plain fields only saved on Next / Back / Save Draft before; items, containers and ICEGATE steps already save themselves. */
+document.addEventListener('input', function (e) {
+  if (!WZ || !e.target.closest || !e.target.closest('#wzPane')) return;
+  const step = WZ.steps[WZ.stepIndex];
+  if (!step || step.special) return;
+  syncCurrentStepFields();
+  saveState();
+});
+
 function wzPrev() { syncCurrentStepFields(); saveState(); WZ.stepIndex--; renderWizard(); }
 function wzSaveDraft() { syncCurrentStepFields(); saveState(); toast('Draft saved.', 'success'); }
 function saveDraftAndExit() { syncCurrentStepFields(); if (typeof tcosTimerStop === 'function') tcosTimerStop(false); saveState(); toast('Draft saved.', 'success'); navTo('dashboard'); }
