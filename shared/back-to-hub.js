@@ -77,7 +77,10 @@
   function refresh() {
     queued = false;
     if (!a) return;
-    a.hidden = !wanted();
+    /* Write only when the value really changes. Re-writing "hidden" is itself a DOM mutation, which woke the observer
+       below again and again (every frame) while the button was hidden - the cause of the lag inside ICEGATE. */
+    var hide = !wanted();
+    if (a.hidden !== hide) a.hidden = hide;
   }
   function queue() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(refresh); } }
 
